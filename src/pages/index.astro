@@ -1,0 +1,246 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.url,
+  sameAs: site.social,
+  address: { '@type': 'PostalAddress', streetAddress: '6301 Gaston Ave', addressLocality: 'Dallas', addressRegion: 'TX', postalCode: '75214', addressCountry: 'US' },
+};
+---
+<Base title={"IV Line Labeling for Hospitals | Vigilant Software"} description={"Scan the drug and print a color-coded IV line label with the change date. IV Verify, OR Verify and syringe labeling for hospital nursing units."} active={""} jsonld={[org]}>
+<section id="top" style="background: #ffffff">
+<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">Medication labeling at the point of care</div>
+<h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">Scan the drug. Print the label. Skip the handwriting.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 520px">Vigilant prints complete, legible IV line and syringe labels in seconds, at the bedside and in the OR. No pens, no tape, no IT project.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a href="/schedule-a-demo/" style="background: #026CB5; color: #ffffff; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 8px">Schedule a demo</a>
+<a href="/trial/" style="border: 2px solid #026CB5; color: #026CB5; text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 8px">Start a free trial</a>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center">
+<a href="https://www.youtube.com/watch?v=VhBl3dHT5SY" aria-label="Play the video: see IV Verify print a label" style="position: relative; display: block; width: 100%; max-width: 587px">
+<img src="/images/product/iv-verify-printer-scanner.png" alt="The IV Verify label printer with its barcode scanner, printing a Propofol tubing label" style="width: 100%; height: auto; display: block" width="570" height="358" fetchpriority="high">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(2, 108, 181, 0.94); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(11, 37, 64, 0.28)"><svg viewBox="0 0 24 24" width="36" height="36"><path d="M8 5v14l11-7z" fill="#ffffff"></path></svg></span>
+</a>
+<div style="font-size: 13px; color: #4A5B6E">One scan prints the tubing label and two line-tracing labels. <a href="https://www.youtube.com/watch?v=VhBl3dHT5SY" style="font-weight: 700">Watch the video</a></div>
+</div>
+</div>
+</section>
+
+<section aria-label="Health systems using Vigilant" style="background: #ffffff; border-top: 1px solid #DDE4EC; padding: 28px 0 32px; display: flex; flex-direction: column; gap: 18px; border-style: none">
+
+<div style="overflow: hidden">
+<div class="mq">
+<div class="mqi"><img src="/images/logos/mayo.png" alt="Mayo Clinic Health System" width="263" height="64"></div>
+<div class="mqi"><img src="/images/logos/advocate.png" alt="Advocate Health" width="234" height="75"></div>
+<div class="mqi"><span>Houston Methodist</span></div>
+<div class="mqi"><span>Cedars-Sinai</span></div>
+<div class="mqi"><img src="/images/logos/musc.png" alt="MUSC" width="180" height="121"></div>
+<div class="mqi"><img src="/images/logos/advent.png" alt="AdventHealth" width="205" height="61"></div>
+<div class="mqi"><img src="/images/logos/iuh.png" alt="Indiana University Health" width="172" height="75"></div>
+<div class="mqi"><span>Northwestern Medicine</span></div>
+<div class="mqi"><img src="/images/logos/providence.png" alt="Providence" width="240" height="54"></div>
+<div class="mqi"><img src="/images/logos/sutter.png" alt="Sutter Health" width="215" height="56"></div>
+<div class="mqi"><img src="/images/logos/hca.png" alt="HCA Healthcare" width="143" height="68"></div>
+<div class="mqi"><img src="/images/logos/scion.png" alt="ScionHealth" width="214" height="40"></div>
+<div class="mqi"><img src="/images/logos/christus.png" alt="CHRISTUS Health" width="227" height="74"></div>
+<div class="mqi"><img src="/images/logos/corewell.png" alt="Corewell Health" width="205" height="72"></div>
+<div class="mqi"><img src="/images/logos/wellstar.png" alt="Wellstar" width="147" height="106"></div>
+<div class="mqi"><img src="/images/logos/avera.png" alt="Avera" width="213" height="60"></div>
+<div class="mqi"><img src="/images/logos/memorial-hermann.png" alt="Memorial Hermann" width="173" height="58"></div>
+<div class="mqi"><span>Banner Health</span></div>
+<div class="mqi"><img src="/images/logos/uhs.png" alt="UHS" width="113" height="56"></div>
+<div class="mqi"><span>MultiCare</span></div>
+<div class="mqi"><span>Henry Ford Health</span></div>
+<div class="mqi"><img src="/images/logos/kaiser.png" alt="Kaiser Permanente" width="262" height="50"></div>
+<div class="mqi"><img src="/images/logos/sca.png" alt="SCA Health" width="273" height="120"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/mayo.png" alt="" width="263" height="64"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/advocate.png" alt="" width="234" height="75"></div>
+<div class="mqi" aria-hidden="true"><span>Houston Methodist</span></div>
+<div class="mqi" aria-hidden="true"><span>Cedars-Sinai</span></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/musc.png" alt="" width="180" height="121"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/advent.png" alt="" width="205" height="61"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/iuh.png" alt="" width="172" height="75"></div>
+<div class="mqi" aria-hidden="true"><span>Northwestern Medicine</span></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/providence.png" alt="" width="240" height="54"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/sutter.png" alt="" width="215" height="56"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/hca.png" alt="" width="143" height="68"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/scion.png" alt="" width="214" height="40"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/christus.png" alt="" width="227" height="74"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/corewell.png" alt="" width="205" height="72"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/wellstar.png" alt="" width="147" height="106"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/avera.png" alt="" width="213" height="60"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/memorial-hermann.png" alt="" width="173" height="58"></div>
+<div class="mqi" aria-hidden="true"><span>Banner Health</span></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/uhs.png" alt="" width="113" height="56"></div>
+<div class="mqi" aria-hidden="true"><span>MultiCare</span></div>
+<div class="mqi" aria-hidden="true"><span>Henry Ford Health</span></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/kaiser.png" alt="" width="262" height="50"></div>
+<div class="mqi" aria-hidden="true"><img src="/images/logos/sca.png" alt="" width="273" height="120"></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; color: #026CB5; line-height: 1">Zero</div><div style="font-weight: 700; font-size: 17px">CLABSIs after implementation</div><div style="font-size: 14px; color: #4A5B6E">Down from one in the period before. Indiana University Health.¹ &amp; Mayo Clinic</div></div>
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; color: #026CB5; line-height: 1">&gt;95%</div><div style="font-weight: 700; font-size: 17px">IV labeling compliance</div><div style="font-size: 14px; color: #4A5B6E">Up from a 75% baseline. Indiana University Health.¹ and Mayo Clinic</div></div>
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; color: #026CB5; line-height: 1">1–2 min</div><div style="font-weight: 700; font-size: 17px">saved on every IV tubing setup</div><div style="font-size: 14px; color: #4A5B6E">Northwestern Medicine Delnor Hospital.²</div></div>
+</div>
+<p style="margin: 16px 0 0; font-size: 12px; color: #4A5B6E">IV Verify results. 1. Hinton A, Olson J. Indiana University Health, 2022. 2. Tinio GR, Meister U. Northwestern Medicine–Delnor Hospital internal report, 2017.</p>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 56px 24px">
+<h2 style="margin: 0 0 28px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px">Three products, one job: the right label, every time</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+<article id="iv" style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5B6E">ICU and inpatient units</div>
+<h3 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 24px">IV Verify</h3>
+<p style="margin: 0; line-height: 1.6; color: #4A5B6E">IV tubing labels with the drug, the hang time and the tubing-change date already worked out. Line-tracing labels print with it, so every line reads the same from bag to pump to patient.</p>
+<div style="font-size: 14px; font-weight: 600">Available through Baxter.</div>
+<a href="/our-solutions/intensive-care-units/" style="font-weight: 700; margin-top: auto">Explore IV Verify</a>
+</article>
+<article id="or" style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5B6E">Operating room and anesthesia</div>
+<h3 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 24px">OR Verify</h3>
+<p style="margin: 0; line-height: 1.6; color: #4A5B6E">A full set of syringe labels for the case from one badge scan. Each label carries a 2D barcode, so documenting the dose in the EHR is a single scan.</p>
+<div style="font-size: 14px; font-weight: 600">More than $400,000 in drug charges captured in year one at a large academic medical center in Dallas, Texas.</div>
+<a href="/our-solutions/anesthesia-syringe-labels/" style="font-weight: 700; margin-top: auto">Explore OR Verify</a>
+</article>
+<article id="ed" style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A5B6E">ED, PACU and Med-Surg</div>
+<h3 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 24px">Syringe labels on demand</h3>
+<p style="margin: 0; line-height: 1.6; color: #4A5B6E">Scan your badge and the vial. A complete syringe label prints in under five seconds, with the drug barcode copied onto it for the EHR.</p>
+<a href="/our-solutions/ed-pacu-and-med-surg/" style="font-weight: 700; margin-top: auto">Explore ED, PACU and Med-Surg</a>
+</article>
+</div>
+</section>
+
+<section id="label" style="background: #ffffff; border-top: 1px solid #DDE4EC; border-bottom: 1px solid #DDE4EC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
+<div style="order: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; width: 100%; text-align: left">
+<div class="label-demo" style="position: relative; display: flex; flex-direction: column; gap: 10px; flex: 0 1 540px; min-width: 0">
+<div style="display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; border: 2px solid #C5CCD6; border-radius: 14px; overflow: hidden">
+<div style="padding: 14px 16px; border-right: 2px solid #C5CCD6; display: flex; flex-direction: column; gap: 4px; color: #000000; min-height: 232px; box-sizing: border-box">
+<div style="font-weight: 800; font-size: 24px; line-height: 1.1">Diprivan</div>
+<div style="font-weight: 700; font-size: 16px">Propofol</div>
+<div style="font-weight: 700; font-size: 18px">01/24/22 08:29</div>
+<div style="font-weight: 700; font-size: 16px">INIT: ________</div>
+<div style="background: #000000; color: #ffffff; font-weight: 800; padding: 6px 10px; align-self: flex-start"><div style="font-size: 22px; line-height: 1.1">CHANGE</div><div style="font-size: 17px">MON 01/24 20:29</div></div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 14px"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2 1 21h22L12 2z" fill="#C81E25"></path><rect x="11" y="9" width="2" height="6" fill="#fff"></rect><rect x="11" y="17" width="2" height="2" fill="#fff"></rect></svg><span>Exp 12 hr<br>sedation</span></div>
+</div>
+<div><div style="margin-top: 14px; background: #C96400; color: #ffffff; font-weight: 800; font-size: 22px; text-align: center; padding: 4px 6px">**MON 20:29**</div></div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; border: 2px solid #C5CCD6; border-radius: 12px; font-weight: 800; font-size: 18px; color: #000000"><div style="padding: 12px 16px; border-right: 2px solid #C5CCD6">Propofol</div><div style="padding: 12px 16px">Diprivan</div></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; border: 2px solid #C5CCD6; border-radius: 12px; font-weight: 800; font-size: 18px; color: #000000"><div style="padding: 12px 16px; border-right: 2px solid #C5CCD6">Propofol</div><div style="padding: 12px 16px">Diprivan</div></div>
+<button type="button" class="hs" style="left: 34%; top: 28px" aria-label="1, Brand name">1<span class="tip">Brand name</span></button>
+<button type="button" class="hs" style="left: 26%; top: 56px" aria-label="2, Generic name">2<span class="tip">Generic name</span></button>
+<button type="button" class="hs" style="left: 4%; top: 84px" aria-label="3, Install date">3<span class="tip">Install date</span></button>
+<button type="button" class="hs" style="left: 40%; top: 84px" aria-label="4, Install time">4<span class="tip">Install time</span></button>
+<button type="button" class="hs" style="left: 44%; top: 150px" aria-label="5, Change date">5<span class="tip">Change date</span></button>
+<button type="button" class="hs" style="left: 30%; top: 206px" aria-label="6, Drug info">6<span class="tip">Drug info</span></button>
+<button type="button" class="hs" style="left: 75%; top: 14px" aria-label="7, Color band">7<span class="tip">Color band</span></button>
+<button type="button" class="hs" style="left: 50%; top: 300px" aria-label="8, Labels for line tracing">8<span class="tip">Labels for line tracing</span></button>
+<span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 0; top: 37.3%; width: 26px; height: 2px; background: #000000"></span><span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 22px; top: calc(37.3% - 4px); width: 10px; height: 10px; border-radius: 50%; background: #000000"></span>
+<span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 0; top: 69.9%; width: 26px; height: 2px; background: #000000"></span><span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 22px; top: calc(69.9% - 4px); width: 10px; height: 10px; border-radius: 50%; background: #000000"></span>
+<span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 0; top: 90.1%; width: 26px; height: 2px; background: #000000"></span><span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 22px; top: calc(90.1% - 4px); width: 10px; height: 10px; border-radius: 50%; background: #000000"></span>
+</div>
+<img class="label-demo__photo" src="/images/product/bedside-iv-lines.png" alt="Hospital bedside showing where each printed label goes: on the tubing below the IV bag, at the pump, and near the patient" style="width: 312px; height: 365px; object-fit: fill; display: block" width="349" height="408" loading="lazy" decoding="async">
+</div>
+<div style="display: contents">
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px">What is printed?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 720px">One scan prints three labels: one for the tubing below the bag, one at the pump and one near the patient. Each carries everything a nurse used to write by hand, plus the tubing-change date.</p>
+<ol style="order: 2; width: 100%; max-width: 900px; box-sizing: border-box; text-align: left; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 10px 24px; font-weight: 600">
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">1</span>Brand name</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">2</span>Generic name</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">3</span>Install date</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">4</span>Install time</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">5</span>Change date</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">6</span>Drug info</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">7</span>Color band</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">8</span>Labels for line tracing</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="more-labels" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">More than medications</div>
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px">Nurses date far more than drips. IV Verify labels those too.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Breast milk in the NICU, chest tubes in the cardiac ICU, drains after surgery. Each unit gets its own list of labels, one tap away on the touchscreen.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 16px">
+<a class="nmt" href="/our-solutions/intensive-care-units/neonatal-icu/"><img src="/images/labels/breast-milk.png" alt="Breast milk label with an expiry block" width="595" height="436" loading="lazy" decoding="async">Breast milk<span>Neonatal ICU</span></a>
+<a class="nmt" href="/our-solutions/intensive-care-units/cardiovascular-icu/"><img src="/images/labels/chest-tube.png" alt="Chest tube label with a lung symbol" width="599" height="420" loading="lazy" decoding="async">Chest tube<span>Cardiovascular ICU</span></a>
+<a class="nmt" href="/our-solutions/intensive-care-units/surgical-icu/"><img src="/images/labels/jp-drain.png" alt="JP drain label" width="595" height="419" loading="lazy" decoding="async">JP drain<span>Surgical ICU</span></a>
+<a class="nmt" href="/our-solutions/intensive-care-units/burn-icu/"><img src="/images/labels/dressing.png" alt="Dressing label with four small labels that repeat the change day" width="608" height="451" loading="lazy" decoding="async">Dressing<span>Burn ICU</span></a>
+<a class="nmt" href="/our-solutions/intensive-care-units/neuro-icu/"><img src="/images/labels/art-line.png" alt="Arterial line label with a heart symbol" width="611" height="431" loading="lazy" decoding="async">Arterial line<span>Neuro ICU</span></a>
+<a class="nmt" href="/our-solutions/intensive-care-units/medical-icu/"><img src="/images/labels/indwelling-cath.png" alt="Indwelling catheter label with a reminder to consider early removal" width="612" height="429" loading="lazy" decoding="async">Indwelling catheter<span>Medical ICU</span></a>
+</div>
+</section>
+
+<section id="trial" style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 0">
+<div style="background: #026CB5; color: #ffffff; border-radius: 20px; padding: clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 620px"><h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 30px">Try it in your unit free for 30 days</h2><p style="margin: 0; font-size: 17px; line-height: 1.6">We set the printer up with your unit's labels and rules. Your nurses use it for a month, then you decide.</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><a href="/trial/" style="background: #ffffff; color: #013F6B; text-decoration: none; font-weight: 700; padding: 16px 28px; border-radius: 8px">Start a free trial</a><a href="/trial/nurse/" style="color: #ffffff; font-weight: 600; font-size: 15px">A nurse? Send this to your manager</a></div>
+</div>
+</section>
+
+<section id="units" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px">
+<h2 style="margin: 0 0 8px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px">Find your unit</h2>
+<p style="margin: 0 0 24px; font-size: 17px; color: #4A5B6E">See the labels built for the drugs and lines you work with.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="/our-solutions/intensive-care-units/medical-icu/" style="background: #ffffff; border: 1px solid #C5CCD6; border-radius: 999px; padding: 12px 20px; font-weight: 600; text-decoration: none; color: #0B2540">Medical ICU</a>
+<a href="/our-solutions/intensive-care-units/cardiovascular-icu/" style="background: #ffffff; border: 1px solid #C5CCD6; border-radius: 999px; padding: 12px 20px; font-weight: 600; text-decoration: none; color: #0B2540">Cardiovascular ICU</a>
+<a href="/our-solutions/intensive-care-units/surgical-icu/" style="background: #ffffff; border: 1px solid #C5CCD6; border-radius: 999px; padding: 12px 20px; font-weight: 600; text-decoration: none; color: #0B2540">Surgical ICU</a>
+<a href="/our-solutions/intensive-care-units/neuro-icu/" style="background: #ffffff; border: 1px solid #C5CCD6; border-radius: 999px; padding: 12px 20px; font-weight: 600; text-decoration: none; color: #0B2540">Neuro ICU</a>
+<a href="/our-solutions/intensive-care-units/neonatal-icu/" style="background: #ffffff; border: 1px solid #C5CCD6; border-radius: 999px; padding: 12px 20px; font-weight: 600; text-decoration: none; color: #0B2540">Neonatal ICU</a>
+<a href="/our-solutions/intensive-care-units/pediatric-icu/" style="background: #ffffff; border: 1px solid #C5CCD6; border-radius: 999px; padding: 12px 20px; font-weight: 600; text-decoration: none; color: #0B2540">Pediatric ICU</a>
+<a href="/our-solutions/intensive-care-units/burn-icu/" style="background: #ffffff; border: 1px solid #C5CCD6; border-radius: 999px; padding: 12px 20px; font-weight: 600; text-decoration: none; color: #0B2540">Burn ICU</a>
+<a href="/our-solutions/anesthesia-syringe-labels/" style="background: #ffffff; border: 1px solid #C5CCD6; border-radius: 999px; padding: 12px 20px; font-weight: 600; text-decoration: none; color: #0B2540">Operating room</a>
+<a href="/our-solutions/ed-pacu-and-med-surg/" style="background: #ffffff; border: 1px solid #C5CCD6; border-radius: 999px; padding: 12px 20px; font-weight: 600; text-decoration: none; color: #0B2540">ED, PACU and Med-Surg</a>
+</div>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 56px 24px">
+<figure style="margin: 0; background: #0B2540; color: #ffffff; border-radius: 20px; padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 72px); line-height: 1">2% → 70%</div><div style="font-size: 17px; color: #C9D8E8">IV line labeling compliance at Wellstar after a four-week trial of IV Verify.</div></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><blockquote style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3">“I talk it up to anyone who is willing to listen.”</blockquote><figcaption style="font-size: 16px; color: #C9D8E8">Scott Cody, Clinical Nurse Leader, Wellstar</figcaption></div>
+</figure>
+</section>
+
+<section id="faq" style="max-width: 1160px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">The details</div>
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px">Questions hospitals ask about Vigilant</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5B6E; max-width: 820px">Vigilant makes label printing systems for hospital clinicians. IV Verify prints dated, color-coded labels for IV tubing, lines and other dated items at the bedside, and is distributed by Baxter. OR Verify prints syringe labels for anesthesia in the operating room, each with a barcode for documenting the dose. A third system prints syringe labels on demand in the ED, PACU and Med-Surg. Vigilant is based in Dallas, Texas.</p>
+</div>
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 16px; padding: 8px clamp(20px, 3vw, 36px)">
+<details class="faq"><summary>What is IV Verify?</summary><p>IV Verify is a label printer with a touchscreen and a barcode scanner, running Vigilant's labeling software and a preloaded drug label database. A nurse scans a medication barcode or taps a label on the screen, and a complete label prints in seconds. It replaces handwritten labels, tape and pre-printed stickers at the bedside. IV Verify was previously sold as Vigilant Verify ICU.</p></details>
+<details class="faq"><summary>What is OR Verify?</summary><p>OR Verify is Vigilant's syringe labeling system for anesthesia. A provider scans an ID badge and prints the full set of syringe labels for a case. Each label carries a 2D barcode, so the dose can be documented in the EHR with one scan and the drug charged when it is given. A large academic medical center in Dallas, Texas captured more than $400,000 in drug charges in its first year. OR Verify was previously sold as Vigilant Verify OR.</p></details>
+<details class="faq"><summary>What is the difference between IV Verify and OR Verify?</summary><p>IV Verify is for nurses at the bedside. It labels IV tubing, lines, tubes and other dated items and works out when each is due to be changed. OR Verify is for anesthesia providers in the operating room. It labels syringes and supports barcode documentation and charge capture. Charge capture is a result of OR Verify only.</p></details>
+<details class="faq"><summary>Which hospital units use IV Verify?</summary><p>IV Verify is used in medical, surgical, cardiovascular, neuro, burn, pediatric and neonatal intensive care units and on inpatient units. Each unit has its own label list and its own change rules.</p></details>
+<details class="faq"><summary>What can IV Verify label besides medications?</summary><p>Line labels include arterial line, CVP, PA catheter, PICC line, midline, umbilical venous line and pressure tubing. Tube and drain labels include chest tube, JP drain, NG tube, OG tube and indwelling urinary catheter. Feeding labels include breast milk, tube feeding, TPN and lipids. Other labels include dressings, ventilator circuit, suction, blood products and blank 24-hour and 96-hour labels.</p></details>
+<details class="faq"><summary>What is printed on an IV Verify label?</summary><p>Each label shows the name of the item (brand and generic name for a drug), the date and time it was hung, a space for the nurse's initials, and a black block with the change day and date. A colored band repeats the day it is due, with one color for each day of the week. Smaller tracing labels print alongside the main label, so a line can be identified again at the pump and near the patient.</p></details>
+<details class="faq"><summary>How are tubing-change times decided?</summary><p>Before installation each unit completes an IV Rules Form listing its tubing-change and expiry rules. Vigilant loads those rules onto the printer, and the printer does the date arithmetic every time a label is printed.</p></details>
+<details class="faq"><summary>Does IV Verify need IT, the hospital network or the EHR?</summary><p>No. The printer works on its own and does not need a network or Wi-Fi connection, and most installations need no IT or biomedical engineering involvement. It does not connect to the electronic health record and is not used to store or send patient information. Hospitals that want central control can choose networked device management, and the drug database can be updated by QR code, USB or over the air.</p></details>
+<details class="faq"><summary>How long do setup and training take?</summary><p>The printer arrives loaded with the unit's labels and rules, so most units are printing the same day. Training is available on site or virtually, and one demonstration is usually enough for a nurse to use it.</p></details>
+<details class="faq"><summary>What results have hospitals seen with IV Verify?</summary><p>At Indiana University Health, IV labeling compliance rose from 75% to more than 95% and CLABSIs fell from one to zero. At Northwestern Medicine Delnor Hospital, nurses saved 1 to 2 minutes on every IV tubing setup. At Wellstar, IV line labeling compliance went from 2% to the 70% range after a four-week trial.</p></details>
+<details class="faq"><summary>Does it help with labeling policy and surveys?</summary><p>Every label carries the elements hospital policies commonly require: what the item is, the date and time, the nurse's initials and the change date. Hospitals use IV Verify to support their own labeling policies and the guidance on labeling from The Joint Commission and the Institute for Safe Medication Practices (ISMP).</p></details>
+<details class="faq" style="border-bottom: none"><summary>How does a hospital get started?</summary><p>Start with a demonstration or a free 30-day trial of IV Verify arranged by Vigilant. Vigilant sets up the printer for the unit and trains the staff, and hospitals purchase IV Verify through Baxter. For OR Verify and the ED, PACU and Med-Surg system, contact Vigilant.</p></details>
+</div>
+</section>
+
+<section id="demo" style="background: #026CB5; color: #ffffff">
+<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px"><h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 34px">See it print in your unit</h2><p style="margin: 0; font-size: 18px; line-height: 1.6">The printer arrives with your drug list loaded and needs no network connection, so most units are printing the same day.</p></div>
+<a href="/schedule-a-demo/" style="background: #ffffff; color: #013F6B; text-decoration: none; font-weight: 700; padding: 16px 28px; border-radius: 8px">Schedule a demo</a>
+</div>
+</section>
+</Base>

@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogList from '../../components/BlogList.astro';
+import { posts } from '../../lib/posts.js';
+---
+<Base title="Blog | Vigilant Software" description="Notes on IV line labeling, compliance and infection prevention from Vigilant Software.">
+<BlogList heading="Notes on labeling, compliance and infection prevention" list={posts} />
+</Base>

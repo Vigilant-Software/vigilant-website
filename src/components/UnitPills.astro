@@ -1,0 +1,13 @@
+---
+// "Other units" links at the bottom of a unit page. Leaves out the current unit.
+import { units, unitHref } from '../data/site.js';
+const { current } = Astro.props;
+---
+<section id="units" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px">
+<h2 style="margin: 0 0 20px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 26px">Other units</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+{units.filter((u) => u.slug !== current).map((u) => (
+<a class="pill" href={unitHref(u.slug)}>{u.name}</a>
+))}
+</div>
+</section>

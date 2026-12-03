@@ -1,0 +1,11 @@
+---
+// The blue "free trial" band used in the middle of every unit page.
+import { routes } from '../data/site.js';
+const { title, text } = Astro.props;
+---
+<section id="trial" style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 0">
+<div style="background: #026CB5; color: #ffffff; border-radius: 20px; padding: clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 620px"><h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 30px">{title}</h2><p style="margin: 0; font-size: 17px; line-height: 1.6">{text}</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><a href={routes.trial} style="background: #ffffff; color: #013F6B; text-decoration: none; font-weight: 700; padding: 16px 28px; border-radius: 8px">Start a free trial</a><a href={routes.trialNurse} style="color: #ffffff; font-weight: 600; font-size: 15px">A nurse? Send this to your manager</a></div>
+</div>
+</section>

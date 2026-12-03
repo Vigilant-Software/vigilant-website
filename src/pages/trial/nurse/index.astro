@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+---
+<Base title={"Send the IV Verify Trial to Your Manager | Vigilant"} description={"Are you a nurse who wants IV Verify on your unit? Send your manager the details of the free 30-day trial."} active={""}>
+<section id="top" style="background: #ffffff">
+<div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">For nurses</div>
+<h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">Stop wasting time on handwritten labels.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 540px">IV Verify prints them for you: the drug, the date, the change day and the tracing labels, in seconds.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><a href="#send" style="background: #026CB5; color: #ffffff; padding: 15px 26px; text-decoration: none; font-weight: 700; border-radius: 8px">Send to my manager</a><a href="/trial/" style="font-weight: 700; padding: 15px 6px">Go back</a></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center">
+<a href="https://www.youtube.com/watch?v=VhBl3dHT5SY" aria-label="Play the video" style="position: relative; display: block; width: 100%; max-width: 560px">
+<img src="/images/product/iv-verify-printer-scanner.png" alt="The IV Verify label printer with its handheld barcode scanner, printing a tubing label" style="width: 100%; height: auto; display: block" width="570" height="358" fetchpriority="high">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(2, 108, 181, 0.94); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(11, 37, 64, 0.28)"><svg viewBox="0 0 24 24" width="36" height="36"><path d="M8 5v14l11-7z" fill="#ffffff"></path></svg></span>
+</a>
+<div style="font-size: 13px; color: #4A5B6E">One scan prints the tubing label and its tracing labels. <a href="https://www.youtube.com/watch?v=VhBl3dHT5SY" style="font-weight: 700">Watch the video</a></div>
+</div>
+</div>
+</section>
+<section>
+<div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 20px">Nothing to write</h3><p style="margin: 0; line-height: 1.6; color: #4A5B6E">The date, time and change day print on their own. You add your initials.</p></div>
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 20px">No counting forward</h3><p style="margin: 0; line-height: 1.6; color: #4A5B6E">The printer applies your unit's tubing-change rules.</p></div>
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 20px">More than medications</h3><p style="margin: 0; line-height: 1.6; color: #4A5B6E">Lines, feeding tubes, dressings and breast milk get labels too.</p></div>
+</div>
+</div>
+</section>
+<section id="send">
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 28px">
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 16px; padding: clamp(24px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px; max-width: 820px; text-wrap: balance">Love this for your unit? Send it to your manager.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 760px">A quick message from you can make the difference. We email your unit leader a short introduction to the free trial, with your note. <span class="flag">[TO CONFIRM: what the manager receives]</span></p>
+</div>
+<form data-form="trial-nurse" method="post" style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 16px; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px"><label class="fld">Unit leader's name <small>(required)</small><input name="unit_leader_s_name" type="text" required></label><label class="fld">Unit leader's email address <small>(required)</small><input name="unit_leader_s_email_address" type="email" required></label></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px"><label class="fld">Your name <small>(required)</small><input name="your_name" type="text" required autocomplete="name"></label><label class="fld">Your email address <small>(required)</small><input name="your_email_address" type="email" required autocomplete="email"></label></div>
+<label class="fld">A personal note from you <small>(optional)</small><textarea name="a_personal_note_from_you"></textarea></label>
+<button type="submit" style="align-self: flex-start; background: #026CB5; color: #ffffff; border: none; font: 700 16px 'Open Sans', sans-serif; padding: 15px 28px; border-radius: 8px; cursor: pointer; min-height: 48px">Send to my manager</button>
+
+</form>
+</div>
+</div>
+</section>
+</Base>

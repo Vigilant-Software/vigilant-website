@@ -1,0 +1,93 @@
+/* Site-wide styles: page base, header, footer, blog and small-screen fixes.
+   Styles that came over with the page designs are in pages.css. */
+
+:root {
+  --ground: #F7F9FB;
+  --ink: #0B2540;
+  --blue: #026CB5;
+  --blue-dark: #013F6B;
+  --muted: #4A5B6E;
+  --line: #DDE4EC;
+  --navy: #071A2E;
+  --heading: 'Poppins', system-ui, sans-serif;
+  --body: 'Open Sans', system-ui, sans-serif;
+}
+
+.site-header *, .site-footer * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--ground); }
+img { max-width: 100%; }
+main { display: block; }
+:target { scroll-margin-top: 24px; }
+:focus-visible { outline: 3px solid #F2A900; outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -9999px; top: 0; background: #fff; color: var(--ink); padding: 12px 16px; z-index: 10; }
+.skip-link:focus { left: 8px; top: 8px; }
+
+/* Header */
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.site-header__in { max-width: 1160px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.site-logo { font-family: var(--heading); font-weight: 700; font-size: 24px; color: var(--blue); text-decoration: none; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-weight: 600; font-size: 15px; }
+.site-nav a { color: var(--ink); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--blue); }
+.site-nav a.site-nav__cta { background: var(--blue); color: #fff; padding: 12px 20px; border-radius: 8px; }
+.site-nav a.site-nav__cta:hover { background: var(--blue-dark); color: #fff; }
+.nav-toggle { display: none; font: 600 15px var(--body); color: var(--ink); background: #fff; border: 1px solid #C5CCD6; border-radius: 8px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
+
+@media (max-width: 960px) {
+  .nav-toggle { display: inline-block; }
+  .site-nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav.is-open { display: flex; }
+  .site-nav a { padding: 14px 4px; border-top: 1px solid var(--line); }
+  .site-nav a.site-nav__cta { margin-top: 12px; text-align: center; border-top: 0; padding: 14px 20px; }
+}
+
+/* Footer */
+.site-footer { background: var(--navy); color: #C9D8E8; }
+.site-footer__in { max-width: 1160px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; gap: 20px 48px; justify-content: space-between; font-size: 14px; }
+.site-footer__co { display: flex; flex-direction: column; gap: 6px; }
+.site-footer__name { font-family: var(--heading); font-weight: 700; font-size: 20px; color: #fff; }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start; max-width: 420px; }
+.site-footer__links a { color: #C9D8E8; }
+.site-footer__links a:hover { color: #fff; }
+.site-footer__legal { max-width: 320px; }
+
+/* Forms */
+.form-note { margin: 0; padding: 12px 16px; border-radius: 8px; background: #FFF4D6; color: #5C4300; font-weight: 600; }
+
+/* Resource cards whose file is not linked yet */
+a.res:not([href]) { cursor: default; }
+
+/* Blog post body (Markdown) */
+.post ul, .post ol { font-size: 18px; line-height: 1.75; color: #24384D; margin: 0 0 18px; padding-left: 24px; }
+.post h3 { font: 600 21px var(--heading); margin: 28px 0 10px; color: var(--ink); }
+.post-stat { background: var(--ink); color: #fff; border-radius: 16px; padding: 28px 32px; margin: 28px 0; display: flex; flex-direction: column; gap: 8px; }
+.post-stat b { font: 700 44px/1 var(--heading); }
+.post-stat span { font-size: 16px; line-height: 1.6; color: #C9D8E8; }
+.post-cta { background: #EAF2F9; border-radius: 16px; padding: 28px 32px; margin: 32px 0; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.post-cta div { font: 600 22px var(--heading); max-width: 420px; }
+.post-cta a { background: var(--blue); color: #fff; padding: 15px 26px; text-decoration: none; font-weight: 700; border-radius: 8px; }
+.post-sources { border-top: 1px solid var(--line); padding-top: 18px; font-size: 14px; color: var(--muted); }
+
+/* Legal text */
+.legal-text { font-size: 16px; line-height: 1.7; max-width: 720px; }
+.legal-text h2 { font: 700 22px var(--heading); margin: 32px 0 10px; }
+
+/* Small screens: the page designs set large fixed heading sizes inline. */
+@media (max-width: 600px) {
+  h2[style] { font-size: clamp(24px, 6.4vw, 30px) !important; }
+}
+
+/* The printed-label illustration beside the bedside photo. On narrow screens
+   the two stack, so the connecting lines are hidden and the label is scaled
+   down as one piece to keep the numbered markers lined up with the text. */
+@media (max-width: 899px) {
+  .label-demo__line { display: none; }
+  .label-demo__photo { width: 272px !important; object-fit: cover !important; object-position: 100% 50% !important; margin-top: 20px; }
+}
+@media (max-width: 599px) { .label-demo { flex: none !important; width: 540px; zoom: 0.86; } }
+@media (max-width: 519px) { .label-demo { zoom: 0.72; } }
+@media (max-width: 439px) { .label-demo { zoom: 0.63; } }
+@media (max-width: 389px) { .label-demo { zoom: 0.57; } }
+@media (max-width: 359px) { .label-demo { zoom: 0.5; } }

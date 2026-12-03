@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogList from '../../components/BlogList.astro';
+import { posts, categories, catSlug } from '../../lib/posts.js';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { category: catSlug(c) }, props: { name: c } }));
+}
+const { name } = Astro.props;
+const list = posts.filter((p) => p.category === name);
+---
+<Base title={`${name} | Vigilant Software Blog`} description={`Blog posts about ${name.toLowerCase()} from Vigilant Software.`}>
+<BlogList heading={name} eyebrow="Blog category" list={list} current={name} />
+</Base>

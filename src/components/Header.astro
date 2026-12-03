@@ -1,0 +1,26 @@
+---
+import { nav, routes } from '../data/site.js';
+const { active = '' } = Astro.props;
+---
+<header class="site-header">
+  <div class="site-header__in">
+    <a class="site-logo" href={routes.home}>Vigilant</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={item.label === active ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <a class="site-nav__cta" href={routes.demo}>Schedule a demo</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  }
+</script>

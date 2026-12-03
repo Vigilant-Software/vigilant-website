@@ -1,0 +1,29 @@
+---
+// Blog listing used by the blog index and the category pages.
+import PostCard from './PostCard.astro';
+import { categories, catSlug, fmtDate } from '../lib/posts.js';
+import { routes } from '../data/site.js';
+const { heading, eyebrow = 'Blog', list, current = '' } = Astro.props;
+const [first, ...rest] = list;
+const on = 'padding: 8px 16px; font-size: 14px; background: #EAF2F9; border-color: #026CB5; color: #013F6B';
+const off = 'padding: 8px 16px; font-size: 14px';
+---
+<section style="background: #ffffff; border-bottom: 1px solid #DDE4EC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">{eyebrow}</div>
+<h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">{heading}</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px"><a class="pill" href={routes.blog} style={current === '' ? on : off}>All</a>{categories.map((c) => <a class="pill" href={`/category/${catSlug(c)}/`} style={current === c ? on : off}>{c}</a>)}</div>
+</div>
+</section>
+<section>
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 28px">
+{first && (
+<a href={`/${first.slug}/`} style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 16px; padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #0B2540"><div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">{first.category} &#183; {fmtDate(first.date)}</div><span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; max-width: 820px">{first.title}</span><span style="font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 760px">{first.description}</span><span style="font-weight: 700; color: #026CB5">Read the post &#8594;</span></a>
+)}
+{rest.length > 0 && (
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+{rest.map((post) => <PostCard post={post} />)}
+</div>
+)}
+</div>
+</section>

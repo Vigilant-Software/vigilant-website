@@ -1,0 +1,11 @@
+---
+// The blue "schedule a demo" band at the bottom of a page.
+import { routes } from '../data/site.js';
+const { title, text } = Astro.props;
+---
+<section id="demo" style="background: #026CB5; color: #ffffff">
+<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px"><h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 34px">{title}</h2><p style="margin: 0; font-size: 18px; line-height: 1.6">{text}</p></div>
+<a href={routes.demo} style="background: #ffffff; color: #013F6B; text-decoration: none; font-weight: 700; padding: 16px 28px; border-radius: 8px">Schedule a demo</a>
+</div>
+</section>

@@ -1,0 +1,46 @@
+# Redirects from old WordPress addresses. Format: old  new  status
+
+
+# Old drafts and duplicates
+/home-new / 301
+/home-new/ / 301
+/solutions-new / 301
+/solutions-new/ / 301
+/survey-test / 301
+/survey-test/ / 301
+/our-solutions / 301
+/our-solutions/ / 301
+/our-solutions/intensive-care-units-2 /our-solutions/intensive-care-units/ 301
+/our-solutions/intensive-care-units-2/ /our-solutions/intensive-care-units/ 301
+
+# IV Rules Form had three addresses
+/trial/iv-rules /iv-rules-form/ 301
+/trial/iv-rules/ /iv-rules-form/ 301
+/iv_rule_form /iv-rules-form/ 301
+/iv_rule_form/ /iv-rules-form/ 301
+/no-charge-trial /trial/ 301
+/no-charge-trial/ /trial/ 301
+
+# Pages not rebuilt yet. Temporary (302) so they can come back at the same address.
+/our-solutions/pharmacy / 302
+/our-solutions/pharmacy/ / 302
+/our-solutions/hospital-pharmacies / 302
+/our-solutions/hospital-pharmacies/ / 302
+/ip /our-solutions/intensive-care-units/ 302
+/ip/ /our-solutions/intensive-care-units/ 302
+/corewell / 302
+/corewell/ / 302
+/labeling-amc / 302
+/labeling-amc/ / 302
+/labeling-rhs / 302
+/labeling-rhs/ / 302
+/labeling-childrens / 302
+/labeling-childrens/ / 302
+/codonics /our-solutions/anesthesia-syringe-labels/ 302
+/codonics/ /our-solutions/anesthesia-syringe-labels/ 302
+/purchase-order /contact-us/ 302
+/purchase-order/ /contact-us/ 302
+/template-gallery /clinician-resources/ 302
+/template-gallery/ /clinician-resources/ 302
+/careers /about-us/ 302
+/careers/ /about-us/ 302

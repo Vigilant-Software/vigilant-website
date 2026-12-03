@@ -1,0 +1,18 @@
+---
+import { site, footerLinks } from '../data/site.js';
+---
+<footer class="site-footer">
+  <div class="site-footer__in">
+    <div class="site-footer__co">
+      <div class="site-footer__name">Vigilant</div>
+      <div>{site.address}</div>
+      <div>{site.phone}</div>
+    </div>
+    <div class="site-footer__links">
+      {footerLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
+    <div class="site-footer__legal">
+      IV VERIFY is a trademark of {site.trademarkOwner}. IV Verify is distributed by Baxter.
+    </div>
+  </div>
+</footer>

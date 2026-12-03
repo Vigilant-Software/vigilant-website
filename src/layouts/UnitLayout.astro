@@ -1,0 +1,27 @@
+---
+// The one template for every unit page (NICU, CVICU, Neuro ICU, ...).
+// It fixes the order of the sections and supplies the parts that are the same
+// on every unit page: the free-trial band, the "Other units" links and the
+// demo band. Each unit page fills in the named slots with its own content.
+import Base from './Base.astro';
+import TrialBand from '../components/TrialBand.astro';
+import UnitPills from '../components/UnitPills.astro';
+import DemoCta from '../components/DemoCta.astro';
+import { units } from '../data/site.js';
+
+const { unit, title, description } = Astro.props;
+const u = units.find((x) => x.slug === unit);
+if (!u) throw new Error(`Unknown unit "${unit}". Add it to src/data/units.js.`);
+---
+<Base title={title} description={description} active="By unit">
+  <slot name="hero" />
+  <slot name="benefits" />
+  <slot name="how" />
+  <slot name="labels" />
+  <TrialBand title={`Try it in your ${u.label} free for 30 days`} text={u.trialText} />
+  <slot name="more-labels" />
+  <slot name="quote" />
+  <slot name="faq" />
+  <UnitPills current={u.slug} />
+  <DemoCta title={`See it print in your ${u.label}`} text={u.demoText} />
+</Base>

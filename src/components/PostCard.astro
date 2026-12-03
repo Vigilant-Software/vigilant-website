@@ -1,0 +1,5 @@
+---
+import { fmtDate } from '../lib/posts.js';
+const { post } = Astro.props;
+---
+<a class="res" href={`/${post.slug}/`}><i>{post.category} &#183; {fmtDate(post.date)}</i><b>{post.title}</b><u>Read</u></a>
