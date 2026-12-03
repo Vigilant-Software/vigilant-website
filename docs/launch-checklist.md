@@ -5,13 +5,15 @@ page carries a "do not index" tag and `robots.txt` blocks crawlers.
 
 ## To see it on a preview address
 
-1. In Cloudflare Pages, connect the GitHub repository `Vigilant-Software/vigilant-website`.
-2. Build command `npm run build`. Output folder `dist`.
-3. Do not attach the vigilantsoftware.io domain yet.
+1. Cloudflare dashboard → Workers & Pages → Create → Workers → import the GitHub
+   repository `Vigilant-Software/vigilant-website`.
+2. Build command `npm run build`. The rest comes from `wrangler.jsonc`.
+3. Pick `site-build` as the production branch for now, or merge it into `main` first.
+4. Do not attach the vigilantsoftware.io domain yet.
 
-The preview address is public to anyone who has the link. Pages on it are kept
-out of search results, but they are not password protected. Cloudflare Access
-can put a login in front of it.
+The workers.dev address is public to anyone who has the link. Pages on it are
+kept out of search results, but they are not password protected. Cloudflare
+Access can put a login in front of it.
 
 ## Must be done before launch
 
@@ -37,7 +39,8 @@ can put a login in front of it.
 ## To launch
 
 1. Set `launched: true` in `src/data/site.js`. The build stops if anything above is still open.
-2. Attach vigilantsoftware.io to the Cloudflare Pages project and change DNS.
+2. Attach vigilantsoftware.io to the Worker as a custom domain. This needs the
+   domain's DNS on Cloudflare. Then turn off the workers.dev address.
 3. Submit `https://vigilantsoftware.io/sitemap-index.xml` in Google Search Console.
 
 ## Open items by page

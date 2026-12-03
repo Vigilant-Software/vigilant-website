@@ -2,8 +2,8 @@
 
 The public website for Vigilant Software (vigilantsoftware.io). It is a static
 site: plain HTML, CSS and a few lines of JavaScript, built with
-[Astro](https://astro.build) and meant to be hosted on Cloudflare Pages.
-There is no WordPress, no database and no server.
+[Astro](https://astro.build) and hosted on Cloudflare Workers (static assets).
+There is no WordPress, no database and no server code.
 
 ## Run it
 
@@ -16,7 +16,16 @@ npm run flags     # lists everything still unfinished, page by page
 
 `npm run build` fails if any internal link, anchor or image is broken.
 
-Cloudflare Pages settings: build command `npm run build`, output folder `dist`.
+## Hosting on Cloudflare
+
+In the Cloudflare dashboard: Workers & Pages → Create → Workers → import the
+`Vigilant-Software/vigilant-website` repository. Build command `npm run build`.
+Everything else (the `dist` folder, the 404 page, preview addresses) is set in
+`wrangler.jsonc`. Each push to the production branch deploys; pushes to other
+branches get a preview address.
+
+Use Workers, not Pages, and not the retired "Workers Sites". A custom domain on
+Workers requires the domain's DNS to be on Cloudflare.
 
 ## Where things are
 
@@ -32,6 +41,7 @@ Cloudflare Pages settings: build command `npm run build`, output folder `dist`.
 | Blog post template | `src/pages/[slug].astro` |
 | Images | `public/images/` |
 | Redirects from old WordPress addresses | `public/_redirects` |
+| Cloudflare settings | `wrangler.jsonc` |
 | Colors and shared styles | `src/styles/global.css`, `pages.css` |
 
 Web addresses match the old WordPress site wherever a page carried over.

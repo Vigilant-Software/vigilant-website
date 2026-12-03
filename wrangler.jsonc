@@ -1,0 +1,19 @@
+// Cloudflare Workers settings for the site (static assets only, no server code).
+// In Cloudflare: Workers & Pages -> Create -> Workers -> import this repository.
+// Build command: npm run build. Wrangler reads this file for the rest.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vigilant-website",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // workers.dev and preview addresses are public to anyone with the link.
+  // Pages on them carry a "do not index" tag until launch.
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {},
+  "observability": { "enabled": true }
+}
