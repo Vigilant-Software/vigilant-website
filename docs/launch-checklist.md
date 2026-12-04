@@ -22,7 +22,7 @@ Access can put a login in front of it.
 - [ ] **Resource files.** 20 cards on Resources and Clinician resources have no PDF or video linked.
 - [ ] **Blog.** 40 posts still to move. See `blog-migration.md`.
 - [ ] **Placeholders.** Everything listed under "Open items by page" below.
-- [ ] **Logo.** The header shows the word "Vigilant" and the browser-tab icon is a stand-in. Needs the real logo file.
+- [x] **Logo.** Header, footer and browser-tab icon use the Vigilant logo (traced to SVG from `vigilant.png` in the brand Drive folder). Swap in the designer's original vector file if one turns up.
 - [ ] **Images.** The product photos, customer logos and label images are screen captures of the current site and of the files sent in chat. Replace with the original files for sharpness.
 - [ ] **Old file links.** PDFs and images under `/wp-content/uploads/` on the current site stop working unless they are copied to the same paths or redirected.
 - [ ] **Redirect decisions.** `public/_redirects` sends these old pages somewhere temporary. Decide for each: rebuild, or make the redirect permanent.
