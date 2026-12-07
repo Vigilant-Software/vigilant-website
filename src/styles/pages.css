@@ -39,7 +39,8 @@ fieldset.rg legend{font:600 15px 'Open Sans',sans-serif;color:#0B2540;padding:0 
 .hs:hover .tip,.hs:focus .tip{opacity:1}
 .mq{display:flex;width:max-content;animation:mq 36s linear infinite}
 .mqi{flex:none;width:160px;height:56px;margin-right:56px;display:flex;align-items:center;justify-content:center;font:600 17px/1.15 Poppins,sans-serif;color:#0B2540;text-align:center}
-.mqi img{max-width:160px;max-height:56px;display:block}
+.mqi img{max-width:160px;max-height:56px;width:auto;height:auto;display:block}
+.mqi--wide{width:200px}.mqi--wide img{max-width:200px}
 .mq:hover{animation-play-state:paused}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.mq{animation-duration:120s}}
