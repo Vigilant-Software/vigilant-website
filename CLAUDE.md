@@ -8,12 +8,8 @@ People on the Vigilant team ask Claude to make website changes from the Marketin
 
 1. **Never commit to `main`.** `main` deploys to production. Create a branch named for the change (for example `update-nicu-faq`), commit there, push, and open a pull request.
 2. **Build before pushing.** Run `npm ci` once, then `npm run build`. The build fails on broken links, anchors or images. Fix any failure before you push. Run `npm run flags` to list unfinished placeholders.
-3. **The pull request description must include:**
-   - what changed, page by page, in plain language
-   - every new or changed claim, number, customer name, logo or quote, each marked as one of: **approved**, **needs claims owner**, or **needs documented permission**
-   - "Requires Baxter marketing review + Vigilant brand review" if the change touches anything that mentions Baxter
-   - the preview address, if Cloudflare posted one for the branch
-4. **Tell the person** what you changed, give them the pull request link, and name who needs to approve it. Do not merge your own pull request.
+3. **The pull request description** says what changed, page by page, in plain language. Nothing else: no approval status, review notes or permission details, because this repository is public (see below).
+4. **Tell the person, in the chat,** what you changed and give them the pull request link and the preview link (the workflow comments it on the pull request). In the same message, list every new or changed claim, number, customer name, logo or quote, each marked as one of: **approved**, **needs claims owner**, or **needs documented permission**. Say "Requires Baxter marketing review + Vigilant brand review" if the change touches anything that mentions Baxter, and name who needs to approve it. Do not merge your own pull request.
 5. **Never set `launched: true`** in `src/data/site.js`, and never attach or change domains, DNS or Cloudflare settings. Fox does those.
 
 ## Content rules (these apply to every page, post, alt text, FAQ and meta description)
@@ -30,6 +26,10 @@ People on the Vigilant team ask Claude to make website changes from the Marketin
 
 If a request would break one of these rules, don't make that part of the change. Tell the person why, and offer a compliant version.
 
+## This repository is public
+
+Anyone can read this repository, including its pull requests and commit history, even after they are closed. Never commit internal notes: compliance or claims reviews, customer permission status, approval discussions, pricing, Baxter details, or anything else confidential. Keep those in the Marketing project in Claude, and keep pull request descriptions to plain descriptions of what changed.
+
 ## Open compliance items
 
-`docs/compliance-review.md` lists content already on the site that does not yet meet these rules. Don't add new content that repeats those patterns. If someone asks you to fix one of the items, fix it and tick it off in that file.
+The Marketing project doc `claude/website-compliance-review.md` lists content already on the site that does not yet meet these rules. Read it before changing page copy. Don't add new content that repeats those patterns. If someone asks you to fix one of the items, fix it on the site and tick it off in that project doc, not in this repository.
