@@ -15,7 +15,7 @@ its current address: the Markdown file name must equal the slug shown here.
 
 ## Posts
 
-- [x] how-hospitals-are-reducing-clabsi-rates-with-one-simple-change (rewritten as why-consistent-iv-line-labeling-matters; the old address redirects)
+- [x] how-hospitals-are-reducing-clabsi-rates-with-one-simple-change
 - [ ] automation-technology-nurses-want-enhancing-efficiency-and-empowering-care
 - [ ] the-persistent-challenge-of-medication-errors-and-how-to-overcome-it
 - [ ] improve-iv-infusion-safety

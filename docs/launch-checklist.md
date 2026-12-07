@@ -60,8 +60,10 @@ listed once here; both are set in `src/data/site.js`.
 ### /contact-us/
 - "contact" form is not connected
 
-### /why-consistent-iv-line-labeling-matters/
+### /how-hospitals-are-reducing-clabsi-rates-with-one-simple-change/
 - [AUTHOR NAME]
+- [SOURCE NEEDED]
+- [CUSTOMER EXAMPLE: the current post names a hospital. Use it only with that hospital’s approval.]
 
 ### /iv-rules-form/
 - "iv-rules" form is not connected
