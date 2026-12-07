@@ -13,7 +13,7 @@ export const site = {
 
   address: '6301 Gaston Ave, Dallas, TX 75214',
   phone: '214-843-0805',
-  trademarkOwner: '[VIGILANT LEGAL ENTITY NAME]',
+  trademarkOwner: 'Vigilant Labels, Inc.',
   salesEmail: 'sales@vigilantsoftware.io',
   supportEmail: 'support@vigilantsoftware.io',
   video: 'https://www.youtube.com/watch?v=VhBl3dHT5SY',
