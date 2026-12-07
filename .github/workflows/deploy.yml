@@ -48,8 +48,10 @@ jobs:
         run: |
           name=$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g' | cut -c1-40)
           npx wrangler preview --name "$name" | tee preview.log
-          url=$(grep -oE 'https://[^ ]+\.workers\.dev[^ ]*' preview.log | head -1)
+          # Real addresses only: skip the example addresses Wrangler prints, which contain < >.
+          url=$(grep -oE 'https://[a-z0-9-]+(\.[a-z0-9-]+)*\.workers\.dev[^ <>]*' preview.log | head -1)
           echo "url=$url" >> "$GITHUB_OUTPUT"
+          if [ -z "$url" ]; then echo "::warning::Cloudflare published the preview but returned no link. Check the Worker's Previews section in the Cloudflare dashboard."; fi
 
       - name: Comment preview link
         if: steps.preview.outputs.url != ''
