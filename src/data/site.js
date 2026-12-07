@@ -12,7 +12,7 @@ export const site = {
   launched: false,
 
   address: '6301 Gaston Ave, Dallas, TX 75214',
-  phone: '[ONE PHONE NUMBER]',
+  phone: '214-843-0805',
   trademarkOwner: '[VIGILANT LEGAL ENTITY NAME]',
   salesEmail: 'sales@vigilantsoftware.io',
   supportEmail: 'support@vigilantsoftware.io',
@@ -39,7 +39,6 @@ export const routes = {
   demo: '/schedule-a-demo/',
   trial: '/trial/',
   trialNurse: '/trial/nurse/',
-  trialManager: '/trial/manager/',
   ivRules: '/iv-rules-form/',
   blog: '/blogs/',
   privacy: '/privacy-policy/',
@@ -48,14 +47,44 @@ export const routes = {
   orTerms: '/verify-or-service-terms/',
 };
 
-export const nav = [
-  { label: 'IV Verify', href: routes.ivVerify },
-  { label: 'OR Verify', href: routes.orVerify },
-  { label: 'ED / PACU / Med-Surg', href: routes.ed },
-  { label: 'By unit', href: '/#units' },
-  { label: 'Resources', href: routes.resources },
-  { label: 'Support', href: routes.support },
-];
+// The main menu. Solutions opens a wide panel with one column per product.
+// Resources and Support open short dropdowns.
+export const menu = {
+  solutions: [
+    {
+      title: 'IV Verify',
+      links: [{ label: 'Overview', href: routes.ivVerify, note: 'IV line labels for ICU drips, with tubing change dates' }],
+      unitsLabel: 'By unit',
+    },
+    {
+      title: 'OR Verify',
+      links: [{ label: 'Overview', href: routes.orVerify, note: 'Syringe labels for anesthesia, with a barcode for the EHR' }],
+    },
+    {
+      title: 'ED, PACU and Med-Surg',
+      links: [
+        { label: 'Emergency department', href: routes.ed },
+        { label: 'PACU', href: routes.ed },
+        { label: 'Med-Surg', href: routes.ed },
+      ],
+      extraLabel: 'Get started',
+      extra: [
+        { label: 'Start a free trial', href: routes.trial },
+        { label: 'Schedule a demo', href: routes.demo },
+      ],
+    },
+  ],
+  resources: [
+    { label: 'Product information', href: routes.resources, note: 'Brochures, specs and videos' },
+    { label: 'Clinician resources', href: routes.clinicianResources, note: 'Training decks, quick guides, cleaning steps' },
+    { label: 'Blog', href: routes.blog },
+  ],
+  support: [
+    { label: 'Technical support', href: routes.support },
+    { label: 'IV Rules form', href: routes.ivRules, note: "Send your unit's IV rules for setup" },
+    { label: 'Contact sales', href: routes.contact },
+  ],
+};
 
 export const footerLinks = [
   { label: 'About', href: routes.about },
