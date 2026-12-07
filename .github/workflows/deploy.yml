@@ -1,0 +1,61 @@
+# Builds the site on every pull request and push to main.
+# - Pull requests: build, then publish a Cloudflare Preview and comment its link on the PR.
+# - Push to main (a merged PR): build, then deploy to the live Worker.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Edit Cloudflare Workers)
+# and CLOUDFLARE_ACCOUNT_ID. Until they are added, the workflow only checks
+# that the site builds; it does not deploy or publish previews.
+name: Build and deploy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Fails on broken links, anchors or images (see scripts/postbuild.mjs).
+      - run: npm run build
+
+      - name: Deploy to production
+        if: github.event_name == 'push' && env.CLOUDFLARE_API_TOKEN != ''
+        run: npx wrangler deploy
+
+      - name: Publish preview
+        id: preview
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          name=$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g' | cut -c1-40)
+          npx wrangler preview --name "$name" | tee preview.log
+          url=$(grep -oE 'https://[^ ]+\.workers\.dev[^ ]*' preview.log | head -1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview link
+        if: steps.preview.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ steps.preview.outputs.url }}
+        run: |
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body "Preview for this branch: $URL"
