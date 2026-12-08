@@ -117,3 +117,7 @@ a.res:not([href]) { cursor: default; }
 @media (max-width: 439px) { .label-demo { zoom: 0.63; } }
 @media (max-width: 389px) { .label-demo { zoom: 0.57; } }
 @media (max-width: 359px) { .label-demo { zoom: 0.5; } }
+.legal-text h3 { font: 700 18px var(--heading); margin: 26px 0 8px; }
+.legal-text h4 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
+.legal-text ul, .legal-text ol { padding-left: 22px; }
+.legal-text li { margin: 4px 0; }
