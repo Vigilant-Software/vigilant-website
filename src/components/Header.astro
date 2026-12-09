@@ -10,6 +10,7 @@ const { active = '' } = Astro.props;
       {nav.map((item) => (
         <a href={item.href} aria-current={item.label === active ? 'page' : undefined}>{item.label}</a>
       ))}
+      <a class="site-nav__cta" href={routes.labelMaker} aria-current={active === 'Label maker' ? 'page' : undefined}>Label maker</a>
       <a class="site-nav__cta" href={routes.demo}>Schedule a demo</a>
     </nav>
   </div>
