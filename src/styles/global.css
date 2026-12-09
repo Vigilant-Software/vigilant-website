@@ -112,9 +112,9 @@ a.res:not([href]) { cursor: default; }
 /* The printed-label illustration beside the bedside photo. On narrow screens
    the two stack, so the connecting lines are hidden and the label is scaled
    down as one piece to keep the numbered markers lined up with the text. */
-@media (max-width: 899px) {
+@media (max-width: 956px) {
   .label-demo__line { display: none; }
-  .label-demo__photo { width: 272px !important; object-fit: cover !important; object-position: 100% 50% !important; margin-top: 20px; }
+  .label-demo__photo { width: 272px !important; object-fit: cover !important; object-position: 100% 50% !important; margin: 20px calc(50% - 136px) 0; }
 }
 @media (max-width: 599px) { .label-demo { flex: none !important; width: 540px; zoom: 0.86; } }
 @media (max-width: 519px) { .label-demo { zoom: 0.72; } }
