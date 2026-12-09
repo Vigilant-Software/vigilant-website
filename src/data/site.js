@@ -16,7 +16,7 @@ export const site = {
   trademarkOwner: 'Vigilant Labels, Inc.',
   salesEmail: 'sales@vigilantsoftware.io',
   supportEmail: 'support@vigilantsoftware.io',
-  video: 'https://www.youtube.com/watch?v=VhBl3dHT5SY',
+  video: 'https://vigilantsoftware.io/wp-content/uploads/2025/05/Scan-and-print.mp4',
   social: [
     'https://www.linkedin.com/company/vigilantsoftware/',
     'https://www.facebook.com/VigilantVerify214/',
@@ -66,8 +66,9 @@ export const menu = {
       links: [{ label: 'Overview', href: routes.orVerify, note: 'Syringe labels for anesthesia, with a barcode for the EHR' }],
       sections: [
         { label: 'By facility type', links: [
-          { label: 'Ambulatory surgery center', href: routes.orVerify },
+          { label: 'Ambulatory surgery center (ASC)', href: routes.orVerify },
           { label: 'Critical access hospital', href: routes.orVerify },
+          { label: 'Academic medical center', href: routes.orVerify },
           { label: 'Acute care hospital', href: routes.orVerify },
         ] },
       ],
