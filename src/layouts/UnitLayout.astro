@@ -12,12 +12,15 @@ import { units } from '../data/site.js';
 const { unit, title, description } = Astro.props;
 const u = units.find((x) => x.slug === unit);
 if (!u) throw new Error(`Unknown unit "${unit}". Add it to src/data/units.js.`);
+import LogoMarquee from '../components/LogoMarquee.astro';
+import PrinterDemo from '../components/PrinterDemo.astro';
 ---
 <Base title={title} description={description} active="By unit">
   <slot name="hero" />
+  <LogoMarquee />
   <slot name="benefits" />
   <slot name="how" />
-  <slot name="labels" />
+  <PrinterDemo />
   <TrialBand title={`Try it in your ${u.label} free for 30 days`} text={u.trialText} />
   <slot name="more-labels" />
   <slot name="quote" />

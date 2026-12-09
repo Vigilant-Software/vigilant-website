@@ -2,6 +2,7 @@
 // Interactive printer: tap the touchscreen, the label prints with today's date
 // and the change date from an example rule. Data: src/data/medLabels.js and
 // src/data/miscLabels.js.
+import '../styles/printer-demo.css';
 ---
 <section id="label" class="pd-wrap">
 <div class="pd">
@@ -27,78 +28,7 @@
 </div>
 </section>
 
-<style is:global>
-.pd-wrap{max-width:1160px;margin:0 auto;padding:72px 24px 24px}
-.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;background:#fff;border:1px solid #DDE4EC;border-radius:18px;padding:clamp(20px,3vw,40px)}
-@media (max-width:860px){.pd{grid-template-columns:minmax(0,1fr)}}
-.pd .k{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#026CB5}
-.pd h2{margin:6px 0 10px;font:700 clamp(24px,2.6vw,32px)/1.15 Poppins,sans-serif}
-.pd .lead{margin:0 0 18px;font-size:17px;line-height:1.6;color:#4A5B6E}
-.pd-card{background:#F3F6F9;border-radius:14px;padding:16px}
-.pd-title{font-weight:700;margin-bottom:10px}
-.pd-out{position:relative}
-.pd-out__fit{transform-origin:top left;width:580px}
-.pd-out__label{position:relative;width:560px}
-.pd-out.is-shown .pd-out__label{animation:pop .45s ease .9s both}
-@keyframes pop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-.pd-rule{margin:12px 0 4px;font-weight:600;color:#24384D}
-.pd-fine{margin:0;font-size:13px;line-height:1.5;color:#5B6B7D}
-.pd .cta{display:inline-block;margin-top:18px;background:#026CB5;color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:8px;transition:transform .15s}
-.pd .cta:hover{transform:scale(1.05)}
-.pd-hint{text-align:center;color:#4A5B6E;font-size:14px;margin:14px 0 0}
 
-/* numbered dots on the printed label */
-.pd-dot{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px!important;border-radius:50%;border:2px solid #fff;background:#026CB5;color:#fff;font:700 14px 'Open Sans',sans-serif;cursor:pointer;padding:0;z-index:5;box-shadow:0 0 0 3px rgba(2,108,181,.25);transition:transform .15s}
-.pd-dot{transform:scale(var(--inv,1))}
-.pd-dot:hover,.pd-dot:focus-visible{transform:scale(calc(var(--inv,1) * 1.2));z-index:6}
-.pd-tip{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);background:#0B2540;color:#fff;font:600 15px 'Open Sans',sans-serif;padding:7px 11px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-.pd-dot:hover .pd-tip,.pd-dot:focus .pd-tip{opacity:1}
-
-/* printer shells: both use the same screen and slot positions */
-.pd-printer{position:relative;width:100%;max-width:500px;margin:0 auto;aspect-ratio:560/648}
-.pd-photo{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pd-screen{position:absolute;left:30.9%;top:11.4%;width:37.9%;height:17.2%;overflow:hidden;border-radius:3px;background:#DDEFF8}
-.pd-slot{position:absolute;left:20.7%;top:68.9%;width:61.4%;z-index:4}
-.pd-paper{position:relative;height:0;overflow:hidden;margin:0 8%;border-radius:0 0 6px 6px;transform:perspective(600px) rotateX(-6deg);transform-origin:top center;transition:height 1.4s steps(24,end);box-shadow:0 8px 18px rgba(0,0,0,.35)}
-.pd-paper.is-out{height:var(--h,180px)}
-.pd-paper__in{transform-origin:bottom left;width:580px;background:#F4F3EF;padding:10px;border-radius:0 0 10px 10px;position:absolute;bottom:0;left:0}
-
-.pd-printer--drawn .dr-body{position:absolute;left:3%;right:3%;top:28%;bottom:2%;border-radius:40px 40px 16px 16px;background:linear-gradient(180deg,#77706c,#4f4946 60%,#45403d)}
-.pd-printer--drawn .dr-hood{position:absolute;left:12%;right:12%;top:2%;height:44%;border-radius:44px 44px 18px 18px;background:linear-gradient(180deg,#3a3634,#262423)}
-.pd-printer--drawn .dr-bezel{position:absolute;left:27%;top:8.4%;width:46%;height:24%;border-radius:12px;background:#0d0d0d}
-.pd-printer--drawn .dr-btn{position:absolute;left:38%;top:34.5%;width:24%;height:5%;border-radius:999px;border:2px solid #c0392b;background:#121212;display:flex;align-items:center;justify-content:center}
-.pd-printer--drawn .dr-name{position:absolute;left:0;right:0;top:51%;text-align:center;font:700 clamp(16px,5.4vw,26px) Arial,Helvetica,sans-serif;color:#1d1b1a;letter-spacing:.01em}
-.pd-printer--drawn .dr-front{position:absolute;left:8%;right:8%;top:64%;bottom:4%;border-radius:14px;background:linear-gradient(180deg,#2a2827,#1b1a19)}
-.pd-printer--drawn .dr-slotline{position:absolute;left:20.7%;width:61.4%;top:69.2%;height:4px;border-radius:2px;background:#d9d9d9}
-
-/* touchscreen UI, sized to the screen */
-.ps{position:absolute;inset:0;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;color:#0B2540;padding:calc(3 * var(--sh, 1px)) calc(3 * var(--sw, 1px))}
-.ps button{font:inherit;cursor:pointer;border:0}
-.ps__hd{text-align:center;font-size:calc(8.5 * var(--sh, 1px));font-weight:700;color:#3a5a7a;margin-bottom:calc(2 * var(--sh, 1px))}
-.ps__grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:calc(3 * var(--sh, 1px)) calc(3 * var(--sw, 1px))}
-.ps .ps__cat{min-width:0;overflow:hidden;padding:0 2px;background:#1F5FB0;color:#fff;font-weight:700;font-size:calc(9 * var(--sh, 1px));line-height:1.05;border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);transition:background .15s}
-.ps__cat:hover,.ps__ip:hover{background:#2E77D0}
-.ps__ft{display:flex;justify-content:space-between;align-items:center;font-size:calc(6.5 * var(--sh, 1px));color:#3a5a7a;margin-top:calc(2 * var(--sh, 1px))}
-.ps__brand{letter-spacing:.2em;font-size:calc(7.5 * var(--sh, 1px))}
-.ps__bar{display:flex;align-items:center;justify-content:space-between;font-size:calc(11 * var(--sh, 1px));color:#3a5a7a;margin-bottom:calc(2 * var(--sh, 1px))}
-.ps__exp{font-size:calc(8.5 * var(--sh, 1px));font-weight:700}
-.ps__nav{display:flex;gap:calc(3 * var(--sw, 1px))}
-.ps .ps__ic{background:none;padding:0;line-height:0}
-.ps__ic[disabled]{opacity:.3;cursor:default}
-.ps__list{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;grid-template-rows:repeat(3,1fr);gap:calc(3 * var(--sh, 1px)) calc(3 * var(--sw, 1px))}
-.ps .ps__item{background:#fff;color:#1F5FB0;font-weight:700;font-size:calc(9.5 * var(--sh, 1px));border-radius:3px;text-align:left;padding:0 calc(3 * var(--sw, 1px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .12s,color .12s}
-.ps__item:hover{background:#1F5FB0;color:#fff}
-.ps--print{justify-content:space-between;padding:calc(6 * var(--sh, 1px)) calc(6 * var(--sw, 1px))}
-.ps__name{font-size:calc(11 * var(--sh, 1px));font-weight:700}
-.ps__warn{display:flex;align-items:center;gap:calc(3 * var(--sw, 1px));font-size:calc(9 * var(--sh, 1px));font-weight:700}
-.ps__warn svg{width:calc(12 * var(--sh, 1px));height:calc(11 * var(--sh, 1px))}
-.ps__printing{text-align:center;color:#1F5FB0;font-size:calc(8.5 * var(--sh, 1px));font-weight:700;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){.pd-paper{transition:none}.pd-out.is-shown .pd-out__label{animation:none}.ps__printing{animation:none}}
-
-.pd-dot--r .pd-tip{left:auto;right:-6px;transform:none}
-
-</style>
 
 <script>
 import { medCategories as MED_CATEGORIES } from '../data/medLabels.js';

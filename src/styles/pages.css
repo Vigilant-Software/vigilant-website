@@ -73,12 +73,14 @@ fieldset.rg legend{font:600 15px 'Open Sans',sans-serif;color:#0B2540;padding:0 
 /* OR Verify case-set tabs */
 .ortabs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ortabs input{position:absolute;opacity:0;pointer-events:none}
-.ortabs label{padding:10px 20px;border-radius:999px;border:2px solid #026CB5;color:#026CB5;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.ortabs label{transition:transform .15s ease,background .15s,color .15s;padding:10px 20px;border-radius:999px;border:2px solid #026CB5;color:#026CB5;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
 .ortabs input:checked+label{background:#026CB5;color:#fff}
 .ortabs input:focus-visible+label{outline:3px solid #9CCBEE;outline-offset:2px}
-.ortabs__panel{display:none;order:2;width:100%;margin-top:14px;background:#fff;border:1px solid #DDE4EC;border-radius:16px;padding:clamp(18px,3vw,32px);grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:36px;align-items:start}
-.ortabs__panel img{width:100%;height:auto;display:block;border-radius:8px}
+.ortabs__panel{display:none;order:2;width:100%;margin-top:14px;background:#fff;border:1px solid #DDE4EC;border-radius:16px;padding:clamp(18px,3vw,32px);grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:36px;align-items:start}
+.ortabs__sheet{width:100%;position:relative}
+.ortabs__fit{transform-origin:top left;width:max-content}
 .ortabs__text{display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.6;color:#4A5B6E}
 .ortabs__text p{margin:0}.ortabs__text strong{color:#0B2540}
 #ortab-general:checked~[data-tab=general],#ortab-ob:checked~[data-tab=ob],#ortab-vascular:checked~[data-tab=vascular],#ortab-neuro:checked~[data-tab=neuro]{display:grid}
 @media (max-width:700px){.ortabs__panel{grid-template-columns:1fr}}
+.ortabs label:hover{transform:scale(1.06)}
