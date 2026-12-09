@@ -54,25 +54,35 @@ export const menu = {
     {
       title: 'IV Verify',
       links: [{ label: 'Overview', href: routes.ivVerify, note: 'IV line labels for ICU drips, with tubing change dates' }],
-      unitsLabel: 'By unit',
+      sections: [
+        { label: 'By unit', units: true, links: [
+          { label: 'Med-Surg / Telemetry', href: routes.ivVerify },
+          { label: 'Oncology', href: routes.ivVerify },
+        ] },
+      ],
     },
     {
       title: 'OR Verify',
       links: [{ label: 'Overview', href: routes.orVerify, note: 'Syringe labels for anesthesia, with a barcode for the EHR' }],
+      sections: [
+        { label: 'By facility type', links: [
+          { label: 'Ambulatory surgery center', href: routes.orVerify },
+          { label: 'Critical access hospital', href: routes.orVerify },
+          { label: 'Acute care hospital', href: routes.orVerify },
+        ] },
+      ],
     },
     {
-      title: 'ED, PACU and Med-Surg',
+      title: 'ED and PACU',
       links: [
         { label: 'Emergency department', href: routes.ed },
         { label: 'PACU', href: routes.ed },
-        { label: 'Med-Surg', href: routes.ed },
-      ],
-      extraLabel: 'Get started',
-      extra: [
-        { label: 'Start a free trial', href: routes.trial },
-        { label: 'Schedule a demo', href: routes.demo },
       ],
     },
+  ],
+  getStarted: [
+    { label: 'Start a free 30-day trial', href: routes.trial },
+    { label: 'Schedule a demo', href: routes.demo },
   ],
   resources: [
     { label: 'Product information', href: routes.resources, note: 'Brochures, specs and videos' },

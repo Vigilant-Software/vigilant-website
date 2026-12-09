@@ -12,16 +12,23 @@ const section = ['IV Verify', 'OR Verify', 'ED / PACU / Med-Surg', 'By unit'].in
       <div class="nav-dd">
         <button type="button" class="nav-dd__btn" aria-expanded="false" aria-current={section === 'Solutions' ? 'true' : undefined}>Solutions<span class="nav-car" aria-hidden="true"></span></button>
         <div class="nav-panel nav-panel--wide">
-          {menu.solutions.map((col, i) => (
+          {menu.solutions.map((col) => (
             <div class="nav-col">
               <p class="nav-col__title">{col.title}</p>
               {col.links.map((l) => <a href={l.href}>{l.label}{l.note && <small>{l.note}</small>}</a>)}
-              {i === 0 && <p class="nav-col__label">{col.unitsLabel}</p>}
-              {i === 0 && units.map((u) => <a class="nav-sub" href={unitHref(u.slug)}>{u.name}</a>)}
-              {col.extra && <p class="nav-col__label">{col.extraLabel}</p>}
-              {col.extra && col.extra.map((l) => <a href={l.href}>{l.label}</a>)}
+              {(col.sections || []).map((sec) => (
+                <Fragment>
+                  <p class="nav-col__label">{sec.label}</p>
+                  {sec.units && units.map((u) => <a class="nav-sub" href={unitHref(u.slug)}>{u.name}</a>)}
+                  {sec.links.map((l) => <a class="nav-sub" href={l.href}>{l.label}</a>)}
+                </Fragment>
+              ))}
             </div>
           ))}
+          <div class="nav-start">
+            <span>Get started</span>
+            {menu.getStarted.map((l) => <a href={l.href}>{l.label}</a>)}
+          </div>
         </div>
       </div>
       <div class="nav-dd">

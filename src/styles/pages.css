@@ -45,3 +45,27 @@ fieldset.rg legend{font:600 15px 'Open Sans',sans-serif;color:#0B2540;padding:0 
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.mq{animation-duration:120s}}
 @keyframes hsp{0%{box-shadow:0 0 0 0 rgba(2,108,181,.5)}70%{box-shadow:0 0 0 12px rgba(2,108,181,0)}100%{box-shadow:0 0 0 0 rgba(2,108,181,0)}}
+.racc{max-width:1160px;margin:0 auto;padding:72px 24px;display:flex;flex-direction:column;gap:10px}
+.racc .eyebrow{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#026CB5}
+.racc__h{margin:0;font:700 clamp(28px,3vw,38px)/1.15 'Poppins',sans-serif;max-width:820px;text-wrap:balance}
+.racc__lede{margin:0;font-size:17px;line-height:1.6;color:#4A5B6E;max-width:760px}
+.racc__lede a{color:#026CB5;font-weight:700}
+.racc__list{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.racc__acc{background:#fff;border:1px solid #DDE4EC;border-radius:14px}
+.racc__acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 22px;min-height:44px}
+.racc__acc>summary::-webkit-details-marker{display:none}
+.racc__t{font:700 18px 'Poppins',sans-serif;flex:1}
+.racc__c{font-size:13px;font-weight:700;color:#4A5B6E;background:#EEF2F6;border-radius:999px;padding:2px 10px}
+.racc__chev{width:10px;height:10px;border-right:2px solid #026CB5;border-bottom:2px solid #026CB5;transform:rotate(45deg);margin-right:4px}
+.racc__acc[open] .racc__chev{transform:rotate(-135deg)}
+.racc__rows{list-style:none;margin:0;padding:0 10px 10px}
+.racc__rows li+li{border-top:1px solid #EEF2F6}
+.racc__row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px;border-radius:10px;text-decoration:none;color:#0B2540}
+.racc__row:hover{background:#F2F7FB}
+.racc__ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:700;background:#EAF3FA;color:#026CB5}
+.racc__ico--video{background:#EEF6E6;color:#3F7A1F}
+.racc__row b{display:block;font:600 16px 'Poppins',sans-serif}
+.racc__row span span,.racc__row>span:nth-child(2)>span{font-size:14px;color:#4A5B6E}
+.racc__btn{font-weight:700;font-size:14px;color:#026CB5;border:1px solid #BFD8EC;border-radius:8px;padding:8px 12px;white-space:nowrap}
+.racc__row:hover .racc__btn{background:#026CB5;color:#fff;border-color:#026CB5}
+@media (max-width:600px){.racc__row{grid-template-columns:40px minmax(0,1fr)}.racc__btn{grid-column:2;justify-self:start}}
