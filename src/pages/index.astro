@@ -1,5 +1,6 @@
 ---
 import LabelTry from '../components/LabelTry.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 const org = {
@@ -33,59 +34,7 @@ const org = {
 </div>
 </section>
 
-<section aria-label="Health systems using Vigilant" style="background: #ffffff; border-top: 1px solid #DDE4EC; padding: 28px 0 32px; display: flex; flex-direction: column; gap: 18px; border-style: none">
-
-<div style="overflow: hidden">
-<div class="mq">
-<div class="mqi"><img src="/images/logos/mayo.png" alt="Mayo Clinic Health System" width="263" height="64"></div>
-<div class="mqi"><img src="/images/logos/advocate.png" alt="Advocate Health" width="234" height="75"></div>
-<div class="mqi mqi--wide"><img src="/images/logos/houston-methodist.png" alt="Houston Methodist" width="487" height="102"></div>
-<div class="mqi"><img src="/images/logos/cedars-sinai.png" alt="Cedars-Sinai" width="398" height="129"></div>
-<div class="mqi"><img src="/images/logos/musc.png" alt="MUSC" width="180" height="121"></div>
-<div class="mqi"><img src="/images/logos/advent.png" alt="AdventHealth" width="205" height="61"></div>
-<div class="mqi"><img src="/images/logos/iuh.png" alt="Indiana University Health" width="172" height="75"></div>
-<div class="mqi mqi--wide"><img src="/images/logos/northwestern.png" alt="Northwestern Medicine" width="328" height="64"></div>
-<div class="mqi"><img src="/images/logos/providence.png" alt="Providence" width="240" height="54"></div>
-<div class="mqi"><img src="/images/logos/sutter.png" alt="Sutter Health" width="215" height="56"></div>
-<div class="mqi"><img src="/images/logos/hca.png" alt="HCA Healthcare" width="143" height="68"></div>
-<div class="mqi"><img src="/images/logos/scion.png" alt="ScionHealth" width="214" height="40"></div>
-<div class="mqi"><img src="/images/logos/christus.png" alt="CHRISTUS Health" width="227" height="74"></div>
-<div class="mqi"><img src="/images/logos/corewell.png" alt="Corewell Health" width="205" height="72"></div>
-<div class="mqi"><img src="/images/logos/wellstar.png" alt="Wellstar" width="147" height="106"></div>
-<div class="mqi"><img src="/images/logos/avera.png" alt="Avera" width="213" height="60"></div>
-<div class="mqi"><img src="/images/logos/memorial-hermann.png" alt="Memorial Hermann" width="173" height="58"></div>
-<div class="mqi mqi--wide"><img src="/images/logos/banner.png" alt="Banner Health" width="559" height="74"></div>
-<div class="mqi"><img src="/images/logos/uhs.png" alt="UHS" width="113" height="56"></div>
-<div class="mqi mqi--wide"><img src="/images/logos/multicare.png" alt="MultiCare" width="661" height="103"></div>
-<div class="mqi"><img src="/images/logos/henry-ford.png" alt="Henry Ford Health" width="399" height="230"></div>
-<div class="mqi"><img src="/images/logos/kaiser.png" alt="Kaiser Permanente" width="738" height="171"></div>
-<div class="mqi"><img src="/images/logos/sca.png" alt="SCA Health" width="273" height="120"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/mayo.png" alt="" width="263" height="64"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/advocate.png" alt="" width="234" height="75"></div>
-<div class="mqi mqi--wide" aria-hidden="true"><img src="/images/logos/houston-methodist.png" alt="" width="487" height="102"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/cedars-sinai.png" alt="" width="398" height="129"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/musc.png" alt="" width="180" height="121"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/advent.png" alt="" width="205" height="61"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/iuh.png" alt="" width="172" height="75"></div>
-<div class="mqi mqi--wide" aria-hidden="true"><img src="/images/logos/northwestern.png" alt="" width="328" height="64"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/providence.png" alt="" width="240" height="54"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/sutter.png" alt="" width="215" height="56"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/hca.png" alt="" width="143" height="68"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/scion.png" alt="" width="214" height="40"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/christus.png" alt="" width="227" height="74"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/corewell.png" alt="" width="205" height="72"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/wellstar.png" alt="" width="147" height="106"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/avera.png" alt="" width="213" height="60"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/memorial-hermann.png" alt="" width="173" height="58"></div>
-<div class="mqi mqi--wide" aria-hidden="true"><img src="/images/logos/banner.png" alt="" width="559" height="74"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/uhs.png" alt="" width="113" height="56"></div>
-<div class="mqi mqi--wide" aria-hidden="true"><img src="/images/logos/multicare.png" alt="" width="661" height="103"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/henry-ford.png" alt="" width="399" height="230"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/kaiser.png" alt="" width="738" height="171"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/sca.png" alt="" width="273" height="120"></div>
-</div>
-</div>
-</section>
+<LogoMarquee />
 
 <section style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">

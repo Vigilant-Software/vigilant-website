@@ -3,6 +3,7 @@ import PrinterDemo from '../../../components/PrinterDemo.astro';
 import ResourceAccordion from '../../../components/ResourceAccordion.astro';
 import { productResources } from '../../../data/resources.js';
 import Base from '../../../layouts/Base.astro';
+import LogoMarquee from '../../../components/LogoMarquee.astro';
 ---
 <Base title={"IV Verify: IV Line Labeling for ICUs | Vigilant Software"} description={"IV Verify prints color-coded IV tubing labels with the drug name and change date. No IT integration. Available through Baxter. Free 30-day trial."} active={"IV Verify"}>
 <section id="top" style="background: #ffffff">
@@ -10,7 +11,7 @@ import Base from '../../../layouts/Base.astro';
 <div style="display: flex; flex-direction: column; gap: 22px">
 <div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">IV Verify</div>
 <h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">Every IV line labeled the same clear way, in seconds.</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 540px">IV Verify is a bedside label printing system for nurses. Scan the medication or tap the touchscreen, and it prints a complete tubing label with the change day already worked out. Available through Baxter.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 540px">Vigilant prints complete, legible IV line and syringe labels in seconds, at the bedside and in the OR, customized to your hospital and unit policies. No IT project.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><a href="/schedule-a-demo/" style="background: #026CB5; color: #ffffff; padding: 15px 26px; text-decoration: none; font-weight: 700; border-radius: 8px">Schedule a demo</a><a href="/trial/" style="border: 2px solid #026CB5; color: #026CB5; padding: 13px 24px; text-decoration: none; font-weight: 700; border-radius: 8px">Start a free trial</a></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; align-items: center">
@@ -22,6 +23,7 @@ import Base from '../../../layouts/Base.astro';
 </div>
 </div>
 </section>
+<LogoMarquee />
 <section>
 <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">
@@ -64,14 +66,8 @@ import Base from '../../../layouts/Base.astro';
 <h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px; max-width: 820px; text-wrap: balance">Nurses date far more than drips. IV Verify labels those too.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Glucometer strips and controls, breast milk in the NICU, chest tubes in the cardiac ICU, drains after surgery. Each unit gets its own list of labels, one tap away on the touchscreen.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 16px">
-<a class="nmt" href="/our-solutions/intensive-care-units/neonatal-icu/"><img src="/images/labels/breast-milk.png" alt="Breast milk label with an expiry block" width="595" height="436" loading="lazy" decoding="async">Breast milk<span>Neonatal ICU</span></a>
-<a class="nmt" href="/our-solutions/intensive-care-units/cardiovascular-icu/"><img src="/images/labels/chest-tube.png" alt="Chest tube label with a lung symbol" width="599" height="420" loading="lazy" decoding="async">Chest tube<span>Cardiovascular ICU</span></a>
-<a class="nmt" href="/our-solutions/intensive-care-units/surgical-icu/"><img src="/images/labels/jp-drain.png" alt="JP drain label" width="595" height="419" loading="lazy" decoding="async">JP drain<span>Surgical ICU</span></a>
-<a class="nmt" href="/our-solutions/intensive-care-units/burn-icu/"><img src="/images/labels/dressing.png" alt="Dressing label with four small labels that repeat the change day" width="608" height="451" loading="lazy" decoding="async">Dressing<span>Burn ICU</span></a>
-<a class="nmt" href="/our-solutions/intensive-care-units/neuro-icu/"><img src="/images/labels/art-line.png" alt="Arterial line label with a heart symbol" width="611" height="431" loading="lazy" decoding="async">Arterial line<span>Neuro ICU</span></a>
-<a class="nmt" href="/our-solutions/intensive-care-units/medical-icu/"><img src="/images/labels/indwelling-cath.png" alt="Indwelling catheter label with a reminder to consider early removal" width="612" height="429" loading="lazy" decoding="async">Indwelling catheter<span>Medical ICU</span></a>
-</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px"><figure style="margin: 0; background: #F7F9FB; border: 1px solid #DDE4EC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><img src="/images/labels/glucose-controls.png" alt="Glucose controls and glucose strips label with open dates and expiry dates" style="width: 100%; height: auto; display: block" width="608" height="447" loading="lazy" decoding="async"><figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 20px">Glucose control strips</span><span style="font-size: 15px; color: #4A5B6E; line-height: 1.5">Open date for controls and strips, with each expiry date worked out.</span></figcaption></figure><figure style="margin: 0; background: #F7F9FB; border: 1px solid #DDE4EC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><div style="border: 2px dashed #9AA8B7; border-radius: 10px; aspect-ratio: 600 / 430; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: #4A5B6E; font-size: 14px; background: #ffffff">[IMAGE NEEDED: RSI kit label]</div><figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 20px">RSI kit</span><span style="font-size: 15px; color: #4A5B6E; line-height: 1.5">Labels for the rapid sequence intubation kit, ready before the procedure.</span></figcaption></figure><figure style="margin: 0; background: #F7F9FB; border: 1px solid #DDE4EC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><img src="/images/labels/tube-feeding.png" alt="Tube feeding label with the hang date and change day" style="width: 100%; height: auto; display: block" width="599" height="419" loading="lazy" decoding="async"><figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 20px">Tube feeds</span><span style="font-size: 15px; color: #4A5B6E; line-height: 1.5">The hang date and time, and the day the feed is due to be changed.</span></figcaption></figure><figure style="margin: 0; background: #F7F9FB; border: 1px solid #DDE4EC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px"><img src="/images/labels/dressing.png" alt="Dressing label with four small labels that repeat the change day" style="width: 100%; height: auto; display: block" width="608" height="451" loading="lazy" decoding="async"><figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 700; font-size: 20px">Dressings</span><span style="font-size: 15px; color: #4A5B6E; line-height: 1.5">The date applied and the change day, with small labels for the dressing itself.</span></figcaption></figure></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0B2540; font-weight: 600">Your unit chooses the list, and every label is customized to your hospital's policies. See more on each <a href="#units">unit page</a>.</p>
 </div>
 </section>
 <section id="units">
