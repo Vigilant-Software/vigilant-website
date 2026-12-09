@@ -13,7 +13,7 @@ import Base from '../../../layouts/Base.astro';
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 540px">OR Verify is Vigilant's syringe labeling system for anesthesia. It prints the full label set for a case in one step, and each label carries a 2D barcode for documenting the dose in the EHR.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><a href="/schedule-a-demo/" style="background: #026CB5; color: #ffffff; padding: 15px 26px; text-decoration: none; font-weight: 700; border-radius: 8px">Schedule a demo</a><a href="#how" style="font-weight: 700; padding: 15px 6px">See how it works</a></div>
 </div>
-<div style="border: 2px dashed #9AA8B7; border-radius: 16px; min-height: 340px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #4A5B6E; font-size: 14px; background: #F7F9FB">[PHOTO NEEDED: OR Verify printer at its real size, in an OR setting]</div>
+<img src="/images/product/or-verify-station.png" alt="OR Verify printer and scanner on top of an anesthesia medication station, shown at its real size" width="717" height="900" style="width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto" decoding="async" fetchpriority="high">
 </div>
 </section>
 <LogoMarquee />
@@ -37,7 +37,7 @@ import Base from '../../../layouts/Base.astro';
 <li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Label, give, scan</strong><span style="line-height: 1.6; color: #4A5B6E">Apply the labels. When a drug is given, scan the label barcode to document it in the EHR.</span></div></li>
 </ol>
 </div>
-<div style="border: 2px dashed #9AA8B7; border-radius: 16px; min-height: 280px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #4A5B6E; font-size: 14px; background: #F7F9FB">[IMAGE NEEDED: an OR Verify syringe label showing the 2D barcode]</div>
+<img src="/images/product/or-syringe-label.jpg" alt="Gloved hands drawing up a syringe with a printed orange OR Verify label showing the drug, concentration, preparer, date and time, and two 2D barcodes" width="736" height="300" style="width: 100%; height: auto; display: block; border-radius: 14px" loading="lazy" decoding="async">
 </div>
 </div>
 </section>
@@ -48,7 +48,16 @@ import Base from '../../../layouts/Base.astro';
 <h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px; max-width: 820px; text-wrap: balance">One tap prints the labels for a whole case</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Case sets are built with your anesthesia and pharmacy teams, so each one matches what your providers draw up.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><span class="pill">General</span><span class="pill">OB</span><span class="pill">Vascular</span><span class="pill">Neurosurgical</span><span style="align-self: center; font-size: 15px; color: #4A5B6E">and any others your department defines</span></div>
+<div class="ortabs">
+<input type="radio" name="ortab" id="ortab-general" checked><label for="ortab-general">General</label>
+<input type="radio" name="ortab" id="ortab-ob"><label for="ortab-ob">OB</label>
+<input type="radio" name="ortab" id="ortab-vascular"><label for="ortab-vascular">Vascular</label>
+<input type="radio" name="ortab" id="ortab-neuro"><label for="ortab-neuro">Neurosurgical</label>
+<div class="ortabs__panel" data-tab="general"><img src="/images/labels/or/general.jpg" alt="General case label set: a sheet of color-coded syringe labels, each with the drug, concentration, preparer, date and time, and 2D barcodes" width="700" height="1094" loading="lazy" decoding="async"><div class="ortabs__text"><p>Example general case set: midazolam, opioids, induction agents, paralytics, vasopressors and common antiemetics and antibiotics.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
+<div class="ortabs__panel" data-tab="ob"><img src="/images/labels/or/ob.jpg" alt="OB case label set: a sheet of color-coded syringe labels, each with the drug, concentration, preparer, date and time, and 2D barcodes" width="700" height="1094" loading="lazy" decoding="async"><div class="ortabs__text"><p>Example OB case set, with the drugs an OB anesthesia team commonly draws up, such as Pitocin and TXA.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
+<div class="ortabs__panel" data-tab="vascular"><img src="/images/labels/or/vascular.jpg" alt="Vascular case label set: a sheet of color-coded syringe labels, each with the drug, concentration, preparer, date and time, and 2D barcodes" width="700" height="1094" loading="lazy" decoding="async"><div class="ortabs__text"><p>Example vascular case set, including heparin and protamine.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
+<div class="ortabs__panel" data-tab="neuro"><img src="/images/labels/or/neuro.jpg" alt="Neurosurgical case label set: a sheet of color-coded syringe labels, each with the drug, concentration, preparer, date and time, and 2D barcodes" width="700" height="1094" loading="lazy" decoding="async"><div class="ortabs__text"><p>Example neurosurgical case set, including remifentanil and neostigmine.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
+</div>
 </div>
 </section>
 <section id="charge">
