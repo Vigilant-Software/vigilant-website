@@ -7,13 +7,13 @@ export const productResources = {
         {
           "title": "IV Verify brochure",
           "desc": "What IV Verify prints and how it works on the unit.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2024/03/Vigilant-ICU_brochure_2023.pdf",
+          "href": "/resources/Vigilant-ICU_brochure_2023.pdf",
           "act": "View PDF"
         },
         {
           "title": "NICU brochure",
           "desc": "IV Verify set up for the neonatal ICU.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2024/01/NICU-Brochure.pdf",
+          "href": "/resources/NICU-Brochure.pdf",
           "act": "View PDF"
         },
         {
@@ -25,7 +25,7 @@ export const productResources = {
         {
           "title": "Intravenous device labeling",
           "desc": "A strategy to decrease patient harm, with ISMP and infusion-practice recommendations.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2023/08/White-Paper.pdf",
+          "href": "/resources/White-Paper.pdf",
           "act": "View PDF"
         },
         {
@@ -42,43 +42,43 @@ export const productResources = {
         {
           "title": "Indiana University Health",
           "desc": "Poster on IV labeling with IV Verify at IU Health.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2025/05/IU-Health-Poster.png",
+          "href": "/resources/IU-Health-Poster.png",
           "act": "View"
         },
         {
           "title": "Northwestern Medicine",
           "desc": "Poster on IV Verify at Northwestern Medicine Delnor Hospital.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2024/01/Northwestern_Poster_1.pdf",
+          "href": "/resources/Northwestern_Poster_1.pdf",
           "act": "View PDF"
         },
         {
           "title": "Mayo Clinic",
           "desc": "Case study on IV Verify at Mayo Clinic.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2025/10/Mayo-Clinic-Case-Study.png",
+          "href": "/resources/Mayo-Clinic-Case-Study.png",
           "act": "View"
         },
         {
           "title": "Wellstar",
           "desc": "Wellstar's report of 639 days CLABSI-free with Vigilant.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2025/06/WellStar-639-days-CLABSI-Free.png",
+          "href": "/resources/WellStar-639-days-CLABSI-Free.png",
           "act": "View"
         },
         {
           "title": "Atrium Health",
           "desc": "Nurse feedback poster from Atrium Health.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2024/05/Atrium-Poster.pdf",
+          "href": "/resources/Atrium-Poster.pdf",
           "act": "View PDF"
         },
         {
           "title": "Northwestern Medicine McHenry",
           "desc": "Feedback from an infusion labeling trial at NM McHenry.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2025/05/NM-McHenry-Infusion-Labeling-Trial-Feedback.pdf",
+          "href": "/resources/NM-McHenry-Infusion-Labeling-Trial-Feedback.pdf",
           "act": "View PDF"
         },
         {
           "title": "St. Joseph's/Candler",
           "desc": "Printer survey results from St. Joseph's/Candler.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2024/03/Vigilant-Printer-Survey-Results.pdf",
+          "href": "/resources/Vigilant-Printer-Survey-Results.pdf",
           "act": "View PDF"
         }
       ]
@@ -161,7 +161,7 @@ export const productResources = {
         {
           "title": "OR Verify brochure",
           "desc": "What the system does and how it fits the anesthesia workflow.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2023/08/Verify_OR_Brochure.pdf",
+          "href": "/resources/Verify_OR_Brochure.pdf",
           "act": "View PDF"
         }
       ]
@@ -178,7 +178,7 @@ export const productResources = {
         {
           "title": "UT Southwestern Epic user group",
           "desc": "Lost pharmacy charges and barcoded syringe labels.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2024/03/UTSW-Epic-User-Group-Presentation.pdf",
+          "href": "/resources/UTSW-Epic-User-Group-Presentation.pdf",
           "act": "View PDF"
         },
         {
@@ -195,13 +195,13 @@ export const productResources = {
         {
           "title": "Decreasing medication errors in the perioperative area",
           "desc": "How label design affects medication errors.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2023/11/Medication_Error_reduction_with_new_labels.pdf",
+          "href": "/resources/Medication_Error_reduction_with_new_labels.pdf",
           "act": "View PDF"
         },
         {
           "title": "Factors contributing to perioperative medication errors",
           "desc": "By Dr. Julie Boytim.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2023/11/Factors_Contributing_to_Perioperative_Medication_Errors.pdf",
+          "href": "/resources/Factors_Contributing_to_Perioperative_Medication_Errors.pdf",
           "act": "View PDF"
         }
       ]
