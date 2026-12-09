@@ -125,3 +125,9 @@ a.res:not([href]) { cursor: default; }
 .legal-text h4 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
 .legal-text ul, .legal-text ol { padding-left: 22px; }
 .legal-text li { margin: 4px 0; }
+/* Buttons and label keys grow a little on hover, to invite the click. */
+main a[style*="border-radius: 8px"][style*="padding"], main button[type="submit"], .site-nav a.site-nav__cta, .post-cta a, .racc__btn, .hs { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+main a[style*="border-radius: 8px"][style*="padding"]:hover, main a[style*="border-radius: 8px"][style*="padding"]:focus-visible, main button[type="submit"]:hover, .site-nav a.site-nav__cta:hover, .post-cta a:hover { transform: scale(1.05); box-shadow: 0 8px 20px -8px rgba(2, 108, 181, 0.5); }
+.racc__row:hover .racc__btn { transform: scale(1.05); }
+.hs:hover, .hs:focus-visible { transform: scale(1.25); }
+@media (prefers-reduced-motion: reduce) { main a, main button, .site-nav a, .hs, .racc__btn { transition: none !important; transform: none !important; } }
