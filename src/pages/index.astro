@@ -1,4 +1,6 @@
 ---
+import LabelTry from '../components/LabelTry.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site.js';
 const org = {
@@ -16,83 +18,32 @@ const org = {
 <div style="display: flex; flex-direction: column; gap: 22px">
 <div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">Medication labeling at the point of care</div>
 <h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">Scan the drug. Print the label. Skip the handwriting.</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 520px">Vigilant prints complete, legible IV line and syringe labels in seconds, at the bedside and in the OR. No pens, no tape, no IT project.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 520px">Vigilant prints complete, legible IV line and syringe labels in seconds, at the bedside and in the OR, customized to your hospital and unit policies. No IT project.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
 <a href="/schedule-a-demo/" style="background: #026CB5; color: #ffffff; text-decoration: none; font-weight: 700; padding: 15px 26px; border-radius: 8px">Schedule a demo</a>
 <a href="/trial/" style="border: 2px solid #026CB5; color: #026CB5; text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 8px">Start a free trial</a>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; align-items: center">
-<a href="https://www.youtube.com/watch?v=VhBl3dHT5SY" aria-label="Play the video: see IV Verify print a label" style="position: relative; display: block; width: 100%; max-width: 587px">
+<a href="https://vigilantsoftware.io/wp-content/uploads/2025/05/Scan-and-print.mp4" aria-label="Play the video: see IV Verify print a label" style="position: relative; display: block; width: 100%; max-width: 587px">
 <img src="/images/product/iv-verify-printer-scanner.png" alt="The IV Verify label printer with its barcode scanner, printing a Propofol tubing label" style="width: 100%; height: auto; display: block" width="570" height="358" fetchpriority="high">
 <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(2, 108, 181, 0.94); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(11, 37, 64, 0.28)"><svg viewBox="0 0 24 24" width="36" height="36"><path d="M8 5v14l11-7z" fill="#ffffff"></path></svg></span>
 </a>
-<div style="font-size: 13px; color: #4A5B6E">One scan prints the tubing label and two line-tracing labels. <a href="https://www.youtube.com/watch?v=VhBl3dHT5SY" style="font-weight: 700">Watch the video</a></div>
+<div style="font-size: 13px; color: #4A5B6E">One scan prints the tubing label and two line-tracing labels. <a href="https://vigilantsoftware.io/wp-content/uploads/2025/05/Scan-and-print.mp4" style="font-weight: 700">Watch the video</a></div>
 </div>
 </div>
 </section>
 
-<section aria-label="Health systems using Vigilant" style="background: #ffffff; border-top: 1px solid #DDE4EC; padding: 28px 0 32px; display: flex; flex-direction: column; gap: 18px; border-style: none">
-
-<div style="overflow: hidden">
-<div class="mq">
-<div class="mqi"><img src="/images/logos/mayo.png" alt="Mayo Clinic Health System" width="263" height="64"></div>
-<div class="mqi"><img src="/images/logos/advocate.png" alt="Advocate Health" width="234" height="75"></div>
-<div class="mqi"><span>Houston Methodist</span></div>
-<div class="mqi"><span>Cedars-Sinai</span></div>
-<div class="mqi"><img src="/images/logos/musc.png" alt="MUSC" width="180" height="121"></div>
-<div class="mqi"><img src="/images/logos/advent.png" alt="AdventHealth" width="205" height="61"></div>
-<div class="mqi"><img src="/images/logos/iuh.png" alt="Indiana University Health" width="172" height="75"></div>
-<div class="mqi"><span>Northwestern Medicine</span></div>
-<div class="mqi"><img src="/images/logos/providence.png" alt="Providence" width="240" height="54"></div>
-<div class="mqi"><img src="/images/logos/sutter.png" alt="Sutter Health" width="215" height="56"></div>
-<div class="mqi"><img src="/images/logos/hca.png" alt="HCA Healthcare" width="143" height="68"></div>
-<div class="mqi"><img src="/images/logos/scion.png" alt="ScionHealth" width="214" height="40"></div>
-<div class="mqi"><img src="/images/logos/christus.png" alt="CHRISTUS Health" width="227" height="74"></div>
-<div class="mqi"><img src="/images/logos/corewell.png" alt="Corewell Health" width="205" height="72"></div>
-<div class="mqi"><img src="/images/logos/wellstar.png" alt="Wellstar" width="147" height="106"></div>
-<div class="mqi"><img src="/images/logos/avera.png" alt="Avera" width="213" height="60"></div>
-<div class="mqi"><img src="/images/logos/memorial-hermann.png" alt="Memorial Hermann" width="173" height="58"></div>
-<div class="mqi"><span>Banner Health</span></div>
-<div class="mqi"><img src="/images/logos/uhs.png" alt="UHS" width="113" height="56"></div>
-<div class="mqi"><span>MultiCare</span></div>
-<div class="mqi"><span>Henry Ford Health</span></div>
-<div class="mqi"><img src="/images/logos/kaiser.png" alt="Kaiser Permanente" width="262" height="50"></div>
-<div class="mqi"><img src="/images/logos/sca.png" alt="SCA Health" width="273" height="120"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/mayo.png" alt="" width="263" height="64"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/advocate.png" alt="" width="234" height="75"></div>
-<div class="mqi" aria-hidden="true"><span>Houston Methodist</span></div>
-<div class="mqi" aria-hidden="true"><span>Cedars-Sinai</span></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/musc.png" alt="" width="180" height="121"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/advent.png" alt="" width="205" height="61"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/iuh.png" alt="" width="172" height="75"></div>
-<div class="mqi" aria-hidden="true"><span>Northwestern Medicine</span></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/providence.png" alt="" width="240" height="54"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/sutter.png" alt="" width="215" height="56"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/hca.png" alt="" width="143" height="68"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/scion.png" alt="" width="214" height="40"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/christus.png" alt="" width="227" height="74"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/corewell.png" alt="" width="205" height="72"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/wellstar.png" alt="" width="147" height="106"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/avera.png" alt="" width="213" height="60"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/memorial-hermann.png" alt="" width="173" height="58"></div>
-<div class="mqi" aria-hidden="true"><span>Banner Health</span></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/uhs.png" alt="" width="113" height="56"></div>
-<div class="mqi" aria-hidden="true"><span>MultiCare</span></div>
-<div class="mqi" aria-hidden="true"><span>Henry Ford Health</span></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/kaiser.png" alt="" width="262" height="50"></div>
-<div class="mqi" aria-hidden="true"><img src="/images/logos/sca.png" alt="" width="273" height="120"></div>
-</div>
-</div>
-</section>
+<LogoMarquee />
 
 <section style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">
-<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; color: #026CB5; line-height: 1">Zero</div><div style="font-weight: 700; font-size: 17px">CLABSIs after implementation</div><div style="font-size: 14px; color: #4A5B6E">Down from one in the period before. Indiana University Health.¹ &amp; Mayo Clinic</div></div>
-<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; color: #026CB5; line-height: 1">&gt;95%</div><div style="font-weight: 700; font-size: 17px">IV labeling compliance</div><div style="font-size: 14px; color: #4A5B6E">Up from a 75% baseline. Indiana University Health.¹ and Mayo Clinic</div></div>
-<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; color: #026CB5; line-height: 1">1–2 min</div><div style="font-weight: 700; font-size: 17px">saved on every IV tubing setup</div><div style="font-size: 14px; color: #4A5B6E">Northwestern Medicine Delnor Hospital.²</div></div>
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; color: #026CB5; line-height: 1">Zero</div><div style="font-weight: 700; font-size: 17px">CLABSIs after implementation</div><div style="font-size: 14px; color: #4A5B6E">Down from one in the period before. Indiana University Health¹ and Mayo Clinic.</div></div>
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; color: #026CB5; line-height: 1">95%</div><div style="font-weight: 700; font-size: 17px">labeling compliance</div></div>
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; color: #026CB5; line-height: 1">172</div><div style="font-weight: 700; font-size: 17px">minutes saved per clinician per week</div></div>
+<div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 48px; color: #026CB5; line-height: 1">98%</div><div style="font-weight: 700; font-size: 17px">nurse satisfaction</div></div>
 </div>
-<p style="margin: 16px 0 0; font-size: 12px; color: #4A5B6E">IV Verify results. 1. Hinton A, Olson J. Indiana University Health, 2022. 2. Tinio GR, Meister U. Northwestern Medicine–Delnor Hospital internal report, 2017.</p>
+<p style="margin: 16px 0 0; font-size: 12px; color: #4A5B6E">IV Verify results. 1. Hinton A, Olson J. Indiana University Health, 2022.</p>
 </section>
 
 <section style="max-width: 1160px; margin: 0 auto; padding: 56px 24px">
@@ -123,7 +74,7 @@ const org = {
 
 <section id="label" style="background: #ffffff; border-top: 1px solid #DDE4EC; border-bottom: 1px solid #DDE4EC">
 <div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
-<div style="order: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; width: 100%; text-align: left">
+<div style="order: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; column-gap: 32px; width: 100%; text-align: left">
 <div class="label-demo" style="position: relative; display: flex; flex-direction: column; gap: 10px; flex: 0 1 540px; min-width: 0">
 <div style="display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; border: 2px solid #C5CCD6; border-radius: 14px; overflow: hidden">
 <div style="padding: 14px 16px; border-right: 2px solid #C5CCD6; display: flex; flex-direction: column; gap: 4px; color: #000000; min-height: 232px; box-sizing: border-box">
@@ -136,35 +87,24 @@ const org = {
 </div>
 <div><div style="margin-top: 14px; background: #C96400; color: #ffffff; font-weight: 800; font-size: 22px; text-align: center; padding: 4px 6px">**MON 20:29**</div></div>
 </div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; border: 2px solid #C5CCD6; border-radius: 12px; font-weight: 800; font-size: 18px; color: #000000"><div style="padding: 12px 16px; border-right: 2px solid #C5CCD6">Propofol</div><div style="padding: 12px 16px">Diprivan</div></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; border: 2px solid #C5CCD6; border-radius: 12px; font-weight: 800; font-size: 18px; color: #000000"><div style="padding: 12px 16px; border-right: 2px solid #C5CCD6">Propofol</div><div style="padding: 12px 16px">Diprivan</div></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; border: 2px solid #C5CCD6; border-radius: 12px; font-weight: 800; font-size: 18px; color: #000000; height: 76px; box-sizing: border-box"><div style="padding: 0 16px; display: flex; align-items: center; border-right: 2px solid #C5CCD6">Propofol</div><div style="padding: 0 16px; display: flex; align-items: center">Diprivan</div></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; background: #ffffff; border: 2px solid #C5CCD6; border-radius: 12px; font-weight: 800; font-size: 18px; color: #000000; height: 76px; box-sizing: border-box"><div style="padding: 0 16px; display: flex; align-items: center; border-right: 2px solid #C5CCD6">Propofol</div><div style="padding: 0 16px; display: flex; align-items: center">Diprivan</div></div>
 <button type="button" class="hs" style="left: 34%; top: 28px" aria-label="1, Brand name">1<span class="tip">Brand name</span></button>
 <button type="button" class="hs" style="left: 26%; top: 56px" aria-label="2, Generic name">2<span class="tip">Generic name</span></button>
-<button type="button" class="hs" style="left: 4%; top: 84px" aria-label="3, Install date">3<span class="tip">Install date</span></button>
-<button type="button" class="hs" style="left: 40%; top: 84px" aria-label="4, Install time">4<span class="tip">Install time</span></button>
-<button type="button" class="hs" style="left: 44%; top: 150px" aria-label="5, Change date">5<span class="tip">Change date</span></button>
-<button type="button" class="hs" style="left: 30%; top: 206px" aria-label="6, Drug info">6<span class="tip">Drug info</span></button>
-<button type="button" class="hs" style="left: 75%; top: 14px" aria-label="7, Color band">7<span class="tip">Color band</span></button>
-<button type="button" class="hs" style="left: 50%; top: 300px" aria-label="8, Labels for line tracing">8<span class="tip">Labels for line tracing</span></button>
-<span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 0; top: 37.3%; width: 26px; height: 2px; background: #000000"></span><span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 22px; top: calc(37.3% - 4px); width: 10px; height: 10px; border-radius: 50%; background: #000000"></span>
-<span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 0; top: 69.9%; width: 26px; height: 2px; background: #000000"></span><span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 22px; top: calc(69.9% - 4px); width: 10px; height: 10px; border-radius: 50%; background: #000000"></span>
-<span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 0; top: 90.1%; width: 26px; height: 2px; background: #000000"></span><span class="label-demo__line" aria-hidden="true" style="position: absolute; right: 22px; top: calc(90.1% - 4px); width: 10px; height: 10px; border-radius: 50%; background: #000000"></span>
+<button type="button" class="hs" style="left: 33%; top: 84px" aria-label="3, Install date and time">3<span class="tip">Install date and time</span></button>
+<button type="button" class="hs" style="left: 44%; top: 150px" aria-label="4, Change date">4<span class="tip">Change date</span></button>
+<button type="button" class="hs" style="left: 30%; top: 206px" aria-label="5, Drug info">5<span class="tip">Drug info</span></button>
+<button type="button" class="hs" style="left: 75%; top: 76px" aria-label="6, Color band">6<span class="tip">Color band</span></button>
+<button type="button" class="hs" style="left: 50%; top: 300px" aria-label="7, Labels for line tracing">7<span class="tip">Labels for line tracing</span></button>
+<span class="label-demo__line" aria-hidden="true" style="position: absolute; right: -32px; top: calc(37.3% - 0px); width: 32px; height: 2px; background: #000000"></span><span class="label-demo__line" aria-hidden="true" style="position: absolute; right: -6px; top: calc(37.3% - 5px); width: 12px; height: 12px; border-radius: 50%; background: #000000"></span>
+<span class="label-demo__line" aria-hidden="true" style="position: absolute; right: -32px; top: calc(69.9% - 0px); width: 32px; height: 2px; background: #000000"></span><span class="label-demo__line" aria-hidden="true" style="position: absolute; right: -6px; top: calc(69.9% - 5px); width: 12px; height: 12px; border-radius: 50%; background: #000000"></span>
+<span class="label-demo__line" aria-hidden="true" style="position: absolute; right: -32px; top: calc(90.2% - 0px); width: 32px; height: 2px; background: #000000"></span><span class="label-demo__line" aria-hidden="true" style="position: absolute; right: -6px; top: calc(90.2% - 5px); width: 12px; height: 12px; border-radius: 50%; background: #000000"></span>
 </div>
-<img class="label-demo__photo" src="/images/product/bedside-iv-lines.png" alt="Hospital bedside showing where each printed label goes: on the tubing below the IV bag, at the pump, and near the patient" style="width: 312px; height: 365px; object-fit: fill; display: block" width="349" height="408" loading="lazy" decoding="async">
+<img class="label-demo__photo" src="/images/product/bedside-iv-lines.png" alt="Hospital bedside showing where each printed label goes: on the tubing below the IV bag, at the pump, and near the patient" style="width: auto; height: 100%; max-height: 100%; display: block; align-self: stretch; aspect-ratio: 333 / 408" width="333" height="408" loading="lazy" decoding="async">
 </div>
 <div style="display: contents">
 <h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px">What is printed?</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 720px">One scan prints three labels: one for the tubing below the bag, one at the pump and one near the patient. Each carries everything a nurse used to write by hand, plus the tubing-change date.</p>
-<ol style="order: 2; width: 100%; max-width: 900px; box-sizing: border-box; text-align: left; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 10px 24px; font-weight: 600">
-<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">1</span>Brand name</li>
-<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">2</span>Generic name</li>
-<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">3</span>Install date</li>
-<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">4</span>Install time</li>
-<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">5</span>Change date</li>
-<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">6</span>Drug info</li>
-<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">7</span>Color band</li>
-<li style="display: flex; gap: 10px; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #026CB5; color: #ffffff; font-size: 13px; display: flex; align-items: center; justify-content: center">8</span>Labels for line tracing</li>
-</ol>
 </div>
 </div>
 </section>
@@ -173,8 +113,9 @@ const org = {
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">More than medications</div>
 <h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px">Nurses date far more than drips. IV Verify labels those too.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Breast milk in the NICU, chest tubes in the cardiac ICU, drains after surgery. Each unit gets its own list of labels, one tap away on the touchscreen.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Glucometer strips and controls, breast milk in the NICU, chest tubes in the cardiac ICU, drains after surgery. Each unit gets its own list of labels, one tap away on the touchscreen.</p>
 </div>
+<LabelTry />
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 16px">
 <a class="nmt" href="/our-solutions/intensive-care-units/neonatal-icu/"><img src="/images/labels/breast-milk.png" alt="Breast milk label with an expiry block" width="595" height="436" loading="lazy" decoding="async">Breast milk<span>Neonatal ICU</span></a>
 <a class="nmt" href="/our-solutions/intensive-care-units/cardiovascular-icu/"><img src="/images/labels/chest-tube.png" alt="Chest tube label with a lung symbol" width="599" height="420" loading="lazy" decoding="async">Chest tube<span>Cardiovascular ICU</span></a>

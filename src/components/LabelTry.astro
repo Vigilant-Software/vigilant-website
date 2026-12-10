@@ -1,0 +1,192 @@
+---
+// "Try a label": a live preview of a non-medication label, dated with the
+// visitor's current date and time. Data lives in src/data/miscLabels.js.
+interface Props { start?: string }
+const { start = 'Glucose Controls' } = Astro.props;
+const quick = ['Glucose Controls', 'Dressing', 'Breast Milk', 'Chest Tube', 'Art Line', 'Tube Feeding', 'Indwelling Catheter'];
+const quickLabel: Record<string, string> = { 'Glucose Controls': 'Glucometer', 'Indwelling Catheter': 'Foley' };
+---
+<div class="ltry" data-start={start}>
+  <div class="ltry__stage">
+    <div class="ltry__fit"><div class="ltry__label" aria-live="polite"></div></div>
+  </div>
+  <div class="ltry__side">
+    <span class="nlead__k">Try a label</span>
+    <h3 class="nlead__h ltry__title">Glucose strips and controls</h3>
+    <p class="nlead__p ltry__desc">Pick anything a nurse dates besides a drug. The label prints with today's date and time, and the change or expiry date is worked out for you.</p>
+    <div class="ltry__chips" role="group" aria-label="Try one of these labels">
+      {quick.map((q) => <button type="button" class="ltry__chip" data-item={q}>{quickLabel[q] ?? q}</button>)}
+    </div>
+    <label class="ltry__search">
+      <span>Or search all labels</span>
+      <input type="search" list="ltry-list" placeholder="PICC line, TPN, suction canister…" autocomplete="off">
+    </label>
+    <datalist id="ltry-list"></datalist>
+    <p class="ltry__rule"></p>
+    <p class="ltry__fine">Example change rules. Your team sets its own, and the printer works out the date and time from them.</p>
+    <a class="ltry__cta" href="/trial/">Try IV Verify free for 30 days</a>
+  </div>
+</div>
+
+<style>
+.ltry{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;background:#fff;border:1px solid #DDE4EC;border-radius:18px;padding:clamp(18px,3vw,32px);color:#0B2540}
+.ltry__stage{background:#F3F6F9;border-radius:14px;padding:16px;overflow:hidden}
+.ltry__fit{transform-origin:top left}
+.ltry__side{display:flex;flex-direction:column;gap:10px}
+.ltry__title{margin:0}
+.ltry__desc{margin:0}
+.ltry__chips{display:flex;flex-wrap:wrap;gap:8px}
+.ltry__chip{font-family:inherit;font-size:14px;font-weight:600;line-height:1;padding:9px 14px;border-radius:999px;border:1px solid #C9D6E3;background:#fff;color:#013F6B;cursor:pointer;transition:transform .15s,background .15s}
+.ltry__chip:hover{transform:scale(1.05);background:#EEF5FB}
+.ltry__chip[aria-pressed="true"]{background:#026CB5;border-color:#026CB5;color:#fff}
+.ltry__search{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#24384D;margin-top:4px}
+.ltry__search input{font:inherit;font-weight:400;font-size:16px;padding:11px 14px;border:1px solid #C9D6E3;border-radius:8px;width:100%;box-sizing:border-box}
+.ltry__search input:focus{outline:2px solid #026CB5;outline-offset:1px}
+.ltry__rule{margin:4px 0 0;font-weight:600;color:#24384D}
+.ltry__fine{margin:0;font-size:13px;line-height:1.5;color:#5B6B7D}
+.ltry__cta{align-self:flex-start;margin-top:6px;background:#026CB5;color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:8px;transition:transform .15s}
+.ltry__cta:hover{transform:scale(1.05)}
+@media (max-width:860px){.ltry{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.ltry__chip,.ltry__cta{transition:none}.ltry__chip:hover,.ltry__cta:hover{transform:none}}
+</style>
+
+<script>
+import { miscLabels, miscIcons } from '../data/miscLabels.js';
+
+const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+// Band rows run Monday to Sunday.
+const PALE = ['#FDEBDD', '#E9F3E1', '#FDF8E2', '#E7F1FA', '#F1E7E1', '#FBE6E6', '#ECE6F7'];
+const SOLID = ['#E8761C', '#3E9B4F', '#F5C518', '#1F5FB0', '#7E5038', '#D32F2F', '#4A2C8F'];
+const row = (d: Date) => (d.getDay() + 6) % 7;
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+const p2 = (n: number) => String(n).padStart(2, '0');
+const d2 = (t: Date) => `${p2(t.getMonth() + 1)}/${p2(t.getDate())}/${p2(t.getFullYear() % 100)}`;
+const d4 = (t: Date) => `${p2(t.getMonth() + 1)}/${p2(t.getDate())}/${t.getFullYear()}`;
+const md = (t: Date) => `${p2(t.getMonth() + 1)}/${p2(t.getDate())}`;
+const hm = (t: Date) => `${p2(t.getHours())}:${p2(t.getMinutes())}`;
+const dt = (t: Date) => `${d2(t)} ${hm(t)}`;
+const dow = (t: Date) => DAYS[t.getDay()];
+const add = (t: Date, h: number) => new Date(t.getTime() + h * 3600e3);
+const fit = (text: string, base: number, w: number) => (text ? Math.max(12, Math.min(base, Math.floor(w / (text.length * 0.56)))) : base);
+
+type Item = { name: string; line1: string; line2: string; tpl: string; hrs: number; icon?: string; warn?: string[]; word?: string };
+const icons = miscIcons as Record<string, { d: string; w: number; h: number }>;
+
+function icon(code: string | undefined, color: string, h: number) {
+  const g = code && icons[code];
+  if (!g) return '';
+  const w = Math.max(1, Math.round((h * g.w) / g.h));
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${g.w} ${g.h}" aria-hidden="true" style="display:block;flex:none;fill:${color}"><path d="${g.d}"/></svg>`;
+}
+const CENTER = '<div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:#bbb;z-index:1"></div>';
+function band(due?: Date) {
+  let out = '';
+  for (let i = 0; i < 7; i++) {
+    if (due && i === row(due)) {
+      out += `<div style="flex:1;background:${SOLID[i]};color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:28px;position:relative;z-index:2"><span>${dow(due)}</span><span>${dow(due)}</span></div>`;
+    } else out += `<div style="flex:1;background:${PALE[i]}"></div>`;
+  }
+  return `<div style="flex:1;display:flex;flex-direction:column">${out}</div>`;
+}
+const main = (left: string, bandHtml: string) =>
+  `<div style="position:relative;width:560px;height:250px;background:#fff;border:1px solid #999;border-radius:14px;display:flex;overflow:hidden;color:#000;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box"><div style="width:44.6%;padding:14px 16px;display:flex;flex-direction:column;box-sizing:border-box;min-width:0">${left}</div>${bandHtml}${CENTER}</div>`;
+const line = (text: string, size: number, top = 4, keep = false) =>
+  text ? `<div style="font-size:${size}px;font-weight:700;line-height:1.1;margin-top:${top}px;white-space:pre">${esc(text)}</div>`
+       : keep ? `<div style="height:${Math.round(size * 1.15)}px;margin-top:${top}px"></div>` : '';
+const box = (title: string, body: string) =>
+  `<div style="background:#000;color:#fff;margin-top:8px;padding:6px 12px;width:fit-content"><div style="font-size:20px;font-weight:700">${title}</div><div style="font-size:20px">${body}</div></div>`;
+function iconWarn(it: Item) {
+  const ic = icon(it.icon, '#E00000', 40);
+  const w = it.warn ?? [];
+  if (!ic && !w.length) return '';
+  const wd = w.length ? `<div style="font-size:11px;font-weight:700;line-height:1.3">${w.map(esc).join('<br>')}</div>` : '';
+  return `<div style="margin-top:auto;display:flex;align-items:center;gap:4px">${ic || '<div style="width:31px;height:40px"></div>'}${wd}</div>`;
+}
+const strip = (cells: string[], h: number) =>
+  `<div style="height:${h}px;background:#fff;border:1px solid #999;border-radius:12px;display:flex;box-sizing:border-box;position:relative;color:#000;font-family:Arial,Helvetica,sans-serif">${cells.map((c) => `<div style="flex:1;min-width:0;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px">${c}</div>`).join('')}${CENTER}</div>`;
+const smallText = (t: string, s = 14) => `<div style="font-size:${fit(t, s, 250)}px;font-weight:700;white-space:pre">${esc(t)}</div>`;
+const smallBox = (t: string, s = 15) => `<div style="background:#000;color:#fff;font-size:${s}px;font-weight:700;padding:2px 8px;width:fit-content;white-space:nowrap">${esc(t)}</div>`;
+const smalls = (s: string[]) => `<div style="width:560px;display:flex;flex-direction:column;gap:8px;margin-top:8px">${s.join('')}</div>`;
+const printed = (now: Date) => line(dt(now).replace(' ', '  '), 15);
+
+function render(it: Item, now: Date): { html: string; rule: string } {
+  const B = it.line1, G = it.line2;
+  const due = add(now, it.hrs);
+  if (it.tpl === 'IVL_1' || it.tpl === 'IVL_2') {
+    const word = it.word ?? (it.tpl === 'IVL_1' ? 'CHANGE' : 'EXPIRES');
+    const left = line(B, fit(B, 26, 218), 0, true) + line(G, 17, 4, true) + printed(now) + line('INIT:______', 15)
+      + box(word, `<b>${dow(due)}</b>&nbsp; ${md(due)}`) + iconWarn(it);
+    let s: string[];
+    if (it.tpl === 'IVL_1') {
+      const cell = (n: string) => (n ? `<div style="display:flex;align-items:center;gap:12px;font-size:${fit(n, 18, 220)}px;font-weight:700;white-space:pre">${icon(it.icon, '#9a9a9a', 28)}${esc(n)}</div>` : '');
+      s = [strip([cell(B), cell(G)], 52), strip([cell(B), cell(G)], 52)];
+    } else {
+      const w = word === 'CHANGE' ? 'Change' : 'Expires';
+      const cell = (n: string) => smallText(`${n} ${dt(now)}`) + smallBox(`${w} ${dow(due)} ${md(due)}`);
+      s = [strip([cell(B), cell(G)], 64), strip([cell(B), cell(G)], 64)];
+    }
+    const verb = word === 'CHANGE' ? 'Change' : 'Expires';
+    return { html: main(left, band(due)) + smalls(s), rule: `${verb} after ${hoursText(it.hrs)}: ${dow(due)} ${md(due)} at ${hm(due)}` };
+  }
+  if (it.tpl === 'IVL_5') {
+    const c = add(now, 2160), st = add(now, 4320);
+    const left = line(B, 24, 0) + line(G, 24, 4) + line(dt(now).replace(' ', '  '), 15, 6);
+    const cell = smallText(`${B} ${d2(now)}`) + smallBox(`EXPIRES ${d4(c)}`) + '<div style="height:4px"></div>' + smallText(`${G} ${d2(now)}`) + smallBox(`EXPIRES ${d4(st)}`);
+    return { html: main(left, band()) + smalls([strip([cell, cell], 130)]), rule: `Controls expire 90 days after opening (${d4(c)}), strips 180 days (${d4(st)})` };
+  }
+  // IVL_7: date placed, no change day
+  const left = line(B, fit(B, 22, 218), 0) + line(G, 17, 4) + printed(now) + iconWarn(it);
+  return { html: main(left, band()) + smalls([strip(['', ''], 52), strip(['', ''], 52)]), rule: 'No set change day. The label records the date and time placed.' };
+}
+function hoursText(h: number) {
+  if (h % 24 === 0 && h >= 48) return `${h / 24} days`;
+  return `${h} hours`;
+}
+
+const titles: Record<string, string> = { 'Glucose Controls': 'Glucose strips and controls', 'Indwelling Catheter': 'Indwelling catheter' };
+
+for (const root of document.querySelectorAll<HTMLElement>('.ltry')) {
+  const label = root.querySelector<HTMLElement>('.ltry__label')!;
+  const fitBox = root.querySelector<HTMLElement>('.ltry__fit')!;
+  const stage = root.querySelector<HTMLElement>('.ltry__stage')!;
+  const title = root.querySelector<HTMLElement>('.ltry__title')!;
+  const ruleEl = root.querySelector<HTMLElement>('.ltry__rule')!;
+  const input = root.querySelector<HTMLInputElement>('input')!;
+  const list = root.querySelector<HTMLDataListElement>('datalist')!;
+  const chips = [...root.querySelectorAll<HTMLButtonElement>('.ltry__chip')];
+  const items = miscLabels as Item[];
+  list.innerHTML = items.map((i) => `<option value="${esc(i.name)}"></option>`).join('');
+
+  const scale = () => {
+    const s = Math.min(1, (stage.clientWidth - 32) / 562);
+    fitBox.style.transform = `scale(${s})`;
+    stage.style.height = `${Math.ceil(label.offsetHeight * s)}px`;
+  };
+  const show = (name: string) => {
+    const it = items.find((i) => i.name.toLowerCase() === name.trim().toLowerCase());
+    if (!it) return false;
+    const now = new Date();
+    now.setSeconds(0, 0);
+    const r = render(it, now);
+    label.innerHTML = r.html;
+    label.setAttribute('aria-label', `${it.name} label printed ${dt(now)}. ${r.rule}`);
+    title.textContent = titles[it.name] ?? it.name;
+    ruleEl.textContent = r.rule;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.item === it.name)));
+    scale();
+    return true;
+  };
+  chips.forEach((c) => c.addEventListener('click', () => { input.value = ''; show(c.dataset.item!); }));
+  input.addEventListener('input', () => show(input.value));
+  input.addEventListener('change', () => show(input.value));
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const q = input.value.trim().toLowerCase();
+    const hit = items.find((i) => i.name.toLowerCase().startsWith(q)) ?? items.find((i) => i.name.toLowerCase().includes(q));
+    if (hit) { input.value = hit.name; show(hit.name); }
+  });
+  new ResizeObserver(scale).observe(root);
+  show(root.dataset.start ?? 'Glucose Controls');
+}
+</script>

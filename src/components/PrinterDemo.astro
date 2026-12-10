@@ -1,0 +1,221 @@
+---
+// Interactive printer: tap the touchscreen, the label prints with today's date
+// and the change date from an example rule. Data: src/data/medLabels.js and
+// src/data/miscLabels.js.
+import '../styles/printer-demo.css';
+---
+<section id="label" class="pd-wrap">
+<div class="pd">
+<div class="pd-left">
+<div class="pd-printer pd-printer--photo">
+<img src="/images/product/printer-front.jpg" alt="IV Verify printer with its touchscreen" class="pd-photo" width="700" height="810" loading="lazy" decoding="async">
+<div class="pd-screen" role="group" aria-label="Printer touchscreen"></div><div class="pd-slot"></div>
+</div>
+<p class="pd-hint">Tap the screen: pick a category, then a medication or item.</p>
+</div>
+<div class="pd-right">
+<div class="k">What is printed?</div>
+<h2>Tap the printer. See the label it prints.</h2>
+<p class="lead">One tap prints a full label with the date and time hung, the change day and time, and a color band for the change day. Two strips of small labels come with it for tracing the line from bag to patient.</p>
+<div class="pd-card">
+<div class="pd-title" aria-live="polite"></div>
+<div class="pd-out"><div class="pd-out__fit"><div class="pd-out__label"></div></div></div>
+<p class="pd-rule"></p>
+<p class="pd-fine">Change rules vary by hospital. Before we install the printers, we set them up with your unit's own change rules. The dates here use the most common published rules.</p>
+</div>
+<a class="cta" href="/trial/">Try IV Verify free for 30 days</a>
+</div>
+</div>
+</section>
+
+
+
+<script>
+import { medCategories as MED_CATEGORIES } from '../data/medLabels.js';
+import { miscLabels as MISC_LABELS, miscIcons as MISC_ICONS } from '../data/miscLabels.js';
+
+const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+const PALE = ['#FDEBDD', '#E9F3E1', '#FDF8E2', '#E7F1FA', '#F1E7E1', '#FBE6E6', '#ECE6F7'];
+const SOLID = ['#E8761C', '#3E9B4F', '#F5C518', '#1F5FB0', '#7E5038', '#D32F2F', '#4A2C8F'];
+const row = (d) => (d.getDay() + 6) % 7;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const p2 = (n) => String(n).padStart(2, '0');
+const d2 = (t) => `${p2(t.getMonth() + 1)}/${p2(t.getDate())}/${p2(t.getFullYear() % 100)}`;
+const d4 = (t) => `${p2(t.getMonth() + 1)}/${p2(t.getDate())}/${t.getFullYear()}`;
+const md = (t) => `${p2(t.getMonth() + 1)}/${p2(t.getDate())}`;
+const hm = (t) => `${p2(t.getHours())}:${p2(t.getMinutes())}`;
+const dt = (t) => `${d2(t)} ${hm(t)}`;
+const dow = (t) => DAYS[t.getDay()];
+const add = (t, h) => new Date(t.getTime() + h * 3600e3);
+const fit = (text, base, w) => (text ? Math.max(12, Math.min(base, Math.floor(w / (text.length * 0.56)))) : base);
+const hoursText = (h) => (h % 24 === 0 && h >= 48 ? `${h / 24} days` : `${h} hours`);
+
+const TRI = (c, h) => `<svg width="${Math.round(h * 1.1)}" height="${h}" viewBox="0 0 24 22" aria-hidden="true" style="display:block;flex:none"><path d="M12 0 0 22h24L12 0z" fill="${c}"/><rect x="10.8" y="7" width="2.4" height="8" fill="#fff"/><rect x="10.8" y="17" width="2.4" height="2.4" fill="#fff"/></svg>`;
+function icon(code, color, h) {
+  const g = code && MISC_ICONS[code];
+  if (!g) return '';
+  const w = Math.max(1, Math.round((h * g.w) / g.h));
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${g.w} ${g.h}" aria-hidden="true" style="display:block;flex:none;fill:${color}"><path d="${g.d}"/></svg>`;
+}
+const CENTER = '<div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:#bbb;z-index:1"></div>';
+function band(due, text) {
+  let out = '';
+  for (let i = 0; i < 7; i++) {
+    if (due && i === row(due)) out += `<div style="flex:1;background:${SOLID[i]};color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:28px;position:relative;z-index:2"><span>${text[0]}</span><span>${text[1]}</span></div>`;
+    else out += `<div style="flex:1;background:${PALE[i]}"></div>`;
+  }
+  return `<div style="flex:1;display:flex;flex-direction:column">${out}</div>`;
+}
+const main = (left, b) => `<div style="position:relative;width:560px;height:250px;background:#fff;border:1px solid #999;border-radius:14px;display:flex;overflow:hidden;color:#000;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box"><div style="width:44.6%;padding:14px 16px;display:flex;flex-direction:column;box-sizing:border-box;min-width:0">${left}</div>${b}${CENTER}</div>`;
+const line = (text, size, top = 4, keep = false) => text ? `<div style="font-size:${size}px;font-weight:700;line-height:1.1;margin-top:${top}px;white-space:pre">${esc(text)}</div>` : keep ? `<div style="height:${Math.round(size * 1.15)}px;margin-top:${top}px"></div>` : '';
+const box = (title, body) => `<div style="background:#000;color:#fff;margin-top:8px;padding:6px 12px;width:fit-content"><div style="font-size:20px;font-weight:700">${title}</div><div style="font-size:20px;white-space:nowrap">${body}</div></div>`;
+function warnRow(ic, warn) {
+  if (!ic && !warn.length) return '';
+  const wd = warn.length ? `<div style="font-size:12px;font-weight:700;line-height:1.25">${warn.map(esc).join('<br>')}</div>` : '';
+  return `<div style="margin-top:auto;display:flex;align-items:center;gap:6px">${ic || '<div style="width:31px;height:40px"></div>'}${wd}</div>`;
+}
+const strip = (cells, h) => `<div style="height:${h}px;background:#fff;border:1px solid #999;border-radius:12px;display:flex;box-sizing:border-box;position:relative;color:#000;font-family:Arial,Helvetica,sans-serif">${cells.map((c) => `<div style="flex:1;min-width:0;padding:6px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px">${c}</div>`).join('')}${CENTER}</div>`;
+const smallText = (t, s = 14) => `<div style="font-size:${fit(t, s, 250)}px;font-weight:700;white-space:pre">${esc(t)}</div>`;
+const smallBox = (t, s = 15) => `<div style="background:#000;color:#fff;font-size:${s}px;font-weight:700;padding:2px 8px;width:fit-content;white-space:nowrap">${esc(t)}</div>`;
+const smalls = (s) => `<div style="width:560px;display:flex;flex-direction:column;gap:8px;margin-top:8px">${s.join('')}</div>`;
+const printed = (now) => line(dt(now).replace(' ', '  '), 15);
+
+// Each render returns the label html, a plain rule line and the numbered dots
+// [x, y, text] in label pixels (main label is 560x250, small labels start at 258).
+function renderMed(it, cat, now) {
+  const hrs = it.hrs || cat.hrs;
+  const due = add(now, hrs);
+  const warn = it.warn ? it.warn.split('\n') : [];
+  const left = line(it.line1, fit(it.line1, 26, 218), 0) + line(it.line2, fit(it.line2, 17, 218), 4, true) + printed(now)
+    + line('INIT:______', 15) + box('CHANGE', `<b>${dow(due)}</b>&nbsp; ${md(due)}&nbsp; ${hm(due)}`)
+    + warnRow(warn.length ? TRI('#D32F2F', 34) : '', warn);
+  const cell = (n) => `<div style="display:flex;align-items:center;gap:10px;font-size:${fit(n, 18, 210)}px;font-weight:700;white-space:pre">${warn.length ? TRI('#000', 22) : ''}${esc(n)}</div>`;
+  const s = [strip([cell(it.line1), cell(it.line2)], 52), strip([cell(it.line1), cell(it.line2)], 52)];
+  const dots = [[238, 24, 'Brand name'], [238, 50, 'Generic name'], [238, 80, 'Date and time hung, and the nurse’s initials'],
+    [238, 140, 'Change day, date and time'], [574, (row(due) + 0.5) * (250 / 7), 'Color band: the change day at a glance']];
+  if (warn.length) dots.push([238, 218, 'Drug information']);
+  dots.push([574, 284, 'Small labels for tracing the line from bag to patient']);
+  return { html: main(left, band(due, [dow(due), hm(due)])) + smalls(s), rule: `Change after ${hoursText(hrs)}: ${dow(due)} ${md(due)} at ${hm(due)}`, dots, screenWarn: warn.join(' '), name: it.line1 };
+}
+function renderMisc(it, now) {
+  const B = it.line1, G = it.line2, due = add(now, it.hrs);
+  if (it.tpl === 'IVL_1' || it.tpl === 'IVL_2') {
+    const word = it.word || (it.tpl === 'IVL_1' ? 'CHANGE' : 'EXPIRES');
+    const left = line(B, fit(B, 26, 218), 0, true) + line(G, 17, 4, true) + printed(now) + line('INIT:______', 15)
+      + box(word, `<b>${dow(due)}</b>&nbsp; ${md(due)}`) + warnRow(icon(it.icon, '#E00000', 40), it.warn || []);
+    let s;
+    if (it.tpl === 'IVL_1') {
+      const cell = (n) => (n ? `<div style="display:flex;align-items:center;gap:12px;font-size:${fit(n, 18, 220)}px;font-weight:700;white-space:pre">${icon(it.icon, '#9a9a9a', 28)}${esc(n)}</div>` : '');
+      s = [strip([cell(B), cell(G)], 52), strip([cell(B), cell(G)], 52)];
+    } else {
+      const w = word === 'CHANGE' ? 'Change' : 'Expires';
+      const cell = (n) => smallText(`${n} ${dt(now)}`) + smallBox(`${w} ${dow(due)} ${md(due)}`);
+      s = [strip([cell(B), cell(G)], 64), strip([cell(B), cell(G)], 64)];
+    }
+    const verb = word === 'CHANGE' ? 'Change' : 'Expires';
+    const dots = [[238, 24, 'Item name'], [238, 80, 'Date and time placed, and the nurse’s initials'], [238, 140, `${verb} day and date`],
+      [574, (row(due) + 0.5) * (250 / 7), 'Color band: the day at a glance']];
+    if (it.icon || (it.warn || []).length) dots.push([238, 218, 'Reminder for this item']);
+    dots.push([574, 284, 'Small labels for the line, tube or bag']);
+    return { html: main(left, band(due, [dow(due), dow(due)])) + smalls(s), rule: `${verb} after ${hoursText(it.hrs)}: ${dow(due)} ${md(due)} at ${hm(due)}`, dots, screenWarn: '', name: B };
+  }
+  if (it.tpl === 'IVL_5') {
+    const c = add(now, 2160), st = add(now, 4320);
+    const left = line(B, 24, 0) + line(G, 24, 4) + line(dt(now).replace(' ', '  '), 15, 6);
+    const cell = smallText(`${B} ${d2(now)}`) + smallBox(`EXPIRES ${d4(c)}`) + '<div style="height:4px"></div>' + smallText(`${G} ${d2(now)}`) + smallBox(`EXPIRES ${d4(st)}`);
+    return { html: main(left, band()) + smalls([strip([cell, cell], 130)]), rule: `Controls expire 90 days after opening (${d4(c)}), strips 180 days (${d4(st)})`,
+      dots: [[238, 30, 'What was opened'], [238, 88, 'Date and time opened'], [574, 324, 'Expiry date for each, to stick on the bottle and the vial']], screenWarn: '', name: B };
+  }
+  const left = line(B, fit(B, 22, 218), 0) + line(G, 17, 4) + printed(now) + warnRow(icon(it.icon, '#E00000', 40), it.warn || []);
+  return { html: main(left, band()) + smalls([strip(['', ''], 52), strip(['', ''], 52)]), rule: 'No set change day. The label records the date and time placed.',
+    dots: [[238, 24, 'Item name'], [238, 80, 'Date and time placed'], [238, 218, 'Reminder for this item']], screenWarn: (it.warn || []).join(' '), name: B };
+}
+
+const HOME_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F5FB0"/><path d="M6 12.5 12 7l6 5.5h-2V17h-3v-3h-2v3H8v-4.5z" fill="#fff"/></svg>';
+const ARROW = (dir) => `<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F5FB0"/><path d="${dir < 0 ? 'M14 6l-6 6 6 6' : 'M10 6l6 6-6 6'}" stroke="#fff" stroke-width="2.6" fill="none"/></svg>`;
+const MISC_CAT = { id: 'misc', label: 'Misc/\nOther', hrs: 96, misc: true };
+const CATS = [...MED_CATEGORIES.slice(0, 5), MISC_CAT];
+const PER = 6;
+
+function mount(root) {
+  const scr = root.querySelector('.pd-screen');
+  const slot = root.querySelector('.pd-slot');
+  const out = root.closest('.pd').querySelector('.pd-out');
+  const outFit = out.querySelector('.pd-out__fit');
+  const outLabel = out.querySelector('.pd-out__label');
+  const ruleEl = root.closest('.pd').querySelector('.pd-rule');
+  const titleEl = root.closest('.pd').querySelector('.pd-title');
+  let state = { view: 'home' }, timer;
+
+  const scale = () => {
+    const w = out.clientWidth;
+    const s = Math.min(1, w / 580);
+    outFit.style.transform = `scale(${s})`;
+    outFit.style.setProperty('--inv', String(Math.min(1.4, 1 / s)));
+    out.style.height = `${Math.ceil(outFit.offsetHeight * s)}px`;
+  };
+  new ResizeObserver(scale).observe(out);
+  // size the touchscreen text from the screen's own size (works in every browser)
+  const sizeScreen = () => { scr.style.setProperty('--sw', `${scr.clientWidth / 100}px`); scr.style.setProperty('--sh', `${scr.clientHeight / 100}px`); };
+  new ResizeObserver(sizeScreen).observe(scr); sizeScreen();
+
+  function draw() {
+    if (state.view === 'home') {
+      scr.innerHTML = `<div class="ps ps--home"><div class="ps__hd">Scan Med or Select Below:</div><div class="ps__grid">${CATS.map((c, i) => `<button type="button" class="ps__cat" data-i="${i}">${esc(c.label).replace('\n', '<br>')}</button>`).join('')}</div><div class="ps__ft"><span>EXP: 96 HRS</span><span class="ps__brand">VIGILANT</span><span>Support</span></div></div>`;
+    } else if (state.view === 'list') {
+      const c = CATS[state.cat];
+      const items = c.misc ? MISC_LABELS.map((m) => m.name) : c.items.map((m) => m.line1);
+      const pages = Math.ceil(items.length / PER);
+      const pg = items.slice(state.page * PER, state.page * PER + PER);
+      scr.innerHTML = `<div class="ps ps--list"><div class="ps__bar"><button type="button" class="ps__ic" data-act="home" aria-label="Home">${HOME_SVG}</button><span class="ps__exp">${c.misc ? 'MISC / OTHER' : `EXP: ${c.hrs} HRS`}</span><span class="ps__nav"><button type="button" class="ps__ic" data-act="prev" aria-label="Previous page" ${state.page ? '' : 'disabled'}>${ARROW(-1)}</button><button type="button" class="ps__ic" data-act="next" aria-label="Next page" ${state.page < pages - 1 ? '' : 'disabled'}>${ARROW(1)}</button></span></div><div class="ps__list">${pg.map((n, i) => `<button type="button" class="ps__item" data-j="${state.page * PER + i}">${esc(n)}</button>`).join('')}</div></div>`;
+    } else {
+      scr.innerHTML = `<div class="ps ps--print"><div class="ps__name">${esc(state.name)}</div>${state.warn ? `<div class="ps__warn">${TRI('#D32F2F', 18)}<span>${esc(state.warn)}</span></div>` : '<div></div>'}<div class="ps__printing">printing…</div></div>`;
+    }
+  }
+
+  function print(r) {
+    state = { view: 'print', name: r.name, warn: r.screenWarn };
+    draw();
+    const now = new Date();
+    // paper coming out of the slot
+    slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in">${r.html}</div></div>`;
+    const paper = slot.querySelector('.pd-paper');
+    const inner = paper.querySelector('.pd-paper__in');
+    const s = (slot.clientWidth * 0.84) / 580;
+    inner.style.transform = `scale(${s})`;
+    paper.style.setProperty('--h', `${Math.ceil(inner.offsetHeight * s)}px`);
+    requestAnimationFrame(() => requestAnimationFrame(() => paper.classList.add('is-out')));
+    // the big annotated label
+    outLabel.innerHTML = r.html + r.dots.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 500 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join('');
+    out.classList.remove('is-shown'); void out.offsetWidth; out.classList.add('is-shown');
+    scale();
+    ruleEl.textContent = r.rule;
+    titleEl.textContent = `You printed: ${r.name}`;
+    clearTimeout(timer);
+    timer = setTimeout(() => { state = { view: 'home' }; draw(); }, 2600);
+  }
+
+  scr.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    if (b.dataset.i != null) { state = { view: 'list', cat: +b.dataset.i, page: 0 }; draw(); return; }
+    if (b.dataset.act === 'home') { state = { view: 'home' }; draw(); return; }
+    if (b.dataset.act === 'prev') { state.page--; draw(); return; }
+    if (b.dataset.act === 'next') { state.page++; draw(); return; }
+    if (b.dataset.j != null) {
+      const c = CATS[state.cat], now = new Date(); now.setSeconds(0, 0);
+      print(c.misc ? renderMisc(MISC_LABELS[+b.dataset.j], now) : renderMed(c.items[+b.dataset.j], c, now));
+    }
+  });
+  draw();
+  // start with Diprivan already printed, so the label is never empty
+  const now = new Date(); now.setSeconds(0, 0);
+  const first = renderMed(MED_CATEGORIES[1].items[0], MED_CATEGORIES[1], now);
+  outLabel.innerHTML = first.html + first.dots.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 500 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join('');
+  ruleEl.textContent = first.rule;
+  titleEl.textContent = 'Example: Diprivan';
+  scale();
+}
+document.querySelectorAll('.pd-printer').forEach(mount);
+
+</script>
