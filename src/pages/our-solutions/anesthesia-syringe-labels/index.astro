@@ -55,10 +55,13 @@ import Base from '../../../layouts/Base.astro';
 <input type="radio" name="ortab" id="ortab-ob"><label for="ortab-ob">OB</label>
 <input type="radio" name="ortab" id="ortab-vascular"><label for="ortab-vascular">Vascular</label>
 <input type="radio" name="ortab" id="ortab-neuro"><label for="ortab-neuro">Neurosurgical</label>
+<input type="radio" name="ortab" id="ortab-small"><label for="ortab-small">Short case (small sheet)</label>
 <div class="ortabs__panel" data-tab="general"><div class="ortabs__sheet" data-macro="general" role="img" aria-label="Example general case label set"></div><div class="ortabs__text"><p>Example general anesthesia case set: induction agents, local anesthetics, midazolam, opioids, paralytics and reversal agents, vasopressors and antiemetics.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
 <div class="ortabs__panel" data-tab="ob"><div class="ortabs__sheet" data-macro="ob" role="img" aria-label="Example ob case label set"></div><div class="ortabs__text"><p>Example OB case set, with the drugs an OB anesthesia team commonly draws up, such as oxytocin and TXA.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
 <div class="ortabs__panel" data-tab="vascular"><div class="ortabs__sheet" data-macro="vascular" role="img" aria-label="Example vascular case label set"></div><div class="ortabs__text"><p>Example vascular case set, including heparin and protamine.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
 <div class="ortabs__panel" data-tab="neuro"><div class="ortabs__sheet" data-macro="neuro" role="img" aria-label="Example neurosurgical case label set"></div><div class="ortabs__text"><p>Example neurosurgical case set, including remifentanil and neostigmine.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
+
+<div class="ortabs__panel" data-tab="small"><div class="ortabs__sheet" data-macro="small" role="img" aria-label="Example short case label set on a small label sheet"></div><div class="ortabs__text"><p>Example short general case on a small label sheet: twelve labels instead of twenty-six, for a case that needs fewer drugs.</p><p><strong>Small, medium or large sheets.</strong> Pick the sheet that fits the case, so you print only the labels the case needs.</p></div></div>
 </div>
 </div>
 </section>
@@ -68,7 +71,7 @@ import { sheet, SHEET } from '../../../scripts/orSheet.js';
 const now = new Date(); now.setSeconds(0, 0);
 document.querySelectorAll('.ortabs__sheet').forEach((el) => {
   const m = orMacros[el.dataset.macro]; if (!m) return;
-  el.innerHTML = `<div class="ortabs__fit">${sheet(m.rows, { when: now })}</div>`;
+  el.innerHTML = `<div class="ortabs__fit">${sheet(m.rows, { when: now, size: m.size })}</div>`;
   const fit = el.firstElementChild;
   const size = () => { const k = Math.min(1, el.clientWidth / SHEET.w); fit.style.transform = `scale(${k})`; el.style.height = `${Math.ceil(SHEET.h(m.rows.length) * k)}px`; };
   new ResizeObserver(size).observe(el); size();

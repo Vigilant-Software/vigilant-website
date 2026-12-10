@@ -543,4 +543,17 @@ export const orMacros = {
   ]
  }
 };
+// Small sheet example (a short case), from the "SU General" template.
+orMacros.small = {
+  label: 'Short general case',
+  size: 'Small U',
+  rows: [
+    [['fentaNYL 50 mcg/mL', '#6AC4EB'], ['succinylcholine 20 mg/mL', '#FF0000']],
+    [['Dilaudid 100 mcg/mL', '#6AC4EB'], ['rocuronium 10 mg/mL', '#FF0000']],
+    [['midazolam 1 mg/mL', '#FD8213'], ['sugammadex 100 mg/mL', '#FFFFFF']],
+    [['propofol 10 mg/mL', '#FEE35A'], ['ketamine 10 mg/mL', '#FEE35A']],
+    [['glycopyrrolate 0.2 mg/mL', '#A2D65C'], ['lidocaine 1% (10 mg/mL)', '#BDBDBD']],
+    [['phenylephrine 100 mcg/mL', '#DABDDE'], ['ePHEDrine 5 mg/mL', '#DABDDE']],
+  ],
+};
 export const orMacroOrder = ['general', 'ob', 'neuro', 'vascular'];
