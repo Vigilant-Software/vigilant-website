@@ -10,7 +10,7 @@ import '../styles/printer-demo.css';
 <img src="/images/product/printer-front.jpg" alt="OR Verify printer with its touchscreen" class="pd-photo" width="700" height="810" loading="lazy" decoding="async">
 <div class="pd-screen or-screen" role="group" aria-label="Printer touchscreen"></div><div class="pd-slot"></div>
 </div>
-<p class="pd-hint">Tap the screen: scan your badge, then pick a case.</p>
+<p class="pd-hint">Tap the screen: scan your ID badge, then pick a case.</p>
 </div>
 <div class="pd-right">
 <div class="k">Try it</div>
@@ -19,7 +19,8 @@ import '../styles/printer-demo.css';
 <div class="pd-card">
 <div class="pd-title" aria-live="polite"></div>
 <div class="pd-out"><div class="pd-out__fit or-fit"><div class="pd-out__label"></div></div></div>
-<p class="pd-fine or-fine"><strong>Built for your department.</strong> Your anesthesia and pharmacy teams choose the case types, the drugs and concentrations on each, their order, the label colors and the reminder line. These are example case sets.</p>
+<div class="or-fine"><p><strong>Everything on these labels is set by your team.</strong> Your anesthesia and pharmacy teams choose the case types, the drugs and concentrations in each one, their order, the label colors and the reminder line. Change a case, add a drug or build a new set whenever your practice changes.</p>
+<p><strong>Small, medium or large sheets.</strong> Pick the label sheet that fits the case: a small sheet for a short case with a few drugs, a large one for a long case with many. These are example case sets.</p></div>
 </div>
 <a class="cta" href="/schedule-a-demo/">See OR Verify print your case sets</a>
 </div>
@@ -43,10 +44,18 @@ import '../styles/printer-demo.css';
 .or-badge svg{width:calc(26 * var(--sh, 1px));height:calc(26 * var(--sh, 1px))}
 .or-ps .or-scan{background:#1F5FB0;color:#fff;font-weight:700;font-size:calc(8.5 * var(--sh, 1px));padding:calc(3 * var(--sh, 1px)) calc(8 * var(--sw, 1px));border-radius:calc(2 * var(--sh, 1px));transition:transform .12s}
 .or-scan:hover{transform:scale(1.06)}
+.or-bhd{text-align:center;font-size:calc(9 * var(--sh, 1px));color:#0B2540;font-weight:700;margin-top:calc(2 * var(--sh, 1px))}
+.or-bbody{flex:1;display:flex;align-items:center;justify-content:space-around;gap:calc(4 * var(--sw, 1px))}
+.or-ps .or-bart{background:none;padding:0;line-height:0;transition:transform .12s}
+.or-bart svg{width:calc(46 * var(--sw, 1px));height:auto}
+.or-ps .or-nobadge{background:#fff;color:#0B2540;border:1px solid #9AA8B7;font-size:calc(8 * var(--sh, 1px));padding:calc(7 * var(--sh, 1px)) calc(5 * var(--sw, 1px));border-radius:calc(2 * var(--sh, 1px));transition:transform .12s,background .12s}
+.or-bart:hover,.or-nobadge:hover{transform:scale(1.06)}
+.or-nobadge:hover{background:#E9ECEF}
+.or-bft{text-align:center;font-size:calc(7 * var(--sh, 1px));letter-spacing:.22em;color:#1F5FB0}
 .or-printing{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(3 * var(--sh, 1px));font-weight:700;font-size:calc(10 * var(--sh, 1px))}
 .or-printing svg{width:calc(34 * var(--sh, 1px));height:calc(30 * var(--sh, 1px))}
 .or-printing span{animation:blink 1s infinite}
-.or-fine{margin-top:12px}
+.or-fine{margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.55;color:#4A5B6E}.or-fine p{margin:0}.or-fine strong{color:#0B2540}
 </style>
 
 <script>
@@ -57,7 +66,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const p2 = (n) => String(n).padStart(2, '0');
 const clock = (t) => `${p2(t.getMonth() + 1)}/${p2(t.getDate())}/${p2(t.getFullYear() % 100)} ${p2(t.getHours())}:${p2(t.getMinutes())}`;
 const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F5FB0"/><path d="M6 12.5 12 7l6 5.5h-2V17h-3v-3h-2v3H8v-4.5z" fill="#fff"/></svg>';
-const BADGE = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="38" rx="4" fill="#1F5FB0"/><rect x="19" y="2" width="10" height="8" rx="2" fill="#0B2540"/><circle cx="24" cy="21" r="6" fill="#fff"/><rect x="15" y="31" width="18" height="3" rx="1.5" fill="#fff"/><rect x="17" y="37" width="14" height="3" rx="1.5" fill="#fff"/></svg>';
+const BADGE = '<svg viewBox="0 0 120 80" aria-hidden="true"><rect x="4" y="14" width="78" height="52" rx="7" fill="#1F5FB0"/><rect x="10" y="20" width="66" height="40" rx="4" fill="#fff"/><rect x="10" y="20" width="66" height="9" fill="#1F5FB0" opacity=".35"/><circle cx="26" cy="42" r="8" fill="#1F5FB0"/><path d="M14 58c2-8 22-8 24 0z" fill="#1F5FB0"/><rect x="42" y="36" width="28" height="3" fill="#1F5FB0"/><rect x="42" y="42" width="22" height="3" fill="#1F5FB0"/><g fill="#1F5FB0"><rect x="44" y="49" width="2" height="8"/><rect x="48" y="49" width="1" height="8"/><rect x="51" y="49" width="3" height="8"/><rect x="56" y="49" width="1" height="8"/><rect x="59" y="49" width="2" height="8"/><rect x="63" y="49" width="1" height="8"/><rect x="66" y="49" width="3" height="8"/></g><path d="M70 4h26l6 10-14 34H78l6-26-14-8z" fill="#0B2540"/><path d="M84 50l-6 18h12l4-18z" fill="#0B2540"/><path d="M86 14 60 40" stroke="#E5484D" stroke-width="2" opacity=".8"/></svg>';
 const PRINTER = '<svg viewBox="0 0 64 56" aria-hidden="true"><rect x="16" y="2" width="32" height="12" rx="2" fill="#1F5FB0"/><rect x="2" y="14" width="60" height="28" rx="5" fill="#1F5FB0"/><rect x="50" y="20" width="6" height="5" rx="1" fill="#fff"/><path d="M14 32h36l4 22H10z" fill="#fff" stroke="#1F5FB0" stroke-width="4"/><rect x="20" y="40" width="24" height="3" fill="#1F5FB0"/><rect x="20" y="46" width="18" height="3" fill="#1F5FB0"/></svg>';
 
 // Numbered dots on the printed sheet, in sheet pixels.
@@ -95,7 +104,7 @@ function mount(root) {
   const footer = () => `<div class="or-ft"><span>Medium A</span><b>VIGILANT</b><span>${clock(new Date())}</span></div>`;
   function draw(name) {
     if (view === 'badge') {
-      scr.innerHTML = `<div class="or-ps"><div class="or-badge">${BADGE}<button type="button" class="or-scan" data-act="scan">Scan your badge</button></div>${footer()}</div>`;
+      scr.innerHTML = `<div class="or-ps"><div class="or-bhd">Please scan ID barcode</div><div class="or-bbody"><button type="button" class="or-bart" data-act="scan" aria-label="Scan your ID badge">${BADGE}</button><button type="button" class="or-nobadge" data-act="scan">No ID Badge</button></div><div class="or-bft"><b>VIGILANT</b></div></div>`;
     } else if (view === 'macro') {
       scr.innerHTML = `<div class="or-ps"><div class="or-hd"><button type="button" data-act="home" aria-label="Back to badge scan" style="background:none;padding:0;line-height:0">${HOME}</button><span>Choose a case: Common</span></div><div class="or-list">${orMacroOrder.map((k) => `<button type="button" class="or-item" data-k="${k}">${esc(orMacros[k].label)}</button>`).join('')}</div>${footer()}</div>`;
     } else {
