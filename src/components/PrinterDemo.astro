@@ -3,11 +3,14 @@
 // and the change date from an example rule. Data: src/data/medLabels.js and
 // src/data/miscLabels.js.
 import '../styles/printer-demo.css';
+// Optional: the unit page this printer sits on, so its own labels come first
+// on the Misc/Other screen and the first example is one that unit prints.
+const { unit = '' } = Astro.props;
 ---
 <section id="label" class="pd-wrap">
 <div class="pd">
 <div class="pd-left">
-<div class="pd-printer pd-printer--photo">
+<div class="pd-printer pd-printer--photo" data-unit={unit}>
 <img src="/images/product/printer-front.jpg" alt="IV Verify printer with its touchscreen" class="pd-photo" width="700" height="810" loading="lazy" decoding="async">
 <div class="pd-screen" role="group" aria-label="Printer touchscreen"></div><div class="pd-slot"></div>
 </div>
@@ -134,10 +137,27 @@ function renderMisc(it, now) {
 const HOME_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F5FB0"/><path d="M6 12.5 12 7l6 5.5h-2V17h-3v-3h-2v3H8v-4.5z" fill="#fff"/></svg>';
 const ARROW = (dir) => `<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F5FB0"/><path d="${dir < 0 ? 'M14 6l-6 6 6 6' : 'M10 6l6 6-6 6'}" stroke="#fff" stroke-width="2.6" fill="none"/></svg>`;
 const MISC_CAT = { id: 'misc', label: 'Misc/\nOther', hrs: 96, misc: true };
+
+// Per unit: which Misc/Other labels come first, and which label is printed to start.
+// first: ['misc', name] or ['med', categoryId, line1]. Every label named here is a real
+// Vigilant label already in miscLabels.js or medLabels.js.
+const UNIT_CFG = {
+  'cardiovascular-icu': { misc: ['Chest Tube', 'Art Line', 'CVP', 'PA Catheter', 'Pressure Tubing', 'Manifold', 'Vent Circuit', 'Blood Products', 'Dressing'], first: ['misc', 'Chest Tube'] },
+  'oncology': { misc: ['PICC Line', 'Midline', 'Dressing', 'Blood Products', 'TPN/PVN', 'Lipids', '96hr Blank', '24hr Blank'], first: ['misc', 'PICC Line'] },
+  'telemetry': { misc: ['Dressing', 'PICC Line', 'Midline', 'Indwelling Catheter', 'Glucose Controls', 'Pressure Tubing', '96hr Blank'], first: ['med', 'drips', 'Heparin'] },
+  'neonatal-icu': { misc: ['Breast Milk', 'Umb Venous Line', 'PICC Line', 'TPN/PVN', 'SMOFlipid', 'Lipids', 'OG Tube', 'Tube Feeding', 'Dressing'], first: ['misc', 'Breast Milk'] },
+  'pediatric-icu': { misc: ['PICC Line', 'TPN/PVN', 'Lipids', 'Tube Feeding', 'NG Tube', 'Art Line', 'CVP', 'Dressing'], first: ['misc', 'Tube Feeding'] },
+  'medical-icu': { misc: ['Vent Circuit', 'ETT Suction', 'Indwelling Catheter', 'Tube Feeding', 'NG Tube', 'Art Line', 'Glucose Controls'], first: ['med', 'vaso', 'Levophed'] },
+  'surgical-icu': { misc: ['JP Drain', 'Chest Tube', 'Art Line', 'Suction Canister', 'Suction Tubing', 'NG Tube', 'Dressing'], first: ['misc', 'JP Drain'] },
+  'neuro-icu': { misc: ['Art Line', 'CVP', 'Vent Circuit', 'ETT Suction', 'Tube Feeding', 'Dressing'], first: ['med', 'vaso', 'Cardene'] },
+  'burn-icu': { misc: ['Dressing', 'Art Line', 'CVP', 'Blood Products', 'Tube Feeding', 'NG Tube', 'Vent Circuit'], first: ['misc', 'Dressing'] },
+};
 const CATS = [...MED_CATEGORIES.slice(0, 5), MISC_CAT];
 const PER = 6;
 
 function mount(root) {
+  const cfg = UNIT_CFG[root.dataset.unit] || null;
+  const MISC = cfg ? [...cfg.misc.map((n) => MISC_LABELS.find((m) => m.name === n)).filter(Boolean), ...MISC_LABELS.filter((m) => !cfg.misc.includes(m.name))] : MISC_LABELS;
   const scr = root.querySelector('.pd-screen');
   const slot = root.querySelector('.pd-slot');
   const out = root.closest('.pd').querySelector('.pd-out');
@@ -164,7 +184,7 @@ function mount(root) {
       scr.innerHTML = `<div class="ps ps--home"><div class="ps__hd">Scan Med or Select Below:</div><div class="ps__grid">${CATS.map((c, i) => `<button type="button" class="ps__cat" data-i="${i}">${esc(c.label).replace('\n', '<br>')}</button>`).join('')}</div><div class="ps__ft"><span>EXP: 96 HRS</span><span class="ps__brand">VIGILANT</span><span>Support</span></div></div>`;
     } else if (state.view === 'list') {
       const c = CATS[state.cat];
-      const items = c.misc ? MISC_LABELS.map((m) => m.name) : c.items.map((m) => m.line1);
+      const items = c.misc ? MISC.map((m) => m.name) : c.items.map((m) => m.line1);
       const pages = Math.ceil(items.length / PER);
       const pg = items.slice(state.page * PER, state.page * PER + PER);
       scr.innerHTML = `<div class="ps ps--list"><div class="ps__bar"><button type="button" class="ps__ic" data-act="home" aria-label="Home">${HOME_SVG}</button><span class="ps__exp">${c.misc ? 'MISC / OTHER' : `EXP: ${c.hrs} HRS`}</span><span class="ps__nav"><button type="button" class="ps__ic" data-act="prev" aria-label="Previous page" ${state.page ? '' : 'disabled'}>${ARROW(-1)}</button><button type="button" class="ps__ic" data-act="next" aria-label="Next page" ${state.page < pages - 1 ? '' : 'disabled'}>${ARROW(1)}</button></span></div><div class="ps__list">${pg.map((n, i) => `<button type="button" class="ps__item" data-j="${state.page * PER + i}">${esc(n)}</button>`).join('')}</div></div>`;
@@ -204,16 +224,18 @@ function mount(root) {
     if (b.dataset.act === 'next') { state.page++; draw(); return; }
     if (b.dataset.j != null) {
       const c = CATS[state.cat], now = new Date(); now.setSeconds(0, 0);
-      print(c.misc ? renderMisc(MISC_LABELS[+b.dataset.j], now) : renderMed(c.items[+b.dataset.j], c, now));
+      print(c.misc ? renderMisc(MISC[+b.dataset.j], now) : renderMed(c.items[+b.dataset.j], c, now));
     }
   });
   draw();
   // start with Diprivan already printed, so the label is never empty
   const now = new Date(); now.setSeconds(0, 0);
-  const first = renderMed(MED_CATEGORIES[1].items[0], MED_CATEGORIES[1], now);
+  let first = renderMed(MED_CATEGORIES[1].items[0], MED_CATEGORIES[1], now);
+  if (cfg && cfg.first[0] === 'misc') { const m = MISC.find((x) => x.name === cfg.first[1]); if (m) first = renderMisc(m, now); }
+  if (cfg && cfg.first[0] === 'med') { const c = MED_CATEGORIES.find((x) => x.id === cfg.first[1]); const it = c && c.items.find((x) => x.line1 === cfg.first[2]); if (it) first = renderMed(it, c, now); }
   outLabel.innerHTML = first.html + first.dots.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 500 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join('');
   ruleEl.textContent = first.rule;
-  titleEl.textContent = 'Example: Diprivan';
+  titleEl.textContent = `Example: ${first.name}`;
   scale();
 }
 document.querySelectorAll('.pd-printer').forEach(mount);
