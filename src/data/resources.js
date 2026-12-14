@@ -95,7 +95,7 @@ export const productResources = {
         {
           "title": "Scan and print",
           "desc": "One scan prints the tubing label and line-tracing labels.",
-          "href": "https://vigilantsoftware.io/wp-content/uploads/2025/05/Scan-and-print.mp4",
+          "href": "/videos/scan-and-print.mp4",
           "act": "Watch video"
         },
         {

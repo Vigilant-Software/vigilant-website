@@ -67,3 +67,9 @@
 @media (prefers-reduced-motion:reduce){.pd-paper{transition:none}.pd-out.is-shown .pd-out__label{animation:none}.ps__printing{animation:none}}
 
 .pd-dot--r .pd-tip{left:auto;right:-6px;transform:none}
+.pd-set{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 12px}
+.pd-set[hidden]{display:none}
+.pd-set__k{font-size:13px;color:#4A5B6E;margin-right:2px}
+.pd-set button{border:1px solid #C9D6E3;background:#fff;color:#0B2B4A;border-radius:999px;padding:5px 11px;font:600 13px/1.2 inherit;cursor:pointer}
+.pd-set button:hover{border-color:#026CB5}
+.pd-set button[aria-pressed="true"]{background:#026CB5;border-color:#026CB5;color:#fff}

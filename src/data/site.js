@@ -16,7 +16,7 @@ export const site = {
   trademarkOwner: 'Vigilant Labels, Inc.',
   salesEmail: 'sales@vigilantsoftware.io',
   supportEmail: 'support@vigilantsoftware.io',
-  video: 'https://vigilantsoftware.io/wp-content/uploads/2025/05/Scan-and-print.mp4',
+  video: '/videos/scan-and-print.mp4',
   social: [
     'https://www.linkedin.com/company/vigilantsoftware/',
     'https://www.facebook.com/VigilantVerify214/',

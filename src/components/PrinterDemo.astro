@@ -36,6 +36,7 @@ const { unit = '' } = Astro.props;
 <script>
 import { medCategories as MED_CATEGORIES } from '../data/medLabels.js';
 import { miscLabels as MISC_LABELS, miscIcons as MISC_ICONS } from '../data/miscLabels.js';
+import { labelSets as LABEL_SETS } from '../data/labelSets.js';
 
 const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 const PALE = ['#FDEBDD', '#E9F3E1', '#FDF8E2', '#E7F1FA', '#F1E7E1', '#FBE6E6', '#ECE6F7'];
@@ -89,12 +90,14 @@ function renderMed(it, cat, now) {
   const hrs = it.hrs || cat.hrs;
   const due = add(now, hrs);
   const warn = it.warn ? it.warn.split('\n') : [];
+  const tri = warn.length && it.tri !== false;
+  const [n1, n2] = it.dotNames || ['Brand name', 'Generic name'];
   const left = line(it.line1, fit(it.line1, 26, 218), 0) + line(it.line2, fit(it.line2, 17, 218), 4, true) + printed(now)
     + line('INIT:______', 15) + box('CHANGE', `<b>${dow(due)}</b>&nbsp; ${md(due)}&nbsp; ${hm(due)}`)
-    + warnRow(warn.length ? TRI('#D32F2F', 34) : '', warn);
-  const cell = (n) => `<div style="display:flex;align-items:center;gap:10px;font-size:${fit(n, 18, 210)}px;font-weight:700;white-space:pre">${warn.length ? TRI('#000', 22) : ''}${esc(n)}</div>`;
+    + warnRow(tri ? TRI('#D32F2F', 34) : '', warn);
+  const cell = (n) => `<div style="display:flex;align-items:center;gap:10px;font-size:${fit(n, 18, 210)}px;font-weight:700;white-space:pre">${tri ? TRI('#000', 22) : ''}${esc(n)}</div>`;
   const s = [strip([cell(it.line1), cell(it.line2)], 52), strip([cell(it.line1), cell(it.line2)], 52)];
-  const dots = [[238, 24, 'Brand name'], [238, 50, 'Generic name'], [238, 80, 'Date and time hung, and the nurse’s initials'],
+  const dots = [[238, 24, n1], [238, 50, n2], [238, 80, 'Date and time hung, and the nurse’s initials'],
     [238, 140, 'Change day, date and time'], [574, (row(due) + 0.5) * (250 / 7), 'Color band: the change day at a glance']];
   if (warn.length) dots.push([238, 218, 'Drug information']);
   dots.push([574, 284, 'Small labels for tracing the line from bag to patient']);
@@ -142,7 +145,7 @@ const MISC_CAT = { id: 'misc', label: 'Misc/\nOther', hrs: 96, misc: true };
 // first: ['misc', name] or ['med', categoryId, line1]. Every label named here is a real
 // Vigilant label already in miscLabels.js or medLabels.js.
 const UNIT_CFG = {
-  'cardiovascular-icu': { misc: ['Chest Tube', 'Art Line', 'CVP', 'PA Catheter', 'Pressure Tubing', 'Manifold', 'Vent Circuit', 'Blood Products', 'Dressing'], first: ['misc', 'Chest Tube'] },
+  'cardiovascular-icu': { sets: ['Open Heart'], misc: ['Chest Tube', 'Art Line', 'CVP', 'PA Catheter', 'Pressure Tubing', 'Manifold', 'Vent Circuit', 'Blood Products', 'Dressing'], first: ['set', 'Open Heart'] },
   'oncology': { misc: ['PICC Line', 'Midline', 'Dressing', 'Blood Products', 'TPN/PVN', 'Lipids', '96hr Blank', '24hr Blank'], first: ['misc', 'PICC Line'] },
   'telemetry': { misc: ['Dressing', 'PICC Line', 'Midline', 'Indwelling Catheter', 'Glucose Controls', 'Pressure Tubing', '96hr Blank'], first: ['med', 'drips', 'Heparin'] },
   'neonatal-icu': { misc: ['Breast Milk', 'Umb Venous Line', 'PICC Line', 'TPN/PVN', 'SMOFlipid', 'Lipids', 'OG Tube', 'Tube Feeding', 'Dressing'], first: ['misc', 'Breast Milk'] },
@@ -157,7 +160,12 @@ const PER = 6;
 
 function mount(root) {
   const cfg = UNIT_CFG[root.dataset.unit] || null;
-  const MISC = cfg ? [...cfg.misc.map((n) => MISC_LABELS.find((m) => m.name === n)).filter(Boolean), ...MISC_LABELS.filter((m) => !cfg.misc.includes(m.name))] : MISC_LABELS;
+  const SETS = (cfg && cfg.sets ? cfg.sets : []).filter((n) => LABEL_SETS[n]).map((n) => ({ name: n, set: true }));
+  const MISC = [...SETS, ...(cfg ? [...cfg.misc.map((n) => MISC_LABELS.find((m) => m.name === n)).filter(Boolean), ...MISC_LABELS.filter((m) => !cfg.misc.includes(m.name))] : MISC_LABELS)];
+  if (SETS.length) {
+    const hint = root.parentElement.querySelector('.pd-hint');
+    if (hint) hint.textContent = `Tap the screen: pick a category, then a medication or item. Try Misc/Other, then ${SETS[0].name}, to print a whole label set.`;
+  }
   const scr = root.querySelector('.pd-screen');
   const slot = root.querySelector('.pd-slot');
   const out = root.closest('.pd').querySelector('.pd-out');
@@ -166,6 +174,26 @@ function mount(root) {
   const ruleEl = root.closest('.pd').querySelector('.pd-rule');
   const titleEl = root.closest('.pd').querySelector('.pd-title');
   let state = { view: 'home' }, timer;
+  // chips for the labels in a printed set
+  const setBar = document.createElement('div');
+  setBar.className = 'pd-set'; setBar.hidden = true;
+  out.parentElement.insertBefore(setBar, out);
+  const dotsHtml = (r) => r.dots.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 500 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join('');
+  const show = (r) => { outLabel.innerHTML = r.html + dotsHtml(r); ruleEl.textContent = r.rule; scale(); };
+  function renderSet(name, now) {
+    const labels = LABEL_SETS[name].map((x) => {
+      if (x.kind === 'misc') { const m = MISC_LABELS.find((q) => q.name === x.name); return m ? renderMisc(m, now) : null; }
+      return renderMed({ dotNames: x.line1 === x.line2 ? ['Line or medication', 'Second name'] : ['Generic name', 'Brand name'], ...x }, { hrs: x.hrs }, now);
+    }).filter(Boolean);
+    return { set: true, name, labels };
+  }
+  function showSet(rs, k) {
+    setBar.hidden = false;
+    setBar.innerHTML = `<span class="pd-set__k">${rs.labels.length} labels in this set:</span>` + rs.labels.map((l, i) => `<button type="button" data-k="${i}" aria-pressed="${i === k}">${esc(l.name)}</button>`).join('');
+    setBar.onclick = (e) => { const b = e.target.closest('button'); if (b) showSet(rs, +b.dataset.k); };
+    show(rs.labels[k]);
+    titleEl.textContent = `You printed: ${rs.name} set, label ${k + 1} of ${rs.labels.length}`;
+  }
 
   const scale = () => {
     const w = out.clientWidth;
@@ -194,11 +222,11 @@ function mount(root) {
   }
 
   function print(r) {
-    state = { view: 'print', name: r.name, warn: r.screenWarn };
+    state = { view: 'print', name: r.set ? `${r.name} set` : r.name, warn: r.set ? `${r.labels.length} labels` : r.screenWarn };
     draw();
-    const now = new Date();
-    // paper coming out of the slot
-    slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in">${r.html}</div></div>`;
+    // paper coming out of the slot (a set shows its first label on the paper)
+    const paperHtml = r.set ? r.labels[0].html : r.html;
+    slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in">${paperHtml}</div></div>`;
     const paper = slot.querySelector('.pd-paper');
     const inner = paper.querySelector('.pd-paper__in');
     const s = (slot.clientWidth * 0.84) / 580;
@@ -206,11 +234,9 @@ function mount(root) {
     paper.style.setProperty('--h', `${Math.ceil(inner.offsetHeight * s)}px`);
     requestAnimationFrame(() => requestAnimationFrame(() => paper.classList.add('is-out')));
     // the big annotated label
-    outLabel.innerHTML = r.html + r.dots.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 500 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join('');
     out.classList.remove('is-shown'); void out.offsetWidth; out.classList.add('is-shown');
-    scale();
-    ruleEl.textContent = r.rule;
-    titleEl.textContent = `You printed: ${r.name}`;
+    if (r.set) showSet(r, 0);
+    else { setBar.hidden = true; show(r); titleEl.textContent = `You printed: ${r.name}`; }
     clearTimeout(timer);
     timer = setTimeout(() => { state = { view: 'home' }; draw(); }, 2600);
   }
@@ -224,7 +250,8 @@ function mount(root) {
     if (b.dataset.act === 'next') { state.page++; draw(); return; }
     if (b.dataset.j != null) {
       const c = CATS[state.cat], now = new Date(); now.setSeconds(0, 0);
-      print(c.misc ? renderMisc(MISC[+b.dataset.j], now) : renderMed(c.items[+b.dataset.j], c, now));
+      const m = c.misc ? MISC[+b.dataset.j] : null;
+      print(m ? (m.set ? renderSet(m.name, now) : renderMisc(m, now)) : renderMed(c.items[+b.dataset.j], c, now));
     }
   });
   draw();
@@ -233,10 +260,13 @@ function mount(root) {
   let first = renderMed(MED_CATEGORIES[1].items[0], MED_CATEGORIES[1], now);
   if (cfg && cfg.first[0] === 'misc') { const m = MISC.find((x) => x.name === cfg.first[1]); if (m) first = renderMisc(m, now); }
   if (cfg && cfg.first[0] === 'med') { const c = MED_CATEGORIES.find((x) => x.id === cfg.first[1]); const it = c && c.items.find((x) => x.line1 === cfg.first[2]); if (it) first = renderMed(it, c, now); }
-  outLabel.innerHTML = first.html + first.dots.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 500 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join('');
-  ruleEl.textContent = first.rule;
-  titleEl.textContent = `Example: ${first.name}`;
-  scale();
+  if (cfg && cfg.first[0] === 'set' && LABEL_SETS[cfg.first[1]]) {
+    showSet(renderSet(cfg.first[1], now), 0);
+    titleEl.textContent = `Example: the ${cfg.first[1]} set prints ${LABEL_SETS[cfg.first[1]].length} labels with one tap`;
+  } else {
+    show(first);
+    titleEl.textContent = `Example: ${first.name}`;
+  }
 }
 document.querySelectorAll('.pd-printer').forEach(mount);
 
