@@ -24,13 +24,58 @@ const ZOHO = {
 
 const LEAD_FORMS = { demo: 'Schedule a demo', contact: 'Contact us', 'iv-rules': 'IV Rules form (trial)', 'trial-nurse': 'Nurse free trial' };
 
+const THANKS = {
+  support: 'Thank you. Your request was sent and our support team will contact you.',
+  'trial-nurse': 'Thank you. Our team will reach out to your unit leader within one business day.',
+  lead: 'Thank you. We received your request, and our team will contact you within one business day. A confirmation is on its way to your email.',
+};
+
 const val = (fd, k) => String(fd.get(k) || '').trim();
+
+// Campaign tracking: remember the first ad, email or social link that brought the visitor
+// to the site (utm_ tags in the address) and the page they came from, for this visit.
+const TRACK_KEY = 'vg_first_touch';
+function firstTouch() {
+  let t = null;
+  try { t = JSON.parse(sessionStorage.getItem(TRACK_KEY) || 'null'); } catch (e) {}
+  if (!t) {
+    const q = new URLSearchParams(location.search);
+    t = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => { if (q.get(k)) t[k] = q.get(k).slice(0, 100); });
+    if (document.referrer && !document.referrer.startsWith(location.origin)) t.referrer = document.referrer.slice(0, 250);
+    t.landing = location.pathname;
+    try { sessionStorage.setItem(TRACK_KEY, JSON.stringify(t)); } catch (e) {}
+  }
+  return t;
+}
+firstTouch();
+
+// Zoho "Lead Source" from the campaign tags; anything without tags is a plain website lead.
+function leadSource(t) {
+  const src = (t.utm_source || '').toLowerCase();
+  const med = (t.utm_medium || '').toLowerCase();
+  if (/email|newsletter/.test(med) || /email/.test(src)) return 'Email Marketing';
+  if (/cpc|ppc|paid|ads?$|lead_?ad/.test(med)) return 'Ads';
+  if (/facebook|instagram|meta|fb|ig/.test(src)) return /social|organic/.test(med) ? 'Social Media' : 'Facebook';
+  if (/linkedin|twitter|x\.com|social/.test(src) || /social/.test(med)) return 'Social Media';
+  return 'Website Lead';
+}
+
+function trackingLines(t) {
+  const lines = [];
+  const camp = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter((k) => t[k]).map((k) => `${k.replace('utm_', '')}=${t[k]}`);
+  lines.push('Campaign: ' + (camp.length ? camp.join(', ') : 'none (no campaign tags)'));
+  if (t.referrer) lines.push('Came from: ' + t.referrer);
+  if (t.landing) lines.push('First page: ' + t.landing);
+  return lines.join('\n');
+}
 
 // Everything the person filled in, as readable lines, for the record's notes field.
 function details(form, skip = []) {
   const fd = new FormData(form);
   const lines = [];
   for (const [k, v] of fd.entries()) {
+    if (k === 'agree_privacy_terms') { lines.push('Agreed to Privacy Policy and Terms of Service: yes'); continue; }
     if (skip.includes(k) || typeof v !== 'string' || !v.trim()) continue;
     const el = form.querySelector(`[name="${CSS.escape(k)}"]`);
     let label = k.replace(/_/g, ' ');
@@ -90,7 +135,10 @@ function leadPayload(form, type) {
   out.append('Designation', m.title ? val(fd, m.title) : '');
   out.append('LEADCF14', m.phone ? val(fd, m.phone) : '');
   out.append('LEADCF29', LEAD_FORMS[type]);
-  out.append('LEADCF30', `Sent from: ${location.pathname}\n` + details(form));
+  const t = firstTouch();
+  out.append('Lead Source', leadSource(t));
+  if (t.referrer) out.append('Referrer', t.referrer);
+  out.append('LEADCF30', `Sent from: ${location.pathname}\n` + trackingLines(t) + '\n' + details(form));
   return out;
 }
 
@@ -125,7 +173,7 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
       const data = type_.includes('application/json') ? await res.json() : null;
       if (!res.ok || (data && (data.actionsubmit === 'error_msg' || data.actionsubmit === 'captcha_error'))) throw new Error('rejected');
       form.reset();
-      note(form, type === 'support' ? 'Thank you. Your request was sent and our support team will contact you.' : 'Thank you. Your request was sent and our team will contact you.', true);
+      note(form, THANKS[type] || THANKS.lead, true);
     } catch (err) {
       note(form, 'Sorry, the form could not be sent. Please call 214-843-0805 or email ' + fallback + '.', false);
     } finally {

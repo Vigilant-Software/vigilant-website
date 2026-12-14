@@ -20,6 +20,7 @@ import Base from '../../layouts/Base.astro';
 <fieldset class="rg"><legend>What is the problem with?</legend><label class="opt"><input type="radio" name="issue" value="Printer">Printer</label><label class="opt"><input type="radio" name="issue" value="Scanner">Scanner</label><label class="opt"><input type="radio" name="issue" value="Software">Software</label></fieldset>
 <label class="fld">Describe the issue<textarea name="describe_the_issue"></textarea></label>
 <fieldset class="rg"><legend>How urgent is it?</legend><label class="opt"><input type="radio" name="priority" value="Standard">Standard</label><label class="opt"><input type="radio" name="priority" value="Expedite">Expedite</label></fieldset>
+<label class="fld-consent" style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #33475B"><input name="agree_privacy_terms" type="checkbox" required style="width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: #026CB5"><span>I agree to the <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>. <small style="color: #4A5B6E">(required)</small></span></label>
 <button type="submit" style="align-self: flex-start; background: #026CB5; color: #ffffff; border: none; font: 700 16px 'Open Sans', sans-serif; padding: 15px 28px; border-radius: 8px; cursor: pointer; min-height: 48px">Send request</button>
 
 </form></div>
