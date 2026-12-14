@@ -136,9 +136,9 @@ function leadPayload(form, type) {
   out.append('LEADCF14', m.phone ? val(fd, m.phone) : '');
   out.append('LEADCF29', LEAD_FORMS[type]);
   const t = firstTouch();
-  out.append('Lead Source', leadSource(t));
-  if (t.referrer) out.append('Referrer', t.referrer);
-  out.append('LEADCF30', `Sent from: ${location.pathname}\n` + trackingLines(t) + '\n' + details(form));
+  // Lead Source and Referrer go into their own Zoho fields once those fields are added to the Zoho webform.
+  // Until then the source shows in Web Form Details.
+  out.append('LEADCF30', `Sent from: ${location.pathname}\nLead source: ${leadSource(t)}\n` + trackingLines(t) + '\n' + details(form));
   return out;
 }
 
