@@ -55,10 +55,7 @@ export const menu = {
       title: 'IV Verify',
       links: [{ label: 'Overview', href: routes.ivVerify, note: 'IV line labels for ICU drips, with tubing change dates' }],
       sections: [
-        { label: 'By unit', units: true, links: [
-          { label: 'Med-Surg / Telemetry', href: routes.ivVerify },
-          { label: 'Oncology', href: routes.ivVerify },
-        ] },
+        { label: 'By unit', units: true, links: [] },
       ],
     },
     {
