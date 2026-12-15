@@ -13,7 +13,7 @@ export const site = {
 
   // Google Analytics 4 measurement ID (starts with "G-"). Leave empty to turn
   // analytics off. It only loads on the live domain, never on preview addresses.
-  googleAnalyticsId: '',
+  googleAnalyticsId: 'G-HZNW12FWGJ',
 
   address: '6301 Gaston Ave, Dallas, TX 75214',
   phone: '214-843-0805',
