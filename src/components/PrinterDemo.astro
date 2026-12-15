@@ -15,6 +15,7 @@ const { unit = '' } = Astro.props;
 <div class="pd-screen" role="group" aria-label="Printer touchscreen"></div><div class="pd-slot"></div>
 </div>
 <p class="pd-hint">Tap the screen: pick a category, then a medication or item.</p>
+<p class="pd-fine">Change rules vary by hospital. Before we install the printers, we set them up with your unit's own change rules. The dates here use the most common published rules.</p>
 </div>
 <div class="pd-right">
 <div class="k">What is printed?</div>
@@ -24,7 +25,6 @@ const { unit = '' } = Astro.props;
 <div class="pd-title" aria-live="polite"></div>
 <div class="pd-out"><div class="pd-out__fit"><div class="pd-out__label"></div></div></div>
 <p class="pd-rule"></p>
-<p class="pd-fine">Change rules vary by hospital. Before we install the printers, we set them up with your unit's own change rules. The dates here use the most common published rules.</p>
 </div>
 <a class="cta" href="/trial/">Try IV Verify free for 30 days</a>
 </div>
@@ -190,7 +190,7 @@ function mount(root) {
   // a printed set: every label in one scrolling strip; the chips jump to a label
   function showSet(rs, k, jump) {
     setBar.hidden = false;
-    setBar.innerHTML = `<span class="pd-set__k">${rs.labels.length} labels printed:</span>` + rs.labels.map((l, i) => `<button type="button" data-k="${i}" aria-pressed="${i === k}">${esc(l.name)}</button>`).join('');
+    setBar.innerHTML = `<span class="pd-set__k">${rs.labels.length} labels in this set:</span>` + rs.labels.map((l, i) => `<button type="button" data-k="${i}" aria-pressed="${i === k}">${esc(l.name)}</button>`).join('');
     setBar.onclick = (e) => { const b = e.target.closest('button'); if (b) showSet(rs, +b.dataset.k, true); };
     out.classList.add('pd-out--set');
     outLabel.innerHTML = rs.labels.map((l, i) => `<div class="pd-setlab${i === k ? ' is-on' : ''}" data-k="${i}">${l.html}</div>`).join('');
@@ -229,30 +229,42 @@ function mount(root) {
       const pg = items.slice(state.page * PER, state.page * PER + PER);
       scr.innerHTML = `<div class="ps ps--list"><div class="ps__bar"><button type="button" class="ps__ic" data-act="home" aria-label="Home">${HOME_SVG}</button><span class="ps__exp">${c.misc ? 'MISC / OTHER' : `EXP: ${c.hrs} HRS`}</span><span class="ps__nav"><button type="button" class="ps__ic" data-act="prev" aria-label="Previous page" ${state.page ? '' : 'disabled'}>${ARROW(-1)}</button><button type="button" class="ps__ic" data-act="next" aria-label="Next page" ${state.page < pages - 1 ? '' : 'disabled'}>${ARROW(1)}</button></span></div><div class="ps__list">${pg.map((n, i) => { const j = state.page * PER + i; const set = c.misc && MISC[j] && MISC[j].set; return `<button type="button" class="ps__item${set ? ' ps__item--set' : ''}" data-j="${j}">${esc(n)}</button>`; }).join('')}</div></div>`;
     } else {
-      scr.innerHTML = `<div class="ps ps--print"><div class="ps__name">${esc(state.name)}</div>${state.warn ? `<div class="ps__warn">${TRI('#D32F2F', 18)}<span>${esc(state.warn)}</span></div>` : '<div></div>'}<div class="ps__printing">printing…</div></div>`;
+      scr.innerHTML = `<div class="ps ps--print"><div class="ps__name">${esc(state.name)}</div>${state.sub ? `<div class="ps__sub">${esc(state.sub)}</div>` : state.warn ? `<div class="ps__warn">${TRI('#D32F2F', 18)}<span>${esc(state.warn)}</span></div>` : '<div></div>'}<div class="ps__printing">printing…</div></div>`;
     }
   }
 
-  function print(r) {
-    state = { view: 'print', name: r.set ? `${r.name} set` : r.name, warn: r.set ? `${r.labels.length} labels` : r.screenWarn };
-    draw();
-    // paper coming out of the slot (a set feeds out as one long strip, first label first)
-    const paperHtml = r.set ? r.labels.slice().reverse().map((l) => l.html).join('<div style="height:14px"></div>') : r.html;
-    slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in">${paperHtml}</div></div>`;
+  function feed(html, ms) {
+    slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in">${html}</div></div>`;
     const paper = slot.querySelector('.pd-paper');
     const inner = paper.querySelector('.pd-paper__in');
     const s = (slot.clientWidth * 0.84) / 580;
     inner.style.transform = `scale(${s})`;
-    const full = Math.ceil(inner.offsetHeight * s);
-    paper.style.setProperty('--h', `${r.set ? Math.min(full, Math.round(root.clientHeight * 0.3)) : full}px`);
-    if (r.set) paper.style.transitionDuration = '3.2s';
+    paper.style.setProperty('--h', `${Math.ceil(inner.offsetHeight * s)}px`);
+    if (ms) paper.style.transitionDuration = `${ms}ms`;
     requestAnimationFrame(() => requestAnimationFrame(() => paper.classList.add('is-out')));
-    // the big annotated label
-    out.classList.remove('is-shown'); void out.offsetWidth; out.classList.add('is-shown');
-    if (r.set) showSet(r, 0);
-    else { setBar.hidden = true; show(r); titleEl.textContent = `You printed: ${r.name}`; }
+  }
+
+  function print(r) {
     clearTimeout(timer);
-    timer = setTimeout(() => { state = { view: 'home' }; draw(); }, r.set ? 4200 : 2600);
+    out.classList.remove('is-shown'); void out.offsetWidth; out.classList.add('is-shown');
+    if (!r.set) {
+      state = { view: 'print', name: r.name, warn: r.screenWarn };
+      draw();
+      feed(r.html);
+      setBar.hidden = true; show(r); titleEl.textContent = `You printed: ${r.name}`;
+      timer = setTimeout(() => { state = { view: 'home' }; draw(); }, 2600);
+      return;
+    }
+    // a set prints one label after another, like the real printer
+    const n = r.labels.length;
+    const step = (i) => {
+      state = { view: 'print', name: r.labels[i].name, sub: `Label ${i + 1} of ${n} · ${r.name} set` };
+      draw();
+      feed(r.labels[i].html, 800);
+      showSet(r, i, true);
+      timer = setTimeout(() => (i + 1 < n ? step(i + 1) : (state = { view: 'home' }, draw())), i + 1 < n ? 1300 : 2600);
+    };
+    step(0);
   }
 
   scr.addEventListener('click', (e) => {
