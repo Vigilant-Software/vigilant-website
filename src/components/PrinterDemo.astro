@@ -260,9 +260,9 @@ function mount(root) {
     const step = (i) => {
       state = { view: 'print', name: r.labels[i].name, sub: `Label ${i + 1} of ${n} · ${r.name} set` };
       draw();
-      feed(r.labels[i].html, 800);
+      feed(r.labels[i].html, 1400);
       showSet(r, i, true);
-      timer = setTimeout(() => (i + 1 < n ? step(i + 1) : (state = { view: 'home' }, draw())), i + 1 < n ? 1300 : 2600);
+      timer = setTimeout(() => (i + 1 < n ? step(i + 1) : (state = { view: 'home' }, draw())), i + 1 < n ? 2600 : 3200);
     };
     step(0);
   }
