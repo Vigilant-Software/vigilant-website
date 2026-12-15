@@ -6,6 +6,14 @@ import '../styles/printer-demo.css';
 // Optional: the unit page this printer sits on, so its own labels come first
 // on the Misc/Other screen and the first example is one that unit prints.
 const { unit = '' } = Astro.props;
+// The note under the printer: change rules and labels differ by hospital and unit.
+const RULES = 'Change rules vary by hospital. Before we install the printers, we set them up with your unit\'s own change rules. The dates here use the most common published rules.';
+const LABELS = {
+  'cardiovascular-icu': 'Label sets vary too. The Open Heart set here is an example: your team chooses which labels go in each set, and in what order.',
+  'neonatal-icu': 'Labels vary too. Your team chooses the drips, lines, feeding and breast milk labels on your printer; the ones here are examples.',
+  'oncology': 'Labels vary too. Your team chooses the infusions, lines and other labels on your printer; the ones here are examples.',
+};
+const labelNote = LABELS[unit] || 'Labels vary too. Your team chooses the drips, lines and other labels on your printer; the ones here are examples.';
 ---
 <section id="label" class="pd-wrap">
 <div class="pd">
@@ -15,7 +23,7 @@ const { unit = '' } = Astro.props;
 <div class="pd-screen" role="group" aria-label="Printer touchscreen"></div><div class="pd-slot"></div>
 </div>
 <p class="pd-hint">Tap the screen: pick a category, then a medication or item.</p>
-<p class="pd-fine">Change rules vary by hospital. Before we install the printers, we set them up with your unit's own change rules. The dates here use the most common published rules.</p>
+<div class="pd-fine"><p>{RULES}</p><p>{labelNote}</p></div>
 </div>
 <div class="pd-right">
 <div class="k">What is printed?</div>
