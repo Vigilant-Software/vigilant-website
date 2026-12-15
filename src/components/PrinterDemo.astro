@@ -147,7 +147,7 @@ const MISC_CAT = { id: 'misc', label: 'Misc/\nOther', hrs: 96, misc: true };
 const UNIT_CFG = {
   'cardiovascular-icu': { sets: ['Open Heart'], misc: ['Chest Tube', 'Art Line', 'CVP', 'PA Catheter', 'Pressure Tubing', 'Manifold', 'Vent Circuit', 'Blood Products', 'Dressing'], first: ['set', 'Open Heart'] },
   'oncology': { misc: ['PICC Line', 'Midline', 'Dressing', 'Blood Products', 'TPN/PVN', 'Lipids', '96hr Blank', '24hr Blank'], first: ['misc', 'PICC Line'] },
-  'telemetry': { misc: ['Dressing', 'PICC Line', 'Midline', 'Indwelling Catheter', 'Glucose Controls', 'Pressure Tubing', '96hr Blank'], first: ['med', 'drips', 'Heparin'] },
+  'telemetry': { misc: ['Dressing', 'PICC Line', 'Midline', 'Indwelling Catheter', 'Glucose Controls', '96hr Blank'], first: ['med', 'drips', 'Amiodarone'] },
   'neonatal-icu': { misc: ['Breast Milk', 'Umb Venous Line', 'PICC Line', 'TPN/PVN', 'SMOFlipid', 'Lipids', 'OG Tube', 'Tube Feeding', 'Dressing'], first: ['misc', 'Breast Milk'] },
   'pediatric-icu': { misc: ['PICC Line', 'TPN/PVN', 'Lipids', 'Tube Feeding', 'NG Tube', 'Art Line', 'CVP', 'Dressing'], first: ['misc', 'Tube Feeding'] },
   'medical-icu': { misc: ['Vent Circuit', 'ETT Suction', 'Indwelling Catheter', 'Tube Feeding', 'NG Tube', 'Art Line', 'Glucose Controls'], first: ['med', 'vaso', 'Levophed'] },
@@ -179,7 +179,7 @@ function mount(root) {
   setBar.className = 'pd-set'; setBar.hidden = true;
   out.parentElement.insertBefore(setBar, out);
   const dotsHtml = (r) => r.dots.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 500 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join('');
-  const show = (r) => { outLabel.innerHTML = r.html + dotsHtml(r); ruleEl.textContent = r.rule; scale(); };
+  const show = (r) => { out.classList.remove('pd-out--set'); outLabel.innerHTML = r.html + dotsHtml(r); ruleEl.textContent = r.rule; scale(); };
   function renderSet(name, now) {
     const labels = LABEL_SETS[name].map((x) => {
       if (x.kind === 'misc') { const m = MISC_LABELS.find((q) => q.name === x.name); return m ? renderMisc(m, now) : null; }
@@ -187,17 +187,29 @@ function mount(root) {
     }).filter(Boolean);
     return { set: true, name, labels };
   }
-  function showSet(rs, k) {
+  // a printed set: every label in one scrolling strip; the chips jump to a label
+  function showSet(rs, k, jump) {
     setBar.hidden = false;
-    setBar.innerHTML = `<span class="pd-set__k">${rs.labels.length} labels in this set:</span>` + rs.labels.map((l, i) => `<button type="button" data-k="${i}" aria-pressed="${i === k}">${esc(l.name)}</button>`).join('');
-    setBar.onclick = (e) => { const b = e.target.closest('button'); if (b) showSet(rs, +b.dataset.k); };
-    show(rs.labels[k]);
-    titleEl.textContent = `You printed: ${rs.name} set, label ${k + 1} of ${rs.labels.length}`;
+    setBar.innerHTML = `<span class="pd-set__k">${rs.labels.length} labels printed:</span>` + rs.labels.map((l, i) => `<button type="button" data-k="${i}" aria-pressed="${i === k}">${esc(l.name)}</button>`).join('');
+    setBar.onclick = (e) => { const b = e.target.closest('button'); if (b) showSet(rs, +b.dataset.k, true); };
+    out.classList.add('pd-out--set');
+    outLabel.innerHTML = rs.labels.map((l, i) => `<div class="pd-setlab${i === k ? ' is-on' : ''}" data-k="${i}">${l.html}</div>`).join('');
+    ruleEl.textContent = `${rs.labels[k].name}: ${rs.labels[k].rule}`;
+    titleEl.textContent = `You printed: the ${rs.name} set, ${rs.labels.length} labels in one tap`;
+    scale();
+    if (jump) { const el = outLabel.querySelector(`.pd-setlab[data-k="${k}"]`); if (el) out.scrollTo({ top: el.getBoundingClientRect().top - out.getBoundingClientRect().top + out.scrollTop - 6, behavior: 'smooth' }); }
   }
 
   const scale = () => {
     const w = out.clientWidth;
     const s = Math.min(1, w / 580);
+    if (out.classList.contains('pd-out--set')) {
+      // zoom (not transform) so the strip scrolls at its real, scaled height
+      outFit.style.transform = 'none'; outFit.style.zoom = String(s); out.style.height = '';
+      outFit.style.setProperty('--inv', '1');
+      return;
+    }
+    outFit.style.zoom = '';
     outFit.style.transform = `scale(${s})`;
     outFit.style.setProperty('--inv', String(Math.min(1.4, 1 / s)));
     out.style.height = `${Math.ceil(outFit.offsetHeight * s)}px`;
@@ -215,7 +227,7 @@ function mount(root) {
       const items = c.misc ? MISC.map((m) => m.name) : c.items.map((m) => m.line1);
       const pages = Math.ceil(items.length / PER);
       const pg = items.slice(state.page * PER, state.page * PER + PER);
-      scr.innerHTML = `<div class="ps ps--list"><div class="ps__bar"><button type="button" class="ps__ic" data-act="home" aria-label="Home">${HOME_SVG}</button><span class="ps__exp">${c.misc ? 'MISC / OTHER' : `EXP: ${c.hrs} HRS`}</span><span class="ps__nav"><button type="button" class="ps__ic" data-act="prev" aria-label="Previous page" ${state.page ? '' : 'disabled'}>${ARROW(-1)}</button><button type="button" class="ps__ic" data-act="next" aria-label="Next page" ${state.page < pages - 1 ? '' : 'disabled'}>${ARROW(1)}</button></span></div><div class="ps__list">${pg.map((n, i) => `<button type="button" class="ps__item" data-j="${state.page * PER + i}">${esc(n)}</button>`).join('')}</div></div>`;
+      scr.innerHTML = `<div class="ps ps--list"><div class="ps__bar"><button type="button" class="ps__ic" data-act="home" aria-label="Home">${HOME_SVG}</button><span class="ps__exp">${c.misc ? 'MISC / OTHER' : `EXP: ${c.hrs} HRS`}</span><span class="ps__nav"><button type="button" class="ps__ic" data-act="prev" aria-label="Previous page" ${state.page ? '' : 'disabled'}>${ARROW(-1)}</button><button type="button" class="ps__ic" data-act="next" aria-label="Next page" ${state.page < pages - 1 ? '' : 'disabled'}>${ARROW(1)}</button></span></div><div class="ps__list">${pg.map((n, i) => { const j = state.page * PER + i; const set = c.misc && MISC[j] && MISC[j].set; return `<button type="button" class="ps__item${set ? ' ps__item--set' : ''}" data-j="${j}">${esc(n)}</button>`; }).join('')}</div></div>`;
     } else {
       scr.innerHTML = `<div class="ps ps--print"><div class="ps__name">${esc(state.name)}</div>${state.warn ? `<div class="ps__warn">${TRI('#D32F2F', 18)}<span>${esc(state.warn)}</span></div>` : '<div></div>'}<div class="ps__printing">printing…</div></div>`;
     }
@@ -224,21 +236,23 @@ function mount(root) {
   function print(r) {
     state = { view: 'print', name: r.set ? `${r.name} set` : r.name, warn: r.set ? `${r.labels.length} labels` : r.screenWarn };
     draw();
-    // paper coming out of the slot (a set shows its first label on the paper)
-    const paperHtml = r.set ? r.labels[0].html : r.html;
+    // paper coming out of the slot (a set feeds out as one long strip, first label first)
+    const paperHtml = r.set ? r.labels.slice().reverse().map((l) => l.html).join('<div style="height:14px"></div>') : r.html;
     slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in">${paperHtml}</div></div>`;
     const paper = slot.querySelector('.pd-paper');
     const inner = paper.querySelector('.pd-paper__in');
     const s = (slot.clientWidth * 0.84) / 580;
     inner.style.transform = `scale(${s})`;
-    paper.style.setProperty('--h', `${Math.ceil(inner.offsetHeight * s)}px`);
+    const full = Math.ceil(inner.offsetHeight * s);
+    paper.style.setProperty('--h', `${r.set ? Math.min(full, Math.round(root.clientHeight * 0.3)) : full}px`);
+    if (r.set) paper.style.transitionDuration = '3.2s';
     requestAnimationFrame(() => requestAnimationFrame(() => paper.classList.add('is-out')));
     // the big annotated label
     out.classList.remove('is-shown'); void out.offsetWidth; out.classList.add('is-shown');
     if (r.set) showSet(r, 0);
     else { setBar.hidden = true; show(r); titleEl.textContent = `You printed: ${r.name}`; }
     clearTimeout(timer);
-    timer = setTimeout(() => { state = { view: 'home' }; draw(); }, 2600);
+    timer = setTimeout(() => { state = { view: 'home' }; draw(); }, r.set ? 4200 : 2600);
   }
 
   scr.addEventListener('click', (e) => {

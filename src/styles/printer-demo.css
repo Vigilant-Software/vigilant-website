@@ -73,3 +73,9 @@
 .pd-set button{border:1px solid #C9D6E3;background:#fff;color:#0B2B4A;border-radius:999px;padding:5px 11px;font:600 13px/1.2 inherit;cursor:pointer}
 .pd-set button:hover{border-color:#026CB5}
 .pd-set button[aria-pressed="true"]{background:#026CB5;border-color:#026CB5;color:#fff}
+
+.pd-out--set{max-height:560px;overflow-y:auto;overscroll-behavior:contain;border-radius:10px;scrollbar-width:thin}
+.pd-out--set .pd-out__label{width:560px}
+.pd-setlab{margin:0 0 14px;border-radius:12px;transition:box-shadow .2s}
+.pd-setlab.is-on{box-shadow:0 0 0 4px #026CB5}
+.ps__item.ps__item--set{background:#1E6FD9;color:#fff;border-color:#1E6FD9;font-weight:700}
