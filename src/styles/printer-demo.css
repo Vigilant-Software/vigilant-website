@@ -12,7 +12,7 @@
 .pd-out.is-shown .pd-out__label{animation:pop .45s ease .9s both}
 @keyframes pop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 .pd-rule{margin:12px 0 4px;font-weight:600;color:#24384D}
-.pd-fine{margin:0;font-size:13px;line-height:1.5;color:#5B6B7D}
+.pd-fine{margin:12px auto 0;max-width:520px;font-size:14px;line-height:1.5;color:#0B3A5E;background:#E8F2FB;border-left:4px solid #026CB5;border-radius:8px;padding:10px 14px;text-align:left}.pd-fine p{margin:0}.pd-fine p+p{margin-top:6px}
 .pd .cta{display:inline-block;margin-top:18px;background:#026CB5;color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:8px;transition:transform .15s}
 .pd .cta:hover{transform:scale(1.05)}
 .pd-hint{text-align:center;color:#4A5B6E;font-size:14px;margin:14px 0 0}
@@ -73,3 +73,10 @@
 .pd-set button{border:1px solid #C9D6E3;background:#fff;color:#0B2B4A;border-radius:999px;padding:5px 11px;font:600 13px/1.2 inherit;cursor:pointer}
 .pd-set button:hover{border-color:#026CB5}
 .pd-set button[aria-pressed="true"]{background:#026CB5;border-color:#026CB5;color:#fff}
+
+.pd-out--set{max-height:560px;overflow-y:auto;overscroll-behavior:contain;border-radius:10px;scrollbar-width:thin}
+.pd-out--set .pd-out__label{width:560px}
+.pd-setlab{margin:0 0 14px;border-radius:12px;transition:box-shadow .2s}
+.pd-setlab.is-on{box-shadow:0 0 0 4px #026CB5}
+.ps__item.ps__item--set{background:#1E6FD9;color:#fff;border-color:#1E6FD9;font-weight:700}
+.ps__sub{text-align:center;color:#0B3A5E;font-size:calc(8.5 * var(--sh, 1px));font-weight:700}
