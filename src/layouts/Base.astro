@@ -44,6 +44,21 @@ const robots = !site.launched || noindex ? 'noindex, nofollow' : 'index, follow'
     <meta property="og:image" content={new URL(ogImage, site.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+    {site.googleAnalyticsId && (
+      <script is:inline define:vars={{ gaId: site.googleAnalyticsId, gaHost: new URL(site.url).hostname }}>
+        // Google Analytics 4. Runs only on the live site, so previews don't count as visits.
+        if (location.hostname === gaHost || location.hostname === 'www.' + gaHost) {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', gaId);
+          var ga = document.createElement('script');
+          ga.async = true;
+          ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+          document.head.appendChild(ga);
+        }
+      </script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
