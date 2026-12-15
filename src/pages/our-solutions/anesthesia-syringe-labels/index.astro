@@ -1,4 +1,8 @@
 ---
+import ResourceAccordion from '../../../components/ResourceAccordion.astro';
+import LogoMarquee from '../../../components/LogoMarquee.astro';
+import OrPrinterDemo from '../../../components/OrPrinterDemo.astro';
+import { productResources } from '../../../data/resources.js';
 import Base from '../../../layouts/Base.astro';
 ---
 <Base title={"OR Verify: Anesthesia Syringe Labels | Vigilant Software"} description={"OR Verify prints anesthesia syringe labels from a barcode scan, with case sets and charge capture for the operating room. Schedule a demo."} active={"OR Verify"}>
@@ -10,9 +14,10 @@ import Base from '../../../layouts/Base.astro';
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 540px">OR Verify is Vigilant's syringe labeling system for anesthesia. It prints the full label set for a case in one step, and each label carries a 2D barcode for documenting the dose in the EHR.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><a href="/schedule-a-demo/" style="background: #026CB5; color: #ffffff; padding: 15px 26px; text-decoration: none; font-weight: 700; border-radius: 8px">Schedule a demo</a><a href="#how" style="font-weight: 700; padding: 15px 6px">See how it works</a></div>
 </div>
-<div style="border: 2px dashed #9AA8B7; border-radius: 16px; min-height: 340px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #4A5B6E; font-size: 14px; background: #F7F9FB">[PHOTO NEEDED: OR Verify at the anesthesia cart, with a printed syringe label]</div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><img src="/images/product/or-syringe-label.jpg" alt="Gloved hands drawing up a syringe that carries a printed orange OR Verify label with the drug, concentration, preparer, date and time, and two 2D barcodes" width="736" height="300" style="width: 100%; height: auto; display: block; border-radius: 16px" decoding="async" fetchpriority="high"><div style="font-size: 13px; color: #4A5B6E">One badge scan prints the labels for the case. <a href="https://vigilantsoftware.io/wp-content/uploads/2025/05/medium-w-badge.mp4" style="font-weight: 700">Watch the video</a></div></div>
 </div>
 </section>
+<LogoMarquee />
 <section>
 <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px">
@@ -33,10 +38,11 @@ import Base from '../../../layouts/Base.astro';
 <li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Label, give, scan</strong><span style="line-height: 1.6; color: #4A5B6E">Apply the labels. When a drug is given, scan the label barcode to document it in the EHR.</span></div></li>
 </ol>
 </div>
-<div style="border: 2px dashed #9AA8B7; border-radius: 16px; min-height: 280px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #4A5B6E; font-size: 14px; background: #F7F9FB">[IMAGE NEEDED: an OR Verify syringe label showing the 2D barcode]</div>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="/images/product/or-verify-on-dispensing-cabinet.webp" alt="Illustration of the OR Verify printer and its handheld barcode scanner on top of a medication dispensing cabinet" width="681" height="1239" loading="lazy" decoding="async" style="width: 100%; max-width: 320px; height: auto"><figcaption style="font-size: 14px; color: #4A5B6E; text-align: center">The printer and its scanner sit right on top of the dispensing cabinet.</figcaption></figure>
 </div>
 </div>
 </section>
+<OrPrinterDemo />
 <section id="cases">
 <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -44,9 +50,33 @@ import Base from '../../../layouts/Base.astro';
 <h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px; max-width: 820px; text-wrap: balance">One tap prints the labels for a whole case</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Case sets are built with your anesthesia and pharmacy teams, so each one matches what your providers draw up.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><span class="pill">General</span><span class="pill">OB</span><span class="pill">Vascular</span><span class="pill">Neurosurgical</span><span style="align-self: center; font-size: 15px; color: #4A5B6E">and any others your department defines</span></div>
+<div class="ortabs">
+<input type="radio" name="ortab" id="ortab-general" checked><label for="ortab-general">General</label>
+<input type="radio" name="ortab" id="ortab-ob"><label for="ortab-ob">OB</label>
+<input type="radio" name="ortab" id="ortab-vascular"><label for="ortab-vascular">Vascular</label>
+<input type="radio" name="ortab" id="ortab-neuro"><label for="ortab-neuro">Neurosurgical</label>
+<input type="radio" name="ortab" id="ortab-small"><label for="ortab-small">Short case (small sheet)</label>
+<div class="ortabs__panel" data-tab="general"><div class="ortabs__sheet" data-macro="general" role="img" aria-label="Example general case label set"></div><div class="ortabs__text"><p>Example general anesthesia case set: induction agents, local anesthetics, midazolam, opioids, paralytics and reversal agents, vasopressors and antiemetics.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
+<div class="ortabs__panel" data-tab="ob"><div class="ortabs__sheet" data-macro="ob" role="img" aria-label="Example ob case label set"></div><div class="ortabs__text"><p>Example OB case set, with the drugs an OB anesthesia team commonly draws up, such as oxytocin and TXA.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
+<div class="ortabs__panel" data-tab="vascular"><div class="ortabs__sheet" data-macro="vascular" role="img" aria-label="Example vascular case label set"></div><div class="ortabs__text"><p>Example vascular case set, including heparin and protamine.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
+<div class="ortabs__panel" data-tab="neuro"><div class="ortabs__sheet" data-macro="neuro" role="img" aria-label="Example neurosurgical case label set"></div><div class="ortabs__text"><p>Example neurosurgical case set, including remifentanil and neostigmine.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
+
+<div class="ortabs__panel" data-tab="small"><div class="ortabs__sheet" data-macro="small" role="img" aria-label="Example short case label set on a small label sheet"></div><div class="ortabs__text"><p>Example short general case on a small label sheet: twelve labels instead of twenty-six, for a case that needs fewer drugs.</p><p><strong>Small, medium or large sheets.</strong> Pick the sheet that fits the case, so you print only the labels the case needs.</p></div></div>
+</div>
 </div>
 </section>
+<script>
+import { orMacros } from '../../../data/orLabels.js';
+import { sheet, SHEET } from '../../../scripts/orSheet.js';
+const now = new Date(); now.setSeconds(0, 0);
+document.querySelectorAll('.ortabs__sheet').forEach((el) => {
+  const m = orMacros[el.dataset.macro]; if (!m) return;
+  el.innerHTML = `<div class="ortabs__fit">${sheet(m.rows, { when: now, size: m.size })}</div>`;
+  const fit = el.firstElementChild;
+  const size = () => { const k = Math.min(1, el.clientWidth / SHEET.w); fit.style.transform = `scale(${k})`; el.style.height = `${Math.ceil(SHEET.h(m.rows.length) * k)}px`; };
+  new ResizeObserver(size).observe(el); size();
+});
+</script>
 <section id="charge">
 <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -103,6 +133,7 @@ import Base from '../../../layouts/Base.astro';
 </div>
 </div>
 </section>
+<ResourceAccordion groups={productResources.or} />
 <section id="faq" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 8px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">The details</div>

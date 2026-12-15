@@ -1,0 +1,162 @@
+---
+// Interactive OR Verify printer: scan a badge, pick a case on the touchscreen,
+// and the full syringe label set for that case prints. Data: src/data/orLabels.js.
+import '../styles/printer-demo.css';
+---
+<section id="print-a-case" class="pd-wrap">
+<div class="pd">
+<div class="pd-left">
+<div class="pd-printer pd-printer--photo">
+<img src="/images/product/printer-front.jpg" alt="OR Verify printer with its touchscreen" class="pd-photo" width="700" height="810" loading="lazy" decoding="async">
+<div class="pd-screen or-screen" role="group" aria-label="Printer touchscreen"></div><div class="pd-slot"></div>
+</div>
+<p class="pd-hint or-hint">Tap the screen: scan your ID badge, then pick a case.</p>
+</div>
+<div class="pd-right">
+<div class="k">Try it</div>
+<h2>Tap the printer. Print a whole case.</h2>
+<p class="lead">One badge scan and one tap print every syringe label for the case: each drug and concentration, who prepared it and when, and a 2D barcode for documenting the dose in the EHR.</p>
+<div class="pd-card">
+<div class="pd-title" aria-live="polite"></div>
+<div class="pd-out"><div class="pd-out__fit or-fit"><div class="pd-out__label"></div></div></div>
+<div class="or-fine"><p><strong>Everything on these labels is set by your team.</strong> Your anesthesia and pharmacy teams choose the case types, the drugs and concentrations in each one, their order, the label colors and the reminder line. Change a case, add a drug or build a new set whenever your practice changes.</p>
+<p><strong>Small, medium or large sheets.</strong> Pick the label sheet that fits the case: a small sheet for a short case with a few drugs, a large one for a long case with many. These are example case sets.</p></div>
+</div>
+<a class="cta" href="/schedule-a-demo/">See OR Verify print your case sets</a>
+</div>
+</div>
+</section>
+
+<style is:global>
+.or-fit{width:520px}
+#print-a-case .pd-printer{transition:margin-bottom 1.4s steps(24,end)}
+#print-a-case .pd-paper{margin:0 1%}
+.or-screen{background:#fff}
+.or-ps{position:absolute;inset:0;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;color:#1F5FB0;padding:calc(4 * var(--sh, 1px)) calc(5 * var(--sw, 1px))}
+.or-ps button{font:inherit;cursor:pointer;border:0}
+.or-hd{display:flex;align-items:center;gap:calc(4 * var(--sw, 1px));font-weight:700;font-size:calc(10 * var(--sh, 1px));margin-bottom:calc(4 * var(--sh, 1px))}
+.or-hd svg{width:calc(13 * var(--sh, 1px));height:calc(13 * var(--sh, 1px));flex:none}
+.or-list{flex:1;display:flex;flex-direction:column;gap:calc(3 * var(--sh, 1px));padding-right:calc(22 * var(--sw, 1px))}
+.or-ps .or-item{flex:1;background:#E9ECEF;color:#1F5FB0;font-weight:700;font-size:calc(8.5 * var(--sh, 1px));border-radius:calc(2 * var(--sh, 1px));transition:background .12s,color .12s,transform .12s}
+.or-ps .or-item:first-child,.or-item:hover{background:#1F5FB0;color:#fff}
+.or-item:hover{transform:scale(1.04)}
+.or-ft{display:flex;justify-content:space-between;align-items:center;font-size:calc(6.5 * var(--sh, 1px));color:#1F5FB0;margin-top:calc(3 * var(--sh, 1px))}
+.or-ft b{letter-spacing:.22em;font-size:calc(8 * var(--sh, 1px));color:#1F5FB0}
+.or-badge{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4 * var(--sh, 1px))}
+.or-badge svg{width:calc(26 * var(--sh, 1px));height:calc(26 * var(--sh, 1px))}
+.or-ps .or-scan{background:#1F5FB0;color:#fff;font-weight:700;font-size:calc(8.5 * var(--sh, 1px));padding:calc(3 * var(--sh, 1px)) calc(8 * var(--sw, 1px));border-radius:calc(2 * var(--sh, 1px));transition:transform .12s}
+.or-scan:hover{transform:scale(1.06)}
+.or-bhd{text-align:center;font-size:calc(9 * var(--sh, 1px));color:#0B2540;font-weight:700;margin-top:calc(2 * var(--sh, 1px))}
+.or-bbody{flex:1;display:flex;align-items:center;justify-content:space-around;gap:calc(4 * var(--sw, 1px))}
+.or-ps .or-bart{background:none;padding:0;line-height:0;transition:transform .12s}
+.or-bart svg{width:calc(46 * var(--sw, 1px));height:auto}
+.or-ps .or-nobadge{background:#fff;color:#0B2540;border:1px solid #9AA8B7;font-size:calc(8 * var(--sh, 1px));padding:calc(7 * var(--sh, 1px)) calc(5 * var(--sw, 1px));border-radius:calc(2 * var(--sh, 1px));transition:transform .12s,background .12s}
+.or-bart:hover,.or-nobadge:hover{transform:scale(1.06)}
+.or-nobadge:hover{background:#E9ECEF}
+.or-bft{text-align:center;font-size:calc(7 * var(--sh, 1px));letter-spacing:.22em;color:#1F5FB0}
+.or-printing{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(3 * var(--sh, 1px));font-weight:700;font-size:calc(10 * var(--sh, 1px))}
+.or-printing svg{width:calc(34 * var(--sh, 1px));height:calc(30 * var(--sh, 1px))}
+.or-printing span{animation:blink 1s infinite}
+.or-idscr{padding:0}.or-idbg{position:absolute;inset:0;width:100%;height:100%}
+.or-ps .or-hot{position:absolute;background:none;padding:0;line-height:0;transition:transform .12s}
+.or-hot img{width:100%;height:100%;display:block}
+.or-hot--badge{left:5%;top:29.17%;width:42.5%;height:40.83%}
+.or-hot--nobadge{left:54.69%;top:29.17%;width:40.94%;height:28.33%}
+.or-hot:hover,.or-hot:focus-visible{transform:scale(1.08)}
+.or-fine{margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.55;color:#4A5B6E}.or-fine p{margin:0}.or-fine strong{color:#0B2540}
+</style>
+
+<script>
+import { orMacros, orMacroOrder } from '../data/orLabels.js';
+import { sheet, SHEET } from '../scripts/orSheet.js';
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const p2 = (n) => String(n).padStart(2, '0');
+const clock = (t) => `${p2(t.getMonth() + 1)}/${p2(t.getDate())}/${p2(t.getFullYear() % 100)} ${p2(t.getHours())}:${p2(t.getMinutes())}`;
+const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F5FB0"/><path d="M6 12.5 12 7l6 5.5h-2V17h-3v-3h-2v3H8v-4.5z" fill="#fff"/></svg>';
+const PRINTER = '<svg viewBox="0 0 64 56" aria-hidden="true"><rect x="16" y="2" width="32" height="12" rx="2" fill="#1F5FB0"/><rect x="2" y="14" width="60" height="28" rx="5" fill="#1F5FB0"/><rect x="50" y="20" width="6" height="5" rx="1" fill="#fff"/><path d="M14 32h36l4 22H10z" fill="#fff" stroke="#1F5FB0" stroke-width="4"/><rect x="20" y="40" width="24" height="3" fill="#1F5FB0"/><rect x="20" y="46" width="18" height="3" fill="#1F5FB0"/></svg>';
+
+// Numbered dots on the printed sheet, in sheet pixels.
+const P = SHEET.pad, R = SHEET.cellW + P, LX = SHEET.w - SHEET.liner / 2 - 2;
+const RX = P + SHEET.cellW * 2 + SHEET.gap - 10, ROW = SHEET.cellH + SHEET.gap;
+const DOTS = [
+  [P + 13, P + 12, '2D barcodes: scan to document the dose in the EHR'],
+  [RX, P + 10, 'Drug and concentration'],
+  [RX, P + ROW + 23, 'Who prepared it, with the date and time'],
+  [RX, P + ROW * 2 + 37, 'Reminder line, worded by your department'],
+  [LX, P + 4 * ROW + 22, 'Label colors follow your hospital’s standard for each drug class'],
+  [LX, SHEET.h(13) - 40, 'Every label for the case prints in one step'],
+];
+
+function mount(root) {
+  const pd = root.closest('.pd');
+  const scr = root.querySelector('.pd-screen');
+  const slot = root.querySelector('.pd-slot');
+  const out = pd.querySelector('.pd-out');
+  const outFit = out.querySelector('.pd-out__fit');
+  const outLabel = out.querySelector('.pd-out__label');
+  const titleEl = pd.querySelector('.pd-title');
+  let view = 'badge', timer;
+
+  const scale = () => {
+    const s = Math.min(1, out.clientWidth / 520);
+    outFit.style.transform = `scale(${s})`;
+    outFit.style.setProperty('--inv', String(Math.min(1.4, 1 / s)));
+    out.style.height = `${Math.ceil(outFit.offsetHeight * s)}px`;
+  };
+  new ResizeObserver(scale).observe(out);
+  const sizeScreen = () => { scr.style.setProperty('--sw', `${scr.clientWidth / 100}px`); scr.style.setProperty('--sh', `${scr.clientHeight / 100}px`); };
+  new ResizeObserver(sizeScreen).observe(scr); sizeScreen();
+
+  const footer = () => `<div class="or-ft"><span>Medium A</span><b>VIGILANT</b><span>${clock(new Date())}</span></div>`;
+  function draw(name) {
+    if (view === 'badge') {
+      scr.innerHTML = `<div class="or-ps or-idscr"><img src="/images/printer/or/id-scan-screen.png" alt="" class="or-idbg" width="320" height="240"><button type="button" class="or-hot or-hot--badge" data-act="scan" aria-label="Scan your ID badge"><img src="/images/printer/or/id-scan-badge.png" alt=""></button><button type="button" class="or-hot or-hot--nobadge" data-act="scan" aria-label="No ID Badge"><img src="/images/printer/or/id-scan-nobadge.png" alt=""></button></div>`;
+    } else if (view === 'macro') {
+      scr.innerHTML = `<div class="or-ps"><div class="or-hd"><button type="button" data-act="home" aria-label="Back to badge scan" style="background:none;padding:0;line-height:0">${HOME}</button><span>Choose a case: Common</span></div><div class="or-list">${orMacroOrder.map((k) => `<button type="button" class="or-item" data-k="${k}">${esc(orMacros[k].label)}</button>`).join('')}</div>${footer()}</div>`;
+    } else {
+      scr.innerHTML = `<div class="or-ps"><div class="or-printing">${PRINTER}<span>Printing ${esc(name)}…</span></div></div>`;
+    }
+  }
+
+  function show(k, animate) {
+    const m = orMacros[k];
+    const now = new Date(); now.setSeconds(0, 0);
+    const html = sheet(m.rows, { when: now });
+    outLabel.innerHTML = html + DOTS.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 400 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join('');
+    titleEl.textContent = animate ? `You printed: ${m.label} case set in medium label roll` : `Example: ${m.label} case set in medium label roll`;
+    if (animate) {
+      out.classList.remove('is-shown'); void out.offsetWidth; out.classList.add('is-shown');
+      slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in" style="width:${SHEET.w}px;padding:0;background:none">${html}</div></div>`;
+      const paper = slot.querySelector('.pd-paper');
+      const inner = paper.querySelector('.pd-paper__in');
+      const s = (slot.clientWidth * 0.98) / SHEET.w;
+      inner.style.transform = `scale(${s})`;
+      const h = Math.ceil(inner.offsetHeight * s);
+      paper.style.setProperty('--h', `${h}px`);
+      const printer = root;
+      const over = slot.offsetTop + h - printer.clientHeight;
+      printer.style.marginBottom = `${Math.max(0, over + 8)}px`;
+      requestAnimationFrame(() => requestAnimationFrame(() => paper.classList.add('is-out')));
+    }
+    scale();
+  }
+
+  scr.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.act === 'scan') { view = 'macro'; draw(); return; }
+    if (b.dataset.act === 'home') { view = 'badge'; draw(); return; }
+    if (b.dataset.k) {
+      const k = b.dataset.k;
+      view = 'print'; draw(orMacros[k].label);
+      show(k, true);
+      clearTimeout(timer);
+      timer = setTimeout(() => { view = 'macro'; draw(); }, 2600);
+    }
+  });
+  draw();
+  show('general', false);
+}
+document.querySelectorAll('#print-a-case .pd-printer').forEach(mount);
+</script>

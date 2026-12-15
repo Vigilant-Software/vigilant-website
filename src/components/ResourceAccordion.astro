@@ -1,0 +1,24 @@
+---
+// Product-page resources: one accordion per group, each opening to a list of files.
+const { groups = [], intro } = Astro.props;
+const kind = (act) => (act === 'Watch video' ? ['PLAY', 'racc__ico--video'] : act === 'View PDF' ? ['PDF', ''] : ['IMG', '']);
+---
+<section id="resources">
+<div class="racc">
+<div class="eyebrow">Resources</div>
+<h2 class="racc__h">Brochures, case studies and videos</h2>
+{intro && <p class="racc__lede" set:html={intro} />}
+<div class="racc__list">
+{groups.map((g, i) => (
+  <details class="racc__acc" open={i === 0}>
+    <summary><span class="racc__t">{g.name}</span><span class="racc__c">{g.items.length}</span><span class="racc__chev" aria-hidden="true"></span></summary>
+    <ul class="racc__rows">
+      {g.items.map((it) => (
+        <li><a class="racc__row" href={it.href} target="_blank" rel="noopener"><span class={`racc__ico ${kind(it.act)[1]}`} aria-hidden="true">{kind(it.act)[0]}</span><span><b>{it.title}</b><span>{it.desc}</span></span><span class="racc__btn">{it.act}</span></a></li>
+      ))}
+    </ul>
+  </details>
+))}
+</div>
+</div>
+</section>

@@ -1,4 +1,6 @@
 ---
+import ResourceAccordion from '../../../components/ResourceAccordion.astro';
+import { productResources } from '../../../data/resources.js';
 import Base from '../../../layouts/Base.astro';
 ---
 <Base title={"Syringe Labeling for ED, PACU and Med-Surg | Vigilant"} description={"Two scans print a complete syringe label for the ED, PACU and med-surg units. See how Vigilant replaces handwritten syringe labels."} active={"ED / PACU / Med-Surg"}>
@@ -63,6 +65,7 @@ import Base from '../../../layouts/Base.astro';
 </div>
 </div>
 </section>
+<ResourceAccordion groups={productResources.ed} />
 <section id="faq" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 8px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">The details</div>

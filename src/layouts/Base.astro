@@ -53,22 +53,7 @@ const robots = !site.launched || noindex ? 'noindex, nofollow' : 'index, follow'
     </main>
     <Footer />
     <script>
-      // Forms are not connected to a back end yet. Until they are, a submit
-      // shows a plain message instead of failing silently.
-      document.querySelectorAll('form[data-form]').forEach((form) => {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          let note = form.querySelector('.form-note');
-          if (!note) {
-            note = document.createElement('p');
-            note.className = 'form-note';
-            note.setAttribute('role', 'status');
-            form.appendChild(note);
-          }
-          const to = form.dataset.form === 'support' ? 'support@vigilantsoftware.io' : 'sales@vigilantsoftware.io';
-          note.textContent = 'This form is not connected yet. Please email ' + to + '.';
-        });
-      });
+      import '../scripts/forms.js';
     </script>
   </body>
 </html>

@@ -1,15 +1,46 @@
 ---
-import { nav, routes } from '../data/site.js';
+import { menu, routes, units, unitHref } from '../data/site.js';
 const { active = '' } = Astro.props;
+// Pages pass the name of their section; product and unit pages all sit under Solutions.
+const section = ['IV Verify', 'OR Verify', 'ED / PACU / Med-Surg', 'By unit'].includes(active) ? 'Solutions' : active;
 ---
 <header class="site-header">
   <div class="site-header__in">
     <a class="site-logo" href={routes.home}><img src="/images/brand/vigilant-logo.svg" alt="Vigilant Software" width="168" height="32"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      {nav.map((item) => (
-        <a href={item.href} aria-current={item.label === active ? 'page' : undefined}>{item.label}</a>
-      ))}
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__btn" aria-expanded="false" aria-current={section === 'Solutions' ? 'true' : undefined}>Solutions<span class="nav-car" aria-hidden="true"></span></button>
+        <div class="nav-panel nav-panel--wide">
+          {menu.solutions.map((col) => (
+            <div class="nav-col">
+              <p class="nav-col__title">{col.title}</p>
+              {col.links.map((l) => <a href={l.href}>{l.label}{l.note && <small>{l.note}</small>}</a>)}
+              {(col.sections || []).map((sec) => (
+                <Fragment>
+                  <p class="nav-col__label">{sec.label}</p>
+                  {sec.units && units.map((u) => <a class="nav-sub" href={unitHref(u.slug)}>{u.name}</a>)}
+                  {sec.links.map((l) => <a class="nav-sub" href={l.href}>{l.label}</a>)}
+                </Fragment>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__btn" aria-expanded="false" aria-current={section === 'Resources' ? 'true' : undefined}>Resources<span class="nav-car" aria-hidden="true"></span></button>
+        <div class="nav-panel">
+          {menu.resources.map((l) => <a href={l.href}>{l.label}{l.note && <small>{l.note}</small>}</a>)}
+        </div>
+      </div>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__btn" aria-expanded="false" aria-current={section === 'Support' ? 'true' : undefined}>Support<span class="nav-car" aria-hidden="true"></span></button>
+        <div class="nav-panel">
+          {menu.support.map((l) => <a href={l.href}>{l.label}{l.note && <small>{l.note}</small>}</a>)}
+        </div>
+      </div>
+      <a href={routes.about} aria-current={section === 'About' ? 'page' : undefined}>About</a>
+      <a class="site-nav__trial" href={routes.trial}>Free trial</a>
       <a class="site-nav__cta" href={routes.demo}>Schedule a demo</a>
     </nav>
   </div>
@@ -22,5 +53,20 @@ const { active = '' } = Astro.props;
       const open = nav.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', String(open));
     });
+    const dds = [...nav.querySelectorAll('.nav-dd')];
+    const close = (except) => dds.forEach((d) => {
+      if (d !== except) { d.classList.remove('is-open'); d.querySelector('.nav-dd__btn').setAttribute('aria-expanded', 'false'); }
+    });
+    dds.forEach((d) => {
+      const b = d.querySelector('.nav-dd__btn');
+      b.addEventListener('click', () => {
+        const open = !d.classList.contains('is-open');
+        close(d);
+        d.classList.toggle('is-open', open);
+        b.setAttribute('aria-expanded', String(open));
+      });
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.nav-dd')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   }
 </script>

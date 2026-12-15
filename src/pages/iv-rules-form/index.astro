@@ -1,12 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title={"IV Rules Form | Vigilant Software"} description={"Tell us your unit's tubing-change rules so your IV Verify printer arrives set up for your policy."} active={""}>
+<Base title={"IV Rules Form | Vigilant Software"} description={"Tell us your unit's labeling policies, for tubing and non-medication labels, so your IV Verify printer arrives set up for them."} active={""}>
 <section id="top" style="background: #ffffff; border-bottom: 1px solid #DDE4EC">
 <div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 18px">
 <div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">IV Rules Form</div>
-<h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">Tell us how your unit changes its tubing</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Your answers set up the printer before it ships, so every label prints with the right change day for your unit. There are three short sections.</p>
+<h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">Tell us your unit's labeling policies</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Your tubing-change rules and the non-medication labels your unit uses set up the printer before it ships, so every label prints with the right change day for your unit. There are three short sections.</p>
+</div>
+</section>
+<section id="how-the-trial-works">
+<div style="max-width: 1160px; margin: 0 auto; padding: 48px 24px 0; display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 28px">How the trial works</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Tell us your rules</strong><span style="line-height: 1.6; color: #4A5B6E">Fill in the IV Rules Form so the printer arrives set up for your unit.</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">We ship and train</strong><span style="line-height: 1.6; color: #4A5B6E">The printer arrives loaded. Training is on site or virtual.</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Your nurses use it for 30 days</strong><span style="line-height: 1.6; color: #4A5B6E">In daily use on your unit, at no cost.</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">4</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">You decide</strong><span style="line-height: 1.6; color: #4A5B6E">Keep it and purchase through Baxter, or send it back.</span></div></li>
+</ol>
 </div>
 </section>
 <section>
@@ -27,6 +38,7 @@ import Base from '../../layouts/Base.astro';
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px"><fieldset class="rg"><legend>Gastric tube feeds</legend><label class="opt"><input type="radio" name="feed" value="24 hours">24 hours</label><label class="opt"><input type="radio" name="feed" value="Daily">Daily</label><label class="opt"><input type="radio" name="feed" value="Other">Other</label><label class="fld" style="font-weight: 400">If other, please specify<input name="if_other_please_specify_7" type="text"></label></fieldset><fieldset class="rg"><legend>ETT suction</legend><label class="opt"><input type="radio" name="ett" value="24 hours">24 hours</label><label class="opt"><input type="radio" name="ett" value="Daily">Daily</label><label class="opt"><input type="radio" name="ett" value="Other">Other</label><label class="fld" style="font-weight: 400">If other, please specify<input name="if_other_please_specify_8" type="text"></label></fieldset></div>
 <label class="fld">Other notes or exceptions<textarea name="other_notes_or_exceptions"></textarea></label>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px"><label class="fld">Ship to the attention of<input name="ship_to_the_attention_of" type="text"></label><label class="fld">Shipping address<input name="shipping_address" type="text" autocomplete="street-address"></label></div>
+<label class="fld-consent" style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #33475B"><input name="agree_privacy_terms" type="checkbox" required style="width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: #026CB5"><span>I agree to the <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a>. <small style="color: #4A5B6E">(required)</small></span></label>
 <button type="submit" style="align-self: flex-start; background: #026CB5; color: #ffffff; border: none; font: 700 16px 'Open Sans', sans-serif; padding: 15px 28px; border-radius: 8px; cursor: pointer; min-height: 48px">Submit</button>
 <p style="margin: 0; font-size: 13px; color: #4A5B6E">The current form is split into three steps. It is shown on one page here, with the same questions and choices.</p>
 </form>
