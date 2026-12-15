@@ -9,7 +9,7 @@ export const site = {
   // and robots.txt blocks crawling. Set to true only when the site replaces the
   // WordPress site. The build refuses to run with launched: true while any
   // [PLACEHOLDER] is still visible on a page.
-  launched: false,
+  launched: true,
 
   address: '6301 Gaston Ave, Dallas, TX 75214',
   phone: '214-843-0805',
