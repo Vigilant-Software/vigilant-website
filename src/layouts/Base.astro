@@ -10,6 +10,7 @@ import '../styles/global.css';
 import '../styles/pages.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import EmailMe from '../components/EmailMe.astro';
 import { site } from '../data/site.js';
 
 const {
@@ -67,9 +68,11 @@ const robots = !site.launched || noindex ? 'noindex, nofollow' : 'index, follow'
       <slot />
     </main>
     <Footer />
+    <EmailMe />
     <script>
       import '../scripts/analytics.js';
       import '../scripts/forms.js';
+      import '../scripts/email-me.js';
     </script>
   </body>
 </html>

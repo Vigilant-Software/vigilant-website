@@ -1,8 +1,9 @@
 import { track } from './analytics.js';
+import { saveContact, prefillForm } from './contact-memory.js';
 // Sends the site's forms to Zoho CRM webforms.
 // A form that has no Zoho webform set up yet shows a plain message instead.
 
-const ZOHO = {
+export const ZOHO = {
   // Zoho webform "Website - Support request" (Cases)
   support: {
     url: 'https://crm.zoho.com/crm/WebToCaseForm',
@@ -36,7 +37,7 @@ const val = (fd, k) => String(fd.get(k) || '').trim();
 // Campaign tracking: remember the first ad, email or social link that brought the visitor
 // to the site (utm_ tags in the address) and the page they came from, for this visit.
 const TRACK_KEY = 'vg_first_touch';
-function firstTouch() {
+export function firstTouch() {
   let t = null;
   try { t = JSON.parse(sessionStorage.getItem(TRACK_KEY) || 'null'); } catch (e) {}
   if (!t) {
@@ -52,7 +53,7 @@ function firstTouch() {
 firstTouch();
 
 // Zoho "Lead Source" from the campaign tags; anything without tags is a plain website lead.
-function leadSource(t) {
+export function leadSource(t) {
   const src = (t.utm_source || '').toLowerCase();
   const med = (t.utm_medium || '').toLowerCase();
   if (/email|newsletter/.test(med) || /email/.test(src)) return 'Email Marketing';
@@ -62,7 +63,7 @@ function leadSource(t) {
   return 'Website Lead';
 }
 
-function trackingLines(t) {
+export function trackingLines(t) {
   const lines = [];
   const camp = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter((k) => t[k]).map((k) => `${k.replace('utm_', '')}=${t[k]}`);
   lines.push('Campaign: ' + (camp.length ? camp.join(', ') : 'none (no campaign tags)'));
@@ -155,7 +156,8 @@ function note(form, text, ok) {
   n.dataset.ok = ok ? 'true' : 'false';
 }
 
-document.querySelectorAll('form[data-form]').forEach((form) => {
+document.querySelectorAll('form[data-form]:not([data-form="email-me"])').forEach((form) => {
+  prefillForm(form);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const type = form.dataset.form;
@@ -173,6 +175,7 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
       const type_ = res.headers.get('Content-Type') || '';
       const data = type_.includes('application/json') ? await res.json() : null;
       if (!res.ok || (data && (data.actionsubmit === 'error_msg' || data.actionsubmit === 'captcha_error'))) throw new Error('rejected');
+      if (type !== 'support') saveContact(form);
       form.reset();
       if (type === 'support') track('support_request', { form: 'support' });
       else track('generate_lead', { form: type, lead_source: leadSource(firstTouch()) });
