@@ -70,8 +70,11 @@ const STEPS = [
     say: ['If someone who is already a lead fills in a form, Zoho holds it under Leads > Actions > Awaiting Leads.',
       'No alert goes out, and an Email me this visitor gets no email, until someone approves it. Inside sales checks Awaiting Leads once a day.'] },
   { path: null, el: null, title: 'Day 2 and Day 7 reminders',
-    say: ['Coming soon: reminders on Day 2 and Day 7 with a ready-to-send follow-up email for whoever owns the lead.',
-      'They are built but switched off until the process is final. For now, the lead owner follows up on their own.'] },
+    say: ['For Email me this leads, whoever owns the lead gets a reminder email 2 business days and 5 business days (about a week) after the request.',
+      'Each reminder has an "Open the follow-up draft" button that opens a ready-to-send email to the lead, plus a button to open the lead in Zoho. Review it, then send it from your own email.',
+      'Nurses get a version that helps them share it with their unit manager.',
+      'If no one changes the Lead Owner, the reminders go to Jessica, who follows up and introduces the territory\'s outside sales rep once she learns the hospital.',
+      'Skip a reminder if you are already talking with the lead.'] },
 ];
 
 function css() {
