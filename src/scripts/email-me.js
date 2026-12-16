@@ -153,9 +153,10 @@ if (dlg) {
     if (!a) return;
     li.classList.add('em-li');
     const title = clean(a.querySelector('b')?.textContent);
-    const kind = kindOf(a.querySelector('.racc__btn')?.textContent + ' ' + title);
+    const group = li.closest('details')?.querySelector('.racc__t')?.textContent || '';
+    const kind = kindOf(a.querySelector('.racc__btn')?.textContent + ' ' + group);
     const b = button('Email me', 'em-btn--sm');
-    b.setAttribute('aria-label', `Email me the ${title} ${kind}`);
+    b.setAttribute('aria-label', new RegExp(kind + '$', 'i').test(title) ? `Email me the ${title}` : `Email me the ${title} ${kind}`);
     li.appendChild(wire(b, () => ({ item: title, kind, link: abs(a.href) })));
   });
 
