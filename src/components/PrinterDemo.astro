@@ -43,7 +43,9 @@ const labelNote = LABELS[unit] || 'Labels vary too. Your team chooses the drips,
 
 <script>
 import { medCategories as MED_CATEGORIES } from '../data/medLabels.js';
-import { miscLabels as MISC_LABELS, miscIcons as MISC_ICONS } from '../data/miscLabels.js';
+import { miscLabels as MISC_LABELS, miscIcons as MISC_ICONS, miscPrinterOrder } from '../data/miscLabels.js';
+// Misc/Other list in the printer's own order; each name once.
+const MISC_ORDERED = [...new Set(miscPrinterOrder)].map((n) => MISC_LABELS.find((m) => (m.btn || m.name) === n)).filter(Boolean);
 import { labelSets as LABEL_SETS } from '../data/labelSets.js';
 
 const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -169,7 +171,7 @@ const PER = 6;
 function mount(root) {
   const cfg = UNIT_CFG[root.dataset.unit] || null;
   const SETS = (cfg && cfg.sets ? cfg.sets : []).filter((n) => LABEL_SETS[n]).map((n) => ({ name: n, set: true }));
-  const MISC = [...SETS, ...(cfg ? [...cfg.misc.map((n) => MISC_LABELS.find((m) => m.name === n)).filter(Boolean), ...MISC_LABELS.filter((m) => !cfg.misc.includes(m.name))] : MISC_LABELS)];
+  const MISC = [...SETS, ...(cfg ? [...cfg.misc.map((n) => MISC_ORDERED.find((m) => m.name === n)).filter(Boolean), ...MISC_ORDERED.filter((m) => !cfg.misc.includes(m.name))] : MISC_ORDERED)];
   if (SETS.length) {
     const hint = root.parentElement.querySelector('.pd-hint');
     if (hint) hint.textContent = `Tap the screen: pick a category, then a medication or item. Try Misc/Other, then ${SETS[0].name}, to print a whole label set.`;
@@ -232,7 +234,7 @@ function mount(root) {
       scr.innerHTML = `<div class="ps ps--home"><div class="ps__hd">Scan Med or Select Below:</div><div class="ps__grid">${CATS.map((c, i) => `<button type="button" class="ps__cat" data-i="${i}">${esc(c.label).replace('\n', '<br>')}</button>`).join('')}</div><div class="ps__ft"><span>EXP: 96 HRS</span><span class="ps__brand">VIGILANT</span><span>Support</span></div></div>`;
     } else if (state.view === 'list') {
       const c = CATS[state.cat];
-      const items = c.misc ? MISC.map((m) => m.name) : c.items.map((m) => m.line1);
+      const items = c.misc ? MISC.map((m) => m.btn || m.name) : c.items.map((m) => m.line1);
       const pages = Math.ceil(items.length / PER);
       const pg = items.slice(state.page * PER, state.page * PER + PER);
       scr.innerHTML = `<div class="ps ps--list"><div class="ps__bar"><button type="button" class="ps__ic" data-act="home" aria-label="Home">${HOME_SVG}</button><span class="ps__exp">${c.misc ? 'MISC / OTHER' : `EXP: ${c.hrs} HRS`}</span><span class="ps__nav"><button type="button" class="ps__ic" data-act="prev" aria-label="Previous page" ${state.page ? '' : 'disabled'}>${ARROW(-1)}</button><button type="button" class="ps__ic" data-act="next" aria-label="Next page" ${state.page < pages - 1 ? '' : 'disabled'}>${ARROW(1)}</button></span></div><div class="ps__list">${pg.map((n, i) => { const j = state.page * PER + i; const set = c.misc && MISC[j] && MISC[j].set; return `<button type="button" class="ps__item${set ? ' ps__item--set' : ''}" data-j="${j}">${esc(n)}</button>`; }).join('')}</div></div>`;

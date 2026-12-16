@@ -12,6 +12,7 @@ export const miscLabels = [
  },
  {
   "name": "Glucose Controls",
+  "btn": "Glucose Strips/Ctl",
   "line1": "Glucose Controls",
   "line2": "Glucose Strips",
   "tpl": "IVL_5",
@@ -70,6 +71,7 @@ export const miscLabels = [
  },
  {
   "name": "ETT Suction",
+  "btn": "ETT Kit",
   "line1": "ETT Suction",
   "line2": "ETT Oral Care",
   "tpl": "IVL_2",
@@ -77,6 +79,7 @@ export const miscLabels = [
  },
  {
   "name": "Indwelling Catheter",
+  "btn": "Catheter Indwelling",
   "line1": "Indwelling Catheter",
   "line2": "Insertion Date/Time",
   "tpl": "IVL_7",
@@ -140,6 +143,7 @@ export const miscLabels = [
  },
  {
   "name": "PA Catheter",
+  "btn": "Catheter PA",
   "line1": "PA Catheter",
   "line2": "PA Catheter",
   "tpl": "IVL_1",
@@ -240,3 +244,7 @@ export const miscLabels = [
   "hrs": 96
  }
 ];
+
+// Order of the Misc/Other buttons on the printer (Misc Project v11, Dec 2026).
+// Items without label details here yet are skipped until their template and hours are added.
+export const miscPrinterOrder = ["MISC Meds", "Lipids", "Blood Products", "24hr Blank", "96hr Blank", "Art Line Fem", "Catheter PA", "Dressing", "Pressure Tubing", "Manifold", "Amnioinfusion", "Breast Milk", "Catheter Female", "Catheter Male", "SMOFlipid", "Umb Venous Line", "Vent Circuit", "Suction Tubing", "Catheter Indwelling", "Art Line", "CVP", "OG Tube", "Chest Tube", "NG Tube", "Tube Feeding", "TPN/PVN", "Glucose Strips/Ctl", "Ultrasound Gel", "Midline", "Suction Canister", "ETT Kit", "Oral Suction", "PICC Line", "JP Drain", "RSI Kit", "Patient Food", "EBM Fort 22cal Std P", "EBM Fort 22cal Hi P", "Early Term Donor", "Term donor", "Pre Term Donor", "EBM", "Prepared Formula", "Milk Liner", "Donor Thawed", "Clinitek Strips/Ctl", "EBM Thawed", "EBM Fridge", "Mepilex", "Sharps Container", "Purple Sani Cloths", "Grey Sani Cloths AF3", "Bleach Wipes", "Aromatherapy", "Access", "Return", "Citrate", "Pressure Tubing", "CRRT Calcium", "CHG Bathing Soln"];
