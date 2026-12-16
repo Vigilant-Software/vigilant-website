@@ -1,0 +1,39 @@
+# Vigilant Software
+
+> Vigilant Software (Vigilant Labels, Inc., Dallas, Texas) makes clinician-founded label printers for hospitals. IV Verify prints color-coded IV tubing and line labels with the drug name, the time hung and the change day. OR Verify prints anesthesia syringe labels for a whole case from one badge scan. Hospitals can try IV Verify on a unit free for 30 days, and anyone can book a demonstration.
+
+IV Verify is set up before it arrives with the unit's own tubing change rules and label list, and needs no IT integration. A nurse scans the drug or taps the touchscreen, and the printer prints the main label plus small labels for tracing the line from bag to pump to patient. The color band shows the change day. Besides IV lines, it prints labels for arterial and central lines, PICC lines, chest tubes, drains, catheters, tube feeding, breast milk, suction canisters, dressings and glucose controls. IV Verify is available through Baxter.
+
+OR Verify prints the syringe labels for an anesthesia case together: each drug and concentration, who prepared it and when, and a 2D barcode. Case sets are built by the hospital's own anesthesia and pharmacy teams, on small, medium or large label sheets.
+
+## Products
+
+- [IV Verify: IV line labeling for ICUs](https://vigilantsoftware.io/our-solutions/intensive-care-units/): how IV Verify works, with an interactive printer that prints example labels
+- [OR Verify: anesthesia syringe labels](https://vigilantsoftware.io/our-solutions/anesthesia-syringe-labels/): case sets and an interactive OR printer
+- [ED, PACU and med-surg syringe labels](https://vigilantsoftware.io/our-solutions/ed-pacu-and-med-surg/)
+
+## Units
+
+- [Cardiovascular ICU](https://vigilantsoftware.io/our-solutions/intensive-care-units/cardiovascular-icu/): drips, pressure lines, chest tubes and the Open Heart label set
+- [Medical ICU](https://vigilantsoftware.io/our-solutions/intensive-care-units/medical-icu/)
+- [Surgical ICU](https://vigilantsoftware.io/our-solutions/intensive-care-units/surgical-icu/)
+- [Neuro ICU](https://vigilantsoftware.io/our-solutions/intensive-care-units/neuro-icu/)
+- [Neonatal ICU](https://vigilantsoftware.io/our-solutions/intensive-care-units/neonatal-icu/): infusions, TPN, lipids and breast milk
+- [Pediatric ICU](https://vigilantsoftware.io/our-solutions/intensive-care-units/pediatric-icu/)
+- [Burn ICU](https://vigilantsoftware.io/our-solutions/intensive-care-units/burn-icu/)
+- [Oncology](https://vigilantsoftware.io/our-solutions/intensive-care-units/oncology/)
+- [Telemetry and step-down](https://vigilantsoftware.io/our-solutions/intensive-care-units/telemetry/)
+
+## Try it
+
+- [Free 30-day trial of IV Verify](https://vigilantsoftware.io/trial/): nurses can send the trial to their unit leader
+- [Schedule a demo](https://vigilantsoftware.io/schedule-a-demo/): a short demonstration of IV Verify or OR Verify
+- [IV Rules form](https://vigilantsoftware.io/iv-rules-form/): a unit's change rules, used to set up the printer
+
+## More
+
+- [Resources](https://vigilantsoftware.io/resources/): brochures, case studies and articles
+- [Clinician resources](https://vigilantsoftware.io/clinician-resources/): training guides and on-site instructions
+- [Support](https://vigilantsoftware.io/support/)
+- [About Vigilant](https://vigilantsoftware.io/about-us/)
+- Sales: sales@vigilantsoftware.io, 214-843-0805

@@ -4,8 +4,20 @@ import LogoMarquee from '../../../components/LogoMarquee.astro';
 import OrPrinterDemo from '../../../components/OrPrinterDemo.astro';
 import { productResources } from '../../../data/resources.js';
 import Base from '../../../layouts/Base.astro';
+import { site as _site } from '../../../data/site.js';
+const productLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'OR Verify',
+  description: 'OR Verify prints anesthesia syringe labels for a whole case from one badge scan, with the drug and concentration, who prepared it and when, and a 2D barcode.',
+  image: new URL('/images/product/or-syringe-label.jpg', _site.url).href,
+  url: new URL(Astro.url.pathname, _site.url).href,
+  category: 'Anesthesia syringe label printer',
+  brand: { '@type': 'Brand', name: 'OR Verify' },
+  manufacturer: { '@type': 'Organization', name: _site.trademarkOwner, url: _site.url },
+};
 ---
-<Base title={"OR Verify: Anesthesia Syringe Labels | Vigilant Software"} description={"OR Verify prints anesthesia syringe labels from a barcode scan, with case sets and charge capture for the operating room. Schedule a demo."} active={"OR Verify"}>
+<Base title={"OR Verify: Anesthesia Syringe Labels | Vigilant Software"} description={"OR Verify prints anesthesia syringe labels from a barcode scan, with case sets and charge capture for the operating room. Schedule a demo."} active={"OR Verify"} jsonld={[productLd]}>
 <section id="top" style="background: #ffffff">
 <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 22px">

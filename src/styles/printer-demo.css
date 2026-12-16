@@ -80,3 +80,4 @@
 .pd-setlab.is-on{box-shadow:0 0 0 4px #026CB5}
 .ps__item.ps__item--set{background:#1E6FD9;color:#fff;border-color:#1E6FD9;font-weight:700}
 .ps__sub{text-align:center;color:#0B3A5E;font-size:calc(8.5 * var(--sh, 1px));font-weight:700}
+.pd-ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pd .cta.cta--alt{background:#fff;color:#026CB5;box-shadow:inset 0 0 0 2px #026CB5}

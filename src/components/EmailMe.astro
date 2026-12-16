@@ -1,0 +1,77 @@
+---
+// "Email me this": a small form that sends a label set, video, brochure or the
+// website itself to the visitor's inbox. The buttons are added by
+// src/scripts/email-me.js; the email is sent by Zoho CRM.
+import { routes } from '../data/site.js';
+---
+<dialog class="em-dlg" aria-labelledby="em-title">
+  <form data-form="email-me" method="dialog" class="em-form" novalidate>
+    <div class="em-head">
+      <h2 id="em-title" class="em-title">Email me this</h2>
+      <button type="button" class="em-x" aria-label="Close" data-em-close>&times;</button>
+    </div>
+    <p class="em-item"></p>
+    <label class="em-field">Work email
+      <input type="email" name="email" required autocomplete="email" placeholder="name@hospital.org">
+    </label>
+    <div class="em-row">
+      <label class="em-field">Role <span>(optional)</span>
+        <select name="role" autocomplete="organization-title">
+          <option value="">Choose one</option>
+          <option>Nurse</option>
+          <option>Nurse manager or director</option>
+          <option>Nurse educator</option>
+          <option>Pharmacy</option>
+          <option>Anesthesia</option>
+          <option>Nursing executive</option>
+          <option>Supply chain or value analysis</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label class="em-field">Hospital <span>(optional)</span>
+        <input type="text" name="hospital" autocomplete="organization" placeholder="Hospital name">
+      </label>
+    </div>
+    <p class="em-fine">We'll email you the link and may follow up. <a href={routes.privacy} target="_blank" rel="noopener">Privacy policy</a></p>
+    <button type="submit" class="em-send">Send it to me</button>
+    <p class="em-status" role="status"></p>
+  </form>
+</dialog>
+
+<style is:global>
+.em-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;line-height:1.2;padding:12px 18px;border-radius:8px;border:1px solid #C9D6E3;background:#fff;color:#013F6B;cursor:pointer;transition:transform .15s,background .15s}
+.em-btn:hover{transform:scale(1.04);background:#EEF5FB}
+.em-btn svg{width:18px;height:18px;flex:none}
+.em-btn--sm{font-size:13px;padding:8px 12px}
+.em-btn--foot{background:transparent;border-color:rgba(255,255,255,.45);color:#fff;font-size:14px;padding:9px 14px;margin-top:6px}
+.em-btn--foot:hover{background:rgba(255,255,255,.12)}
+.racc__rows li.em-li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+.racc__rows li.em-li .em-btn{margin-right:12px}
+.em-res{display:flex;flex-direction:column;gap:8px}
+.em-res>.res{flex:1}
+.em-res>.em-btn{align-self:flex-start}
+.em-dlg{border:none;border-radius:16px;padding:0;width:min(440px,calc(100vw - 32px));color:#0B2540;box-shadow:0 20px 60px rgba(1,63,107,.25)}
+.em-dlg::backdrop{background:rgba(11,37,64,.45)}
+.em-form{display:flex;flex-direction:column;gap:14px;padding:24px}
+.em-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.em-title{margin:0;font:700 22px 'Poppins',sans-serif}
+.em-x{border:none;background:none;font-size:28px;line-height:1;color:#5B6B7D;cursor:pointer;padding:0 4px}
+.em-item{margin:-8px 0 0;color:#026CB5;font-weight:600}
+.em-field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#24384D}
+.em-field span{font-weight:400;color:#5B6B7D}
+.em-field input,.em-field select{font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:1px solid #C9D6E3;border-radius:8px;width:100%;box-sizing:border-box;background:#fff;color:#0B2540}
+.em-field input:focus,.em-field select:focus{outline:2px solid #026CB5;outline-offset:1px}
+.em-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.em-fine{margin:0;font-size:13px;color:#5B6B7D}
+.em-fine a{color:#026CB5}
+.em-send{font:inherit;font-weight:700;font-size:16px;background:#026CB5;color:#fff;border:none;border-radius:8px;padding:14px;cursor:pointer}
+.em-send:disabled{opacity:.6;cursor:wait}
+.em-status{margin:0;font-weight:600}
+.em-status:empty{display:none}
+.em-status[data-ok="true"]{color:#3F7A1F}
+.em-status[data-ok="false"]{color:#B42318}
+.prefill-note{margin:0;padding:10px 14px;border-radius:8px;background:#EAF3FA;color:#013F6B;font-size:14px}
+.prefill-note button{font:inherit;font-weight:700;background:none;border:none;color:#026CB5;text-decoration:underline;cursor:pointer;padding:0}
+@media (max-width:520px){.em-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.em-btn{transition:none}.em-btn:hover{transform:none}}
+</style>

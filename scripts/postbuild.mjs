@@ -19,6 +19,7 @@ const formsJs = readFileSync(join(root, 'src/scripts/forms.js'), 'utf8');
 const leadKeys = (formsJs.match(/const LEAD_FORMS = \{([^}]*)\}/)?.[1] ?? '').match(/['"]?([a-z0-9-]+)['"]?\s*:/g) ?? [];
 const connectedForms = new Set(leadKeys.map((k) => k.replace(/['":\s]/g, '')));
 if (/^\s*support:\s*\{/m.test(formsJs)) connectedForms.add('support');
+if (/ZOHO\.leads\.url/.test(readFileSync(join(root, 'src/scripts/email-me.js'), 'utf8'))) connectedForms.add('email-me');
 const listOnly = process.argv.includes('--flags');
 
 if (!existsSync(dist)) {
