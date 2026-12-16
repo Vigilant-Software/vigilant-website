@@ -6,6 +6,7 @@
 // Nothing personal is sent: no names, emails or form answers.
 
 export function track(name, params = {}) {
+  try { if (sessionStorage.getItem('vg_training') === '1') return; } catch (e) {}
   const p = { page_path: location.pathname, ...params };
   if (typeof window.gtag === 'function') window.gtag('event', name, p);
   else if (location.hostname === 'localhost') console.debug('[analytics]', name, p);

@@ -1,0 +1,173 @@
+// Training mode: a guided tour of the website for the Vigilant team.
+// Turn it on by opening any page with ?training at the end of the address,
+// for example https://vigilantsoftware.io/?training
+// While it's on, forms and Email me this are practice only: nothing is sent to
+// Zoho and no clicks are counted in Google Analytics. "Exit training" turns it off.
+
+const KEY = 'vg_training';
+const STEP = 'vg_training_step';
+
+function store(k, v) {
+  try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) {}
+}
+function read(k) {
+  try { return sessionStorage.getItem(k); } catch (e) { return null; }
+}
+
+export function trainingOn() {
+  if (/[?&]training\b/.test(location.search)) store(KEY, '1');
+  return read(KEY) === '1';
+}
+
+// Each step: the page it's on, what to point at, and what to show the person.
+const STEPS = [
+  { path: '/', el: '.site-header', title: 'The header stays with you',
+    say: 'Scroll down: the menu, Schedule a demo and the free trial stay at the top of every page.' },
+  { path: '/', el: '.explore-btn', title: 'Three solutions',
+    say: 'IV Verify for ICU lines, OR Verify for anesthesia syringes, and ED, PACU and Med-Surg. Each Explore button opens its page.' },
+  { path: '/', el: '.ltry', title: 'Try a label',
+    say: 'Pick an item such as a dressing or a tube feed and the label preview updates with the change date. "Email me this label" sends it to their inbox.' },
+  { path: '/', el: '.qnav', scrollFirst: 900, title: 'The jump bar',
+    say: 'After a short scroll, a gray bar appears at the bottom. Its green buttons jump between solutions; the arrow goes back to the top.' },
+  { path: '/our-solutions/intensive-care-units/', el: '#label', title: 'The interactive IV printer',
+    say: 'Tap the printer screen, pick a category, then a medication. The label prints with the date hung and the change date. Point out the note: change rules and labels are set up for each hospital.' },
+  { path: '/our-solutions/intensive-care-units/', el: '.pd-ctas', title: 'After the print',
+    say: 'Right under the printed label: the free 30-day trial, book a demo, and "Email me" for the label they just printed.' },
+  { path: '/our-solutions/intensive-care-units/', el: '#units', title: 'Unit pages',
+    say: 'Nine ICU pages (CVICU, NICU, burn and more). Each has its own labels on the printer. On a unit page, the jump bar lists all nine units.' },
+  { path: '/our-solutions/intensive-care-units/', el: '#resources', title: 'Brochures, case studies and videos',
+    say: 'Open a group to see the files. Every row has an "Email me" button, so a nurse can send a brochure to herself or her manager.' },
+  { path: '/our-solutions/anesthesia-syringe-labels/', el: '#print-a-case', title: 'The OR Verify printer',
+    say: 'Scan the badge, choose a case type, and the whole syringe label set prints. "Email me" sends that case set.' },
+  { path: '/our-solutions/ed-pacu-and-med-surg/', el: '#top', title: 'ED, PACU and Med-Surg',
+    say: 'The page for faster-moving units, with its own jump bar to the sections and the other solutions.' },
+  { path: '/trial/', el: '#top', title: 'The free 30-day trial',
+    say: 'Two paths: a nurse can ask her manager for a trial, and a manager can send the IV Rules form so we set the printer up with the unit\'s own rules.' },
+  { path: '/schedule-a-demo/', el: 'form[data-form="demo"]', title: 'Practice the demo form',
+    say: 'Fill it in and press the button. In training nothing is sent. On the real site this creates a Zoho lead and the team gets an alert, and what they typed fills in their next form for 30 days, with "Not you? Clear".' },
+  { path: '/schedule-a-demo/', el: '.site-footer__co', title: 'Email me this website',
+    say: 'In the footer of every page. Try it: in training it shows what would happen instead of sending.' },
+  { path: null, el: null, title: 'What happens after a request',
+    say: 'Email me this: the visitor gets the link right away from Jessica\'s email. The team gets a new-lead alert with a button to open the lead in Zoho. Whoever takes the lead changes Lead Owner to themselves. On Day 2 and Day 7 a reminder brings a ready-to-send follow-up draft.' },
+];
+
+function css() {
+  const s = document.createElement('style');
+  s.textContent = `
+.vgt{position:fixed;left:16px;bottom:84px;z-index:60;width:min(380px,calc(100vw - 32px));background:#fff;color:#0B2540;border-radius:14px;box-shadow:0 12px 36px rgba(11,37,64,.28);border-top:5px solid #72A93D;font:15px/1.5 'Open Sans',Arial,sans-serif}
+.vgt__in{padding:14px 16px 16px}
+.vgt__k{font-size:12px;font-weight:700;color:#3F7A1F;display:flex;justify-content:space-between;gap:8px}
+.vgt__k button{all:unset;cursor:pointer;color:#5B6B7D;font-weight:700}
+.vgt h2{font:700 18px/1.25 Poppins,Arial,sans-serif;margin:6px 0 6px;color:#013F6B}
+.vgt p{margin:0 0 12px}
+.vgt__bar{height:5px;background:#E9EDF1;border-radius:3px;margin:0 0 12px;overflow:hidden}
+.vgt__bar i{display:block;height:100%;background:#72A93D}
+.vgt__row{display:flex;gap:8px;flex-wrap:wrap}
+.vgt__row button{font:700 14px 'Open Sans',Arial,sans-serif;border-radius:8px;padding:9px 14px;cursor:pointer;border:2px solid #026CB5;background:#fff;color:#026CB5}
+.vgt__row .go{background:#026CB5;color:#fff}
+.vgt.is-min .vgt__body{display:none}
+.vgt-hl{outline:4px solid #72A93D!important;outline-offset:6px;border-radius:6px;animation:vgtp 1.6s ease-out 2}
+@keyframes vgtp{0%{box-shadow:0 0 0 0 rgba(114,169,61,.6)}100%{box-shadow:0 0 0 18px rgba(114,169,61,0)}}
+.vgt-flag{position:fixed;top:0;left:0;right:0;z-index:61;background:#72A93D;color:#fff;text-align:center;font:700 13px/1 'Open Sans',Arial,sans-serif;padding:6px}
+.vgt-toast{position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:62;background:#013F6B;color:#fff;padding:12px 16px;border-radius:10px;max-width:min(460px,calc(100vw - 32px));font:14px/1.45 'Open Sans',Arial,sans-serif;box-shadow:0 10px 30px rgba(11,37,64,.3)}
+@media(max-width:600px){.vgt{left:8px;right:8px;width:auto;bottom:76px}}
+@media(prefers-reduced-motion:reduce){.vgt-hl{animation:none}}`;
+  document.head.appendChild(s);
+}
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'vgt-toast';
+  t.setAttribute('role', 'status');
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 6000);
+}
+
+// Practice mode: stop every form from sending while training is on.
+function practiceForms() {
+  window.addEventListener('submit', (e) => {
+    if (read(KEY) !== '1') return;
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement) || !form.matches('form[data-form]')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const type = form.dataset.form;
+    if (type === 'email-me') {
+      const dlg = form.closest('dialog');
+      if (dlg && dlg.open) dlg.close();
+      toast('Practice only: nothing was sent. On the real site the visitor gets the link by email from Jessica, and the team gets a new-lead alert.');
+    } else {
+      toast('Practice only: nothing was sent. On the real site this creates a Zoho lead and the team gets an alert.');
+    }
+  }, true);
+}
+
+function highlight(sel, scrollFirst) {
+  document.querySelectorAll('.vgt-hl').forEach((x) => x.classList.remove('vgt-hl'));
+  if (!sel) return;
+  const go = () => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    if (!scrollFirst) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('vgt-hl');
+  };
+  if (scrollFirst) { window.scrollTo({ top: scrollFirst, behavior: 'smooth' }); setTimeout(go, 700); }
+  else go();
+}
+
+function samePage(path) {
+  return path && location.pathname.replace(/\/+$/, '/') === path;
+}
+
+function panel() {
+  let i = Math.min(Math.max(parseInt(read(STEP) || '0', 10) || 0, 0), STEPS.length - 1);
+  const box = document.createElement('aside');
+  box.className = 'vgt';
+  box.setAttribute('aria-label', 'Website training guide');
+  document.body.appendChild(box);
+  const flag = document.createElement('div');
+  flag.className = 'vgt-flag';
+  flag.textContent = 'Training mode: practice only, nothing is sent';
+  document.body.appendChild(flag);
+
+  const render = (point) => {
+    const s = STEPS[i];
+    const here = s.path === null || samePage(s.path);
+    box.innerHTML = `<div class="vgt__in"><div class="vgt__k"><span>Website training · Step ${i + 1} of ${STEPS.length}</span><span><button type="button" data-a="min">Hide</button> · <button type="button" data-a="exit">Exit training</button></span></div>
+<div class="vgt__body"><h2></h2><p></p><div class="vgt__bar"><i style="width:${Math.round(((i + 1) / STEPS.length) * 100)}%"></i></div>
+<div class="vgt__row">${i > 0 ? '<button type="button" data-a="back">Back</button>' : ''}${here ? (s.el ? '<button type="button" data-a="show">Show me</button>' : '') : '<button type="button" class="go" data-a="open">Open this page</button>'}${i < STEPS.length - 1 ? '<button type="button" class="go" data-a="next">Next</button>' : '<button type="button" class="go" data-a="restart">Start over</button>'}</div></div></div>`;
+    box.querySelector('h2').textContent = s.title;
+    box.querySelector('p').textContent = s.say;
+    if (here && point) highlight(s.el, s.scrollFirst);
+  };
+
+  const step = (n) => {
+    i = n;
+    store(STEP, String(i));
+    const s = STEPS[i];
+    if (s.path && !samePage(s.path)) { location.href = s.path; return; }
+    render(true);
+  };
+
+  box.addEventListener('click', (e) => {
+    const a = e.target.closest('button')?.dataset.a;
+    if (!a) return;
+    if (a === 'next') step(i + 1);
+    else if (a === 'back') step(i - 1);
+    else if (a === 'restart') step(0);
+    else if (a === 'show') highlight(STEPS[i].el, STEPS[i].scrollFirst);
+    else if (a === 'open') location.href = STEPS[i].path;
+    else if (a === 'min') { box.classList.toggle('is-min'); e.target.textContent = box.classList.contains('is-min') ? 'Show' : 'Hide'; }
+    else if (a === 'exit') { store(KEY, null); store(STEP, null); box.remove(); flag.remove(); document.querySelectorAll('.vgt-hl').forEach((x) => x.classList.remove('vgt-hl')); toast('Training mode is off. Forms send for real again.'); }
+  });
+
+  render(true);
+}
+
+if (trainingOn()) {
+  css();
+  practiceForms();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', panel);
+  else panel();
+}
