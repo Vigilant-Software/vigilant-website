@@ -48,7 +48,7 @@ const STEPS = [
   { path: '/schedule-a-demo/', el: '.site-footer__co', title: 'Email me this website',
     say: 'In the footer of every page. Try it: in training it shows what would happen instead of sending.' },
   { path: null, el: null, title: 'What happens after a request',
-    say: 'Email me this: the visitor gets the link right away from Jessica\'s email. The team gets a new-lead alert with a button to open the lead in Zoho. Whoever has that territory changes Lead Owner to themselves and replies all to say it's theirs.' },
+    say: 'Email me this: the visitor gets the link right away from Jessica\'s email. The team gets a new-lead alert with a button to open the lead in Zoho. Whoever has that territory changes Lead Owner to themselves and replies all to say it is theirs.' },
 ];
 
 function css() {
