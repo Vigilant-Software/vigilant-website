@@ -47,8 +47,31 @@ const STEPS = [
     say: 'Fill it in and press the button. In training nothing is sent. On the real site this creates a Zoho lead and the team gets an alert, and what they typed fills in their next form for 30 days, with "Not you? Clear".' },
   { path: '/schedule-a-demo/', el: '.site-footer__co', title: 'Email me this website',
     say: 'In the footer of every page. Try it: in training it shows what would happen instead of sending.' },
-  { path: null, el: null, title: 'What happens after a request',
-    say: 'Email me this: the visitor gets the link right away from Jessica\'s email. The team gets a new-lead alert with a button to open the lead in Zoho. Whoever has that territory changes Lead Owner to themselves and replies all to say it is theirs.' },
+  { path: null, el: null, title: 'Behind the scenes: where each form goes',
+    say: ['Schedule a demo, IV Rules, Contact us, Nurse trial and Email me this each create a lead in Zoho CRM. The Web Form field on the lead says which form it was.',
+      'Every new website lead starts with Jessica as Lead Owner until someone claims it.',
+      'Only Email me this emails the visitor automatically (the link, from Jessica\'s email). The other forms show a thank-you message on the page.',
+      'The support form creates a case in Zoho Cases instead of a lead.'] },
+  { path: null, el: null, title: 'The team alert email',
+    say: ['Within a minute, inside sales, outside sales, Jeff, Fox and Edielyn get "New website lead: [form] from [hospital] - please review".',
+      'It has an "Open this lead in Zoho CRM" button and shows the form, what was requested, name, title, hospital, email, phone and the details they sent, including the page they were on and how they found us.'] },
+  { path: null, el: null, title: 'Who takes the lead',
+    say: ['Hospital or state in your territory: change Lead Owner to yourself in Zoho, then reply all to the alert saying it is your lead.',
+      'No hospital name: search the lead\'s email domain (like @hospitalname.org) in Zoho to find the hospital and territory.',
+      'Personal email (Gmail, Yahoo): anyone can take it. Reply all to say you are taking it.'] },
+  { path: null, el: null, title: 'What to do in Zoho',
+    say: ['Schedule a demo: convert the lead to a deal at Qualifying.',
+      'IV Rules form (trial request): convert the lead to a deal at Trial Approval.',
+      'Contact us: keep it as a lead and follow up.',
+      'Email me this: search their email in your inbox and Zoho first, then follow up within 2 business days. No calls unless they gave a phone number.',
+      'Spam or fake: delete the record.',
+      'Always convert the lead (never create a separate deal), and give every lead a next step with a date.'] },
+  { path: null, el: null, title: 'Already in Zoho? Check Awaiting Leads',
+    say: ['If someone who is already a lead fills in a form, Zoho holds it under Leads > Actions > Awaiting Leads.',
+      'No alert goes out, and an Email me this visitor gets no email, until someone approves it. Inside sales checks Awaiting Leads once a day.'] },
+  { path: null, el: null, title: 'Day 2 and Day 7 reminders',
+    say: ['Coming soon: reminders on Day 2 and Day 7 with a ready-to-send follow-up email for whoever owns the lead.',
+      'They are built but switched off until the process is final. For now, the lead owner follows up on their own.'] },
 ];
 
 function css() {
@@ -60,6 +83,8 @@ function css() {
 .vgt__k button{all:unset;cursor:pointer;color:#5B6B7D;font-weight:700}
 .vgt h2{font:700 18px/1.25 Poppins,Arial,sans-serif;margin:6px 0 6px;color:#013F6B}
 .vgt p{margin:0 0 12px}
+.vgt ul{margin:0 0 12px;padding-left:18px;font-size:14px}.vgt li{margin:0 0 6px}
+.vgt__body{max-height:62vh;overflow:auto}
 .vgt__bar{height:5px;background:#E9EDF1;border-radius:3px;margin:0 0 12px;overflow:hidden}
 .vgt__bar i{display:block;height:100%;background:#72A93D}
 .vgt__row{display:flex;gap:8px;flex-wrap:wrap}
@@ -138,7 +163,9 @@ function panel() {
 <div class="vgt__body"><h2></h2><p></p><div class="vgt__bar"><i style="width:${Math.round(((i + 1) / STEPS.length) * 100)}%"></i></div>
 <div class="vgt__row">${i > 0 ? '<button type="button" data-a="back">Back</button>' : ''}${here ? (s.el ? '<button type="button" data-a="show">Show me</button>' : '') : '<button type="button" class="go" data-a="open">Open this page</button>'}${i < STEPS.length - 1 ? '<button type="button" class="go" data-a="next">Next</button>' : '<button type="button" class="go" data-a="restart">Start over</button>'}</div></div></div>`;
     box.querySelector('h2').textContent = s.title;
-    box.querySelector('p').textContent = s.say;
+    const p = box.querySelector('p');
+    if (Array.isArray(s.say)) { const ul = document.createElement('ul'); s.say.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); }); p.replaceWith(ul); }
+    else p.textContent = s.say;
     if (here && point) highlight(s.el, s.scrollFirst);
   };
 
