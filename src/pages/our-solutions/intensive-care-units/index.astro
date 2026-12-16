@@ -4,8 +4,20 @@ import ResourceAccordion from '../../../components/ResourceAccordion.astro';
 import { productResources } from '../../../data/resources.js';
 import Base from '../../../layouts/Base.astro';
 import LogoMarquee from '../../../components/LogoMarquee.astro';
+import { site as _site } from '../../../data/site.js';
+const productLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'IV Verify',
+  description: 'IV Verify prints color-coded IV tubing labels with the drug name, the time hung and the change date, from a barcode scan or a tap on the touchscreen.',
+  image: new URL('/images/product/iv-verify-printer-scanner.png', _site.url).href,
+  url: new URL(Astro.url.pathname, _site.url).href,
+  category: 'IV line and tubing label printer',
+  brand: { '@type': 'Brand', name: 'IV Verify' },
+  manufacturer: { '@type': 'Organization', name: _site.trademarkOwner, url: _site.url },
+};
 ---
-<Base title={"IV Verify: IV Line Labeling for ICUs | Vigilant Software"} description={"IV Verify prints color-coded IV tubing labels with the drug name and change date. No IT integration. Available through Baxter. Free 30-day trial."} active={"IV Verify"}>
+<Base title={"IV Verify: IV Line Labeling for ICUs | Vigilant Software"} description={"IV Verify prints color-coded IV tubing labels with the drug name and change date. No IT integration. Available through Baxter. Free 30-day trial."} active={"IV Verify"} jsonld={[productLd]}>
 <section id="top" style="background: #ffffff">
 <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 22px">

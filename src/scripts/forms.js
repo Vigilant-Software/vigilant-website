@@ -1,3 +1,4 @@
+import { track } from './analytics.js';
 // Sends the site's forms to Zoho CRM webforms.
 // A form that has no Zoho webform set up yet shows a plain message instead.
 
@@ -173,6 +174,8 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
       const data = type_.includes('application/json') ? await res.json() : null;
       if (!res.ok || (data && (data.actionsubmit === 'error_msg' || data.actionsubmit === 'captcha_error'))) throw new Error('rejected');
       form.reset();
+      if (type === 'support') track('support_request', { form: 'support' });
+      else track('generate_lead', { form: type, lead_source: leadSource(firstTouch()) });
       note(form, THANKS[type] || THANKS.lead, true);
     } catch (err) {
       note(form, 'Sorry, the form could not be sent. Please call 214-843-0805 or email ' + fallback + '.', false);

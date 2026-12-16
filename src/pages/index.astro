@@ -8,6 +8,9 @@ const org = {
   '@type': 'Organization',
   name: site.name,
   url: site.url,
+  legalName: site.trademarkOwner,
+  logo: new URL('/images/brand/vigilant-logo.svg', site.url).href,
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: '+1-' + site.phone, email: site.salesEmail, areaServed: 'US' }],
   sameAs: site.social,
   address: { '@type': 'PostalAddress', streetAddress: '6301 Gaston Ave', addressLocality: 'Dallas', addressRegion: 'TX', postalCode: '75214', addressCountry: 'US' },
 };
