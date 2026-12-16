@@ -6,10 +6,10 @@ import { track } from './analytics.js';
 import { ZOHO, firstTouch, leadSource, trackingLines } from './forms.js';
 import { saveContact, prefillForm } from './contact-memory.js';
 
-// Zoho webform field names for the requested item and its link. Leave empty until
-// those fields are added to the Zoho webform; until then both go in Web Form Details.
-const ZOHO_ITEM_FIELD = '';
-const ZOHO_LINK_FIELD = '';
+// Zoho webform field names for the requested item and its link, used by the
+// "Email me this" email template. Both also go in Web Form Details.
+const ZOHO_ITEM_FIELD = 'LEADCF31'; // Requested Item
+const ZOHO_LINK_FIELD = 'LEADCF32'; // Requested Link
 
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
 const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
