@@ -1,0 +1,383 @@
+---
+// Label maker: a visitor builds a sample IV Verify label and sees it update live.
+// Everything runs in the browser. Nothing is printed and nothing is saved.
+// While the label maker is being tested, "Email my label" opens the visitor's
+// email app with their label details, addressed to the person testing it.
+import '@fontsource/roboto/latin-700.css';
+import '@fontsource/roboto-condensed/latin-400.css';
+import '@fontsource/roboto-condensed/latin-700.css';
+import '@fontsource/archivo-black/latin-400.css';
+import '@fontsource/dejavu-sans/latin-700.css';
+import Base from '../../layouts/Base.astro';
+import DemoCta from '../../components/DemoCta.astro';
+---
+<Base title={"Label Maker: Build a Sample IV Verify Label | Vigilant Software"} description={"Build a sample IV Verify label. Pick what you're labeling, the change time, an icon and a note, and see the label update as you go."} active={"Label maker"}>
+<section style="background: #ffffff; border-bottom: 1px solid #DDE4EC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<p class="lm-sim">This is a simulation. For a label or request the label maker can't do, contact <a href="mailto:support@vigilantsoftware.io">support@vigilantsoftware.io</a>.</p>
+<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">Label maker</div>
+<h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">Build a sample IV Verify label</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Pick a layout, start from a sample or type your own, and watch the label change as you go.</p>
+</div>
+</section>
+
+<section id="maker">
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 24px 24px; display: flex; flex-direction: column; gap: 24px">
+<div>
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 28px)">Pick a layout</h2>
+<div class="lm-tgrid" id="lm-tgrid"></div>
+</div>
+
+<div class="lm-grid">
+<form class="lm-panel" id="lm-form" autocomplete="off">
+  <div class="lm-f"><span class="lm-lbl">Start from a sample</span>
+    <div class="lm-chips" id="lm-samples"></div></div>
+
+  <div class="lm-f"><div class="lm-row"><label for="lm-n1">First line <span class="lm-note">(generic name or item)</span></label><span class="lm-cnt" id="lm-c-n1"></span></div>
+    <input type="text" id="lm-n1"></div>
+
+  <div class="lm-f"><div class="lm-row"><label for="lm-n2">Second line <span class="lm-note">(brand name, optional)</span></label><span class="lm-cnt" id="lm-c-n2"></span></div>
+    <input type="text" id="lm-n2"></div>
+
+  <div class="lm-f"><span class="lm-lbl">Change time</span>
+    <div class="lm-pills" data-group="hours">
+      <button type="button" class="lm-pill" data-v="12">12 hr</button>
+      <button type="button" class="lm-pill" data-v="24">24 hr</button>
+      <button type="button" class="lm-pill" data-v="48">48 hr</button>
+      <button type="button" class="lm-pill" data-v="72">72 hr</button>
+      <button type="button" class="lm-pill" data-v="96">96 hr</button>
+      <button type="button" class="lm-pill" data-v="168">1 week</button>
+    </div>
+    <div class="lm-pills" data-group="word">
+      <button type="button" class="lm-pill" data-v="CHANGE">Says CHANGE</button>
+      <button type="button" class="lm-pill" data-v="EXPIRES">Says EXPIRES</button>
+    </div>
+    <p class="lm-note" id="lm-hrs-note" style="margin: 0" hidden>Layout 3 prints the current date and time only, so change time doesn't apply.</p>
+    <div class="lm-calc" aria-live="polite"><span>Printed</span><b id="lm-start"></b><span>Due</span><b id="lm-due"></b><span>Roll</span><b id="lm-roll"></b></div>
+  </div>
+
+  <div class="lm-f"><div class="lm-row"><label for="lm-warn">Note</label><span class="lm-cnt" id="lm-c-warn"></span></div>
+    <textarea id="lm-warn" maxlength="54" rows="2" placeholder="Short note, up to 3 lines"></textarea>
+    <div class="lm-chips" id="lm-warn-chips"></div></div>
+
+  <div class="lm-f"><span class="lm-lbl" id="lm-icon-lbl">Icon <span class="lm-note" id="lm-icon-name"></span></span>
+    <div class="lm-icons" id="lm-icons" role="radiogroup" aria-labelledby="lm-icon-lbl"></div></div>
+
+  <div class="lm-f"><span class="lm-lbl">Print on the label</span>
+    <div class="lm-checks">
+      <label class="lm-chk"><input type="checkbox" data-show="date" checked> Date and time</label>
+      <label class="lm-chk"><input type="checkbox" data-show="init" checked> INIT line</label>
+      <label class="lm-chk"><input type="checkbox" data-show="block" checked> Change block</label>
+      <label class="lm-chk"><input type="checkbox" data-show="band" checked> Day color bar</label>
+    </div>
+    <p class="lm-note" style="margin: 0">The faded color rows and the pink icon square are printed on the roll, so they always show.</p></div>
+
+  <p class="lm-note" style="margin: 0">Please don't type patient names or other patient information.</p>
+</form>
+
+<div class="lm-stage">
+  <div class="lm-paper" id="lm-big" aria-live="polite"></div>
+  <p class="lm-note" style="margin: 0" id="lm-cap"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="send" style="background: #ffffff; border-top: 1px solid #DDE4EC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(24px, 2.8vw, 32px)">Like your label? Send it to us</h2>
+<p style="margin: 0; font-size: 16px; color: #4A5B6E; max-width: 720px">Send us your label and the choices you made. Tell us what you'd want added, too.</p>
+<p class="lm-sim" style="max-width: 720px">We're still testing the label maker. For now, labels are sent to <a href="mailto:rodriguez@vigilantsoftware.io">rodriguez@vigilantsoftware.io</a>.</p>
+<div class="lm-send">
+<div id="lm-send" style="background: #F7F9FB; border: 1px solid #DDE4EC; border-radius: 16px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px">
+<label class="fld">Anything you'd like added that the label maker doesn't have?<textarea id="lm-wish" placeholder="For example: an icon you don't see, another change time, your unit's own wording, a layout you use, a different roll"></textarea></label>
+<p style="margin: 0; font-size: 13px; color: #4A5B6E">This opens your email app with your label details filled in. Please check that nothing on your label names a patient.</p>
+<button type="button" id="lm-mail" style="align-self: flex-start; background: #026CB5; color: #ffffff; border: none; font: 700 16px 'Open Sans', sans-serif; padding: 15px 28px; border-radius: 8px; cursor: pointer; min-height: 48px">Email my label</button>
+<p style="margin: 0; font-size: 13px; color: #4A5B6E">Email app didn't open? Send the details under "What gets sent with your label" to rodriguez@vigilantsoftware.io.</p>
+</div>
+<details class="lm-sent"><summary>What gets sent with your label</summary><dl id="lm-sent"></dl></details>
+</div>
+</div>
+</section>
+
+<section style="background: #F7F9FB">
+<div style="max-width: 1160px; margin: 0 auto; padding: 0 24px 40px">
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A5B6E; max-width: 820px">This is a preview, not a printable label. On IV Verify, change times, expiry times and notes come from your hospital's own rules and drug list.</p>
+</div>
+</section>
+
+<DemoCta title="See IV Verify print your labels" text="We'll show your team the printer with your unit's labels and change rules loaded." />
+</Base>
+
+<style is:global>
+@font-face{font-family:'LabelIcons';src:url('/fonts/label-icons.woff2') format('woff2');font-display:block}
+.lm-sim{margin:0;background:#FFF4D6;color:#6B4600;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:600;line-height:1.5}
+.lm-sim a{color:#6B4600}
+.lm-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.lm-grid{grid-template-columns:minmax(0,1fr)}.lm-stage{order:-1;position:static!important}}
+.lm-panel{background:#fff;border:1px solid #DDE4EC;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:20px}
+.lm-f{display:flex;flex-direction:column;gap:8px}
+.lm-f>label,.lm-lbl{font-weight:700;font-size:15px;color:#0B2540}
+.lm-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lm-note{font-size:13px;color:#4A5B6E;font-weight:400}
+.lm-cnt{font-size:13px;color:#4A5B6E;white-space:nowrap}.lm-cnt.max{color:#B3261E;font-weight:700}
+.lm-panel input[type=text],.lm-panel textarea{font:400 16px 'Open Sans',sans-serif;color:#0B2540;padding:10px 12px;border:1px solid #7A8A9B;border-radius:8px;background:#fff;min-height:46px;width:100%;box-sizing:border-box}
+.lm-panel textarea{resize:vertical;min-height:66px}
+.lm-pills{display:flex;flex-wrap:wrap;gap:8px}
+.lm-pill{font:600 15px 'Open Sans',sans-serif;min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid #C5CCD6;background:#fff;color:#0B2540;cursor:pointer}
+.lm-pill[aria-pressed=true]{background:#026CB5;border-color:#026CB5;color:#fff}
+.lm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lm-chip{font:600 13px 'Open Sans',sans-serif;padding:6px 10px;min-height:36px;border-radius:6px;border:1px solid transparent;background:#EAF3FA;color:#0B2540;cursor:pointer;text-align:left}
+.lm-calc{background:#EAF3FA;border-radius:10px;padding:12px 14px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;color:#0B2540}
+.lm-calc b{white-space:nowrap}
+.lm-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-height:248px;overflow-y:auto;padding:6px;border:1px solid #DDE4EC;border-radius:10px;background:#F7F9FB}
+.lm-icon{height:44px;border-radius:8px;border:1px solid #DDE4EC;background:#fff;color:#141414;cursor:pointer;display:grid;place-items:center;font:26px/1 'LabelIcons';padding:0}
+.lm-icon.none{font:600 12px 'Open Sans',sans-serif;color:#4A5B6E}
+.lm-icon[aria-checked=true]{border:2px solid #026CB5;background:#EAF3FA;color:#D0202E}
+.lm-checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.lm-chk{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer;color:#0B2540}
+.lm-chk input{width:20px;height:20px;accent-color:#026CB5;flex:none}
+.lm-stage{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.lm-paper{background:#E9EEF3;border-radius:16px;padding:clamp(14px,3vw,32px)}
+.lm-z{width:720px;font-size:16px}
+.lm-tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:12px}
+.lm-tcard{background:#fff;border:2px solid #DDE4EC;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;font:inherit;color:#0B2540}
+.lm-tcard[aria-pressed=true]{border-color:#026CB5;box-shadow:0 0 0 3px #CFE3F3}
+.lm-tcard .lm-mini{background:#E9EEF3;border-radius:10px;padding:10px}
+.lm-tcard b{font:600 16px 'Poppins',sans-serif}
+.lm-tcard span{font-size:14px;color:#4A5B6E;line-height:1.45}
+.lm-send{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:16px}
+@media(max-width:860px){.lm-send{grid-template-columns:minmax(0,1fr)}}
+.lm-sent{background:#F7F9FB;border:1px solid #DDE4EC;border-radius:14px;padding:16px 20px}
+.lm-sent summary{cursor:pointer;font-weight:700;color:#0B2540;min-height:28px}
+.lm-sent dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.lm-sent dt{color:#4A5B6E}.lm-sent dd{margin:0;font-weight:600;overflow-wrap:anywhere;color:#0B2540}
+
+/* The printed label, drawn 720px wide and scaled to fit its box. */
+.lm-set{display:flex;flex-direction:column;gap:.4em;color:#141414}
+.lm-lab{display:grid;grid-template-columns:43% 57%;aspect-ratio:2.6/1;background:#fff;border:1px solid #BFC5CC;border-radius:.9em;overflow:hidden}
+.lm-left{padding:.75em .4em .5em 1.1em;display:flex;flex-direction:column;gap:.04em;font-family:Roboto,Arial,sans-serif;font-weight:700;overflow:hidden}
+.lm-n{font-size:1.42em;line-height:1.1;white-space:nowrap}
+.lm-n.big{font-size:1.72em;line-height:1.05}.lm-n.small{font-size:1.12em;line-height:1.12}
+.lm-dt{font:700 1.28em/1.25 'DejaVu Sans',Verdana,sans-serif;letter-spacing:.02em;white-space:nowrap}
+.lm-init{font-size:.98em;line-height:1.3}
+.lm-blk{display:flex;flex-direction:column;align-items:flex-start;margin-top:.18em}
+.lm-blk b{background:#141414;color:#fff;font:1.5em/1.08 'Archivo Black','Arial Black',sans-serif;letter-spacing:.07em;padding:.05em .32em 0}
+.lm-blk i{font-style:normal;background:#141414;color:#fff;font:700 1.36em/1.12 'Roboto Condensed',Arial,sans-serif;padding:.02em .42em .04em;white-space:nowrap}
+.lm-low{display:flex;gap:.55em;align-items:flex-start;margin-top:.15em;flex:1;min-height:0}
+.lm-zone{width:4.1em;height:4.5em;flex:none;background:#FBE4E7;display:grid;place-items:center;color:#D0202E}
+.lm-zone span{font:3.2em/1 'LabelIcons'}
+.lm-wn{font:400 1.22em/1.1 'Roboto Condensed',Arial,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-top:.1em;max-width:9.2em}
+.lm-band{position:relative;display:grid}
+.lm-band::before{content:"";position:absolute;top:0;bottom:0;left:8%;border-left:.12em dashed #8E959C;z-index:1}
+.lm-band div{display:flex;align-items:center;justify-content:center;gap:2.6em;font:1.55em 'Archivo Black','Arial Black',sans-serif;letter-spacing:.08em;color:#fff}
+.lm-band.r3 div{font-size:2.2em;gap:1.4em}
+.lm-trs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:5em;background:#fff;border:1px solid #BFC5CC;border-radius:.9em;overflow:hidden}
+.lm-tr{display:flex;align-items:center;gap:.5em;padding:0 .9em;font:400 1.9em 'Roboto Condensed',Arial,sans-serif;white-space:nowrap;overflow:hidden}
+.lm-tr.c{justify-content:center}
+.lm-tr:nth-child(even){border-left:.08em dashed #9AA1A8}
+.lm-tr:nth-child(n+3){border-top:1px solid #C9CED4}
+.lm-tr i{font:normal 1.05em/1 'LabelIcons';color:#141414;flex:none}
+.lm-tr.d{flex-direction:column;align-items:flex-start;justify-content:center;gap:.12em;font:700 1em Roboto,Arial,sans-serif;padding:0 1em}
+.lm-tr.d i{font:700 1em Roboto,Arial,sans-serif;background:#141414;color:#fff;padding:.05em .45em}
+.lm-fit{display:inline-block;white-space:nowrap;transform-origin:0 50%}
+.lm-fb{flex:1 1 auto;min-width:0;display:block}
+.lm-tr.c .lm-fb{text-align:center}
+.lm-tr.d .lm-fb{align-self:stretch;flex:none}
+.lm-st{display:flex;flex-direction:column;align-items:flex-start;gap:.08em}
+.lm-tr.e{gap:.6em;font:700 1.4em/1.15 Roboto,Arial,sans-serif}
+.lm-tr.e i{font-size:1.5em}
+.lm-n.mid{font-size:1.3em;line-height:1.1}
+.lm-pill:disabled{opacity:.4;cursor:not-allowed}
+.lm-chk:has(input:disabled){opacity:.45;cursor:not-allowed}
+.lm-chip.ghost{border:1px dashed #9AA8B7;background:transparent;color:#4A5B6E}
+</style>
+
+<script>
+const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+// 7-color roll, top to bottom: [faded row, printed day color]
+const BAND7 = { MON: ['#FBE0D8', '#D9431F'], TUE: ['#E9F3E1', '#3E9B4F'], WED: ['#F3ECD6', '#B39228'], THU: ['#E6EEF8', '#2F6FC8'], FRI: ['#F1E7E1', '#7E5038'], SAT: ['#F3DEE1', '#8A1C2C'], SUN: ['#ECE6F7', '#5E3F86'] };
+const ORDER7 = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+// 3-color roll, top to bottom: blue, white (prints black), green.
+// Test prints show SUN in blue and THU in black. The rest of this day order is
+// a working assumption (days rotate blue, black, green from Sunday) to confirm.
+const ZONES3 = [['#E3EAF8', '#3F7DDB'], ['#F4F5F6', '#1E1E1E'], ['#E2EEE6', '#3E8E5E']];
+const zone3 = (d) => d.getDay() % 3;
+// Changes due within 2 days print on the 3-color roll; longer ones on the 7-color roll.
+const rollFor = (hours) => (hours <= 48 ? '3' : '7');
+
+// Icons are characters in the Vigilant label icon font (public/fonts/label-icons.woff2).
+const ICONS = [
+  ['D', 'Caution'], ['C', 'STOP'], ['P', 'Stop hand'], ['0', 'Biohazard'], ['!', 'Radiation'], ['#', 'Toxic'], ['$', 'Poison'],
+  ['O', 'Heart'], ['m', 'CENTRAL'], ['k', 'PICC'], ['i', 'PIV'], ['t', 'Heart'], ['u', 'Heart'], ['v', 'Heart'],
+  ['R', 'Lungs'], ['e', 'Lungs'], ['E', 'Kidney'], ['F', 'Urinary'], ['A', 'Stomach'], ['M', 'Throat'], ['G', 'Airway'], ['b', 'Airway'],
+  ['I', 'Brain'], ['S', 'Head'], ['s', 'Neuro'], ['N', 'Eye'], ['U', 'Breathing'], ['w', 'Nasal'], ['f', 'Leg'], ['j', 'Skeleton'], ['B', 'Spine'],
+  ['Y', 'Blood'], ['r', 'Blood pressure'], ['1', 'Bag 1'], ['2', 'Bag 2'], ['3', 'Bag'], ['4', 'Bag L'], ['5', 'Bag P'], ['6', 'Feeding'], ['l', 'Feeding'], ['x', 'IV line'], ['L', 'IV pole'],
+  ['n', 'Syringe'], ['o', 'No syringe'], ['h', 'Nerve block'], ['7', 'Short'], ['8', 'Med'], ['9', 'Long'], ['T', 'Medicine'], ['W', 'First aid'], ['X', 'Plus'], ['a', 'Plus minus'],
+  ['J', 'Heat'], ['Q', 'Temperature'], ['H', 'Fire'], ['%', 'Hand washing'], ['K', 'Soap'], ['q', 'Shower'], ['d', 'Suction'], ['g', 'Trash'], ['c', 'X-ray'],
+  ['p', 'Pediatric'], ['&', 'Medical'], 
+];
+const iconName = (ch) => (ICONS.find((i) => i[0] === ch) || [, 'No icon'])[1];
+
+const NOTE = 'This is a sample note';
+const NOTES = ['sedation', 'anticoagulant', 'antibiotic', '!PARALYTIC! must be ventilated', 'vesicant check MAR for admin instruct', 'Consider removal as early as possible'];
+const SAMPLES = [
+  { n1: 'NORepinephrine', n2: 'Levophed', hours: 96, icon: 'D', warn: NOTE },
+  { n1: 'Propofol', n2: 'Diprivan', hours: 12, icon: 'D', warn: NOTE },
+  { n1: 'Heparin', n2: 'Heparin', hours: 96, icon: 'D', warn: NOTE },
+  { n1: 'Cisatracurium', n2: '', hours: 96, icon: 'C', warn: NOTE },
+  { n1: 'Amiodarone', n2: '', hours: 96, icon: 'D', warn: NOTE },
+  { n1: 'Vancomycin', n2: 'Vancomycin', hours: 24, icon: '', warn: NOTE },
+  { n1: 'D5 1/2NS +KCL', n2: 'D5 0.45% NS +KCL', hours: 96, icon: '', warn: '' },
+];
+const TPL = [
+  [1, 'Drug label', 'Generic and brand names. The bar shows the day and time, and the note sits beside the icon.'],
+  [2, 'Dated small labels', 'The four small labels repeat the date and the change day, like Dressing and Breast Milk.'],
+  [3, 'Current Date/Time Only', 'Current Date & Time only, No expiration messages or color bar.'],
+];
+const S = { n1: '', n2: '', hours: 96, word: 'CHANGE', warn: '', icon: '', show: { date: true, init: true, block: true, band: true }, tpl: 1 };
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const p2 = (n) => String(n).padStart(2, '0');
+const md = (d) => `${p2(d.getMonth() + 1)}/${p2(d.getDate())}`;
+const hm = (d) => `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+const stamp = (d) => `${md(d)}/${String(d.getFullYear()).slice(2)} ${hm(d)}`;
+const due = (s) => new Date(s.getTime() + S.hours * 3600e3);
+const glyph = (ch) => (ch ? `<span aria-hidden="true">${esc(ch)}</span>` : '');
+
+// Long names are squeezed sideways to fit their box (see fitText).
+const fitSpan = (html) => `<span class="lm-fit">${html}</span>`;
+
+function band(d, t) {
+  const day = DAYS[d.getDay()];
+  const on = S.show.band && t !== 3;
+  const second = t === 1 || S.hours < 24 ? hm(d) : day;
+  const text = `<span>${day}</span><span>${second}</span>`;
+  if (t !== 3 && rollFor(S.hours) === '3') {
+    const z = zone3(d);
+    return '<div class="lm-band r3" style="grid-template-rows:repeat(3,1fr)">' + ZONES3.map(([faded, full], i) =>
+      i === z && on ? `<div style="background:${full}">${text}</div>` : `<div style="background:${faded}"></div>`).join('') + '</div>';
+  }
+  return '<div class="lm-band" style="grid-template-rows:repeat(7,1fr)">' + ORDER7.map((k) =>
+    k === day && on ? `<div style="background:${BAND7[k][1]}">${text}</div>` : `<div style="background:${BAND7[k][0]}"></div>`).join('') + '</div>';
+}
+function mainLabel(t, s) {
+  const d = due(s), w = S.warn.trim();
+  const a = esc(S.n1 || 'Label name'), b = esc(S.n2);
+  let L = t === 1 ? `<div class="lm-n">${fitSpan(a)}</div>${b ? `<div class="lm-n">${fitSpan(b)}</div>` : ''}`
+    : t === 3 ? `<div class="lm-n big">${fitSpan(a)}</div>${b ? `<div class="lm-n mid">${fitSpan(b)}</div>` : ''}`
+    : `<div class="lm-n big">${fitSpan(a)}</div>${b ? `<div class="lm-n small">${fitSpan(b)}</div>` : ''}`;
+  if (S.show.date) L += `<div class="lm-dt">${stamp(s)}</div>`;
+  if (S.show.init) L += '<div class="lm-init">INIT:________</div>';
+  if (S.show.block && t !== 3) L += `<div class="lm-blk"><b>${S.word}</b><i>${DAYS[d.getDay()]} ${md(d)}${S.hours <= 24 ? ' ' + hm(d) : ''}</i></div>`;
+  L += `<div class="lm-low"><div class="lm-zone">${glyph(S.icon)}</div>${w ? `<div class="lm-wn">${esc(w)}</div>` : ''}</div>`;
+  return `<div class="lm-lab"><div class="lm-left">${L}</div>${band(d, t)}</div>`;
+}
+function smallLabels(t, s) {
+  const d = due(s), a = esc(S.n1 || 'Label name'), b = esc(S.n2 || S.n1 || 'Label name');
+  const ic = S.icon ? `<i aria-hidden="true">${esc(S.icon)}</i>` : '';
+  const cell = (n) => {
+    if (t === 2) return `<div class="lm-tr d"><span class="lm-fb">${fitSpan(n + ' ' + stamp(s))}</span><i>${S.word === 'CHANGE' ? 'Change' : 'Expires'} ${DAYS[d.getDay()]} ${md(d)}</i></div>`;
+    if (t === 3) return `<div class="lm-tr e">${ic}<span class="lm-fb lm-st">${fitSpan(n)}${fitSpan(stamp(s))}</span></div>`;
+    return ic ? `<div class="lm-tr">${ic}<span class="lm-fb">${fitSpan(n)}</span></div>` : `<div class="lm-tr c"><span class="lm-fb">${fitSpan(n)}</span></div>`;
+  };
+  return `<div class="lm-trs">${cell(a)}${cell(b)}${cell(a)}${cell(b)}</div>`;
+}
+const labelSet = (t, s) => `<div class="lm-set">${mainLabel(t, s)}${smallLabels(t, s)}</div>`;
+
+const $ = (id) => document.getElementById(id);
+function fit() {
+  document.querySelectorAll('.lm-z').forEach((z) => {
+    const p = z.parentElement, cs = getComputedStyle(p);
+    const w = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    z.style.zoom = String(Math.max(0.2, w / 720));
+  });
+}
+function fitText() {
+  document.querySelectorAll('.lm-fit').forEach((el) => {
+    el.style.transform = '';
+    const w = el.offsetWidth, room = el.parentElement.clientWidth;
+    if (w > room && room > 0) el.style.transform = `scaleX(${(room / w).toFixed(4)})`;
+  });
+}
+function summary() {
+  const now = S.tpl === 3;
+  const shown = Object.entries(S.show).filter((e) => e[1] && !(now && (e[0] === 'block' || e[0] === 'band')))
+    .map((e) => ({ date: 'date', init: 'INIT', block: 'change block', band: 'color bar' })[e[0]]).join(', ');
+  return [['Roll', `${now ? '7' : rollFor(S.hours)}-color`], ['Label', [S.n1, S.n2].filter(Boolean).join(' / ')], ['Layout', `${S.tpl}. ${TPL[S.tpl - 1][1]}`],
+    ['Change time', now ? 'None (current date & time only)' : `${S.hours === 168 ? '1 week (168 hr)' : S.hours + ' hr'}, says ${S.word}`],
+    ['Icon', iconName(S.icon)], ['Note', S.warn], ['Printed', shown]];
+}
+function render() {
+  const s = new Date(), d = due(s), now = S.tpl === 3, roll = now ? '7' : rollFor(S.hours);
+  $('lm-start').textContent = `${stamp(s)} (now)`;
+  $('lm-due').textContent = now ? 'None on this layout' : `${DAYS[d.getDay()]} ${stamp(d)}, ${S.hours} hr later`;
+  $('lm-roll').textContent = now ? '7-color (no day color bar printed)' : roll === '3' ? '3-color (due within 2 days)' : '7-color (due in more than 2 days)';
+  for (const [k, max] of [['n1', 0], ['n2', 0], ['warn', 54]]) {
+    const c = $('lm-c-' + k), n = $('lm-' + k).value.length;
+    c.textContent = max ? `${n}/${max}` : n > 18 ? `${n} characters, text narrows to fit` : `${n} characters`;
+    c.classList.toggle('max', !!max && n >= max);
+  }
+  $('lm-big').innerHTML = `<div class="lm-z">${labelSet(S.tpl, s)}</div>`;
+  $('lm-cap').textContent = `${roll}-color roll · Layout ${S.tpl}: ${TPL[S.tpl - 1][1]}`;
+  $('lm-tgrid').innerHTML = TPL.map(([n, t, x]) => `<button type="button" class="lm-tcard" data-t="${n}" aria-pressed="${S.tpl === n}"><div class="lm-mini"><div class="lm-z">${labelSet(n, s)}</div></div><b>${n}. ${t}</b><span>${x}</span></button>`).join('');
+  $('lm-icon-name').textContent = `(${iconName(S.icon)})`;
+  document.querySelectorAll('#lm-icons .lm-icon').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ch === S.icon)));
+  const rows = summary();
+  $('lm-sent').innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v || '—')}</dd>`).join('');
+  document.querySelectorAll('#lm-form [data-group]').forEach((g) => g.querySelectorAll('.lm-pill').forEach((b) =>
+    b.setAttribute('aria-pressed', String(String(S[g.dataset.group]) === b.dataset.v))));
+  fitText();
+  // Layout 3 has no change time, change block or color bar.
+  document.querySelectorAll('#lm-form [data-group] .lm-pill, #lm-form [data-show=block], #lm-form [data-show=band]').forEach((el) => { el.disabled = now; });
+  $('lm-hrs-note').hidden = !now;
+  fit();
+}
+function load(x) {
+  Object.assign(S, x);
+  $('lm-n1').value = S.n1; $('lm-n2').value = S.n2; $('lm-warn').value = S.warn;
+  render();
+}
+
+$('lm-icons').innerHTML = '<button type="button" class="lm-icon none" role="radio" data-ch="" title="No icon" aria-label="No icon">None</button>'
+  + ICONS.map(([ch, name]) => `<button type="button" class="lm-icon" role="radio" data-ch="${esc(ch)}" title="${esc(name)}" aria-label="${esc(name)}">${esc(ch)}</button>`).join('');
+$('lm-warn-chips').innerHTML = NOTES.map((n) => `<button type="button" class="lm-chip ghost" data-note>${esc(n)}</button>`).join('');
+$('lm-samples').innerHTML = SAMPLES.map((x, i) => `<button type="button" class="lm-chip" data-i="${i}">${esc(x.n1)}</button>`).join('');
+
+$('lm-form').addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.id === 'lm-n1') S.n1 = el.value;
+  if (el.id === 'lm-n2') S.n2 = el.value;
+  if (el.id === 'lm-warn') S.warn = el.value;
+  if (el.dataset.show) S.show[el.dataset.show] = el.checked;
+  render();
+});
+$('lm-form').addEventListener('submit', (e) => e.preventDefault());
+$('lm-form').addEventListener('click', (e) => {
+  const pill = e.target.closest('.lm-pill');
+  if (pill) { const g = pill.parentElement.dataset.group; S[g] = g === 'hours' ? +pill.dataset.v : pill.dataset.v; render(); return; }
+  const ic = e.target.closest('.lm-icon');
+  if (ic) { S.icon = ic.dataset.ch; render(); return; }
+  const note = e.target.closest('[data-note]');
+  if (note) { S.warn = note.textContent; $('lm-warn').value = S.warn; render(); return; }
+  const sample = e.target.closest('[data-i]');
+  if (sample) load(SAMPLES[+sample.dataset.i]);
+});
+$('lm-tgrid').addEventListener('click', (e) => {
+  const c = e.target.closest('.lm-tcard');
+  if (c) { S.tpl = +c.dataset.t; render(); }
+});
+// While the label maker is being tested, labels are emailed instead of sent through a form.
+const MAIL_TO = 'rodriguez@vigilantsoftware.io';
+$('lm-mail').addEventListener('click', () => {
+  const lines = summary().map(([k, v]) => `${k}: ${v || '-'}`);
+  const wish = $('lm-wish').value.trim();
+  const body = `My label from the Vigilant label maker:\n\n${lines.join('\n')}\n\nAnything I'd like added:\n${wish || '-'}\n`;
+  const subject = `Label maker: ${S.n1 || 'my label'}`;
+  location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+new ResizeObserver(fit).observe(document.body);
+setInterval(render, 30000);
+if (document.fonts) document.fonts.load("1em 'LabelIcons'").then(render);
+load(SAMPLES[0]);
+</script>

@@ -41,6 +41,7 @@ export const routes = {
   support: '/support/',
   contact: '/contact-us/',
   demo: '/schedule-a-demo/',
+  labelMaker: '/label-maker/',
   trial: '/trial/',
   trialNurse: '/trial/nurse/',
   ivRules: '/iv-rules-form/',
