@@ -1,8 +1,8 @@
 ---
 // Label maker: a visitor builds a sample IV Verify label and sees it update live.
 // Everything runs in the browser. Nothing is printed and nothing is saved.
-// The send form uses data-form like the site's other forms, so it shows
-// the "not connected yet" message until the forms get a back end.
+// While the label maker is being tested, "Email my label" opens the visitor's
+// email app with their label details, addressed to the person testing it.
 import '@fontsource/roboto/latin-700.css';
 import '@fontsource/roboto-condensed/latin-400.css';
 import '@fontsource/roboto-condensed/latin-700.css';
@@ -86,17 +86,15 @@ import DemoCta from '../../components/DemoCta.astro';
 <section id="send" style="background: #ffffff; border-top: 1px solid #DDE4EC">
 <div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 8px">
 <h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(24px, 2.8vw, 32px)">Like your label? Send it to us</h2>
-<p style="margin: 0; font-size: 16px; color: #4A5B6E; max-width: 720px">We'll get your label and the choices you made. Tell us what you'd want added, too.</p>
+<p style="margin: 0; font-size: 16px; color: #4A5B6E; max-width: 720px">Send us your label and the choices you made. Tell us what you'd want added, too.</p>
+<p class="lm-sim" style="max-width: 720px">We're still testing the label maker. For now, labels are sent to <a href="mailto:rodriguez@vigilantsoftware.io">rodriguez@vigilantsoftware.io</a>.</p>
 <div class="lm-send">
-<form data-form="label-maker" method="post" id="lm-send" style="background: #F7F9FB; border: 1px solid #DDE4EC; border-radius: 16px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 18px"><label class="fld">Name <small>(required)</small><input name="name" type="text" required autocomplete="name"></label><label class="fld">Work email <small>(required)</small><input name="email" type="email" required autocomplete="email"></label></div>
-<label class="fld">Hospital or unit<input name="organization" type="text" autocomplete="organization"></label>
-<label class="fld">Anything you'd like added that the label maker doesn't have?<textarea name="wishlist" placeholder="For example: an icon you don't see, another change time, your unit's own wording, a layout you use, a different roll"></textarea></label>
-<input type="hidden" name="label" id="lm-payload">
-<label class="opt" style="align-items: flex-start"><input type="checkbox" name="consent" required style="margin-top: 2px"><span>Vigilant may contact me about this label. [CONSENT WORDING AND PRIVACY POLICY LINK]</span></label>
-<p style="margin: 0; font-size: 13px; color: #4A5B6E">Please check that nothing on your label names a patient.</p>
-<button type="submit" style="align-self: flex-start; background: #026CB5; color: #ffffff; border: none; font: 700 16px 'Open Sans', sans-serif; padding: 15px 28px; border-radius: 8px; cursor: pointer; min-height: 48px">Send my label</button>
-</form>
+<div id="lm-send" style="background: #F7F9FB; border: 1px solid #DDE4EC; border-radius: 16px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 18px">
+<label class="fld">Anything you'd like added that the label maker doesn't have?<textarea id="lm-wish" placeholder="For example: an icon you don't see, another change time, your unit's own wording, a layout you use, a different roll"></textarea></label>
+<p style="margin: 0; font-size: 13px; color: #4A5B6E">This opens your email app with your label details filled in. Please check that nothing on your label names a patient.</p>
+<button type="button" id="lm-mail" style="align-self: flex-start; background: #026CB5; color: #ffffff; border: none; font: 700 16px 'Open Sans', sans-serif; padding: 15px 28px; border-radius: 8px; cursor: pointer; min-height: 48px">Email my label</button>
+<p style="margin: 0; font-size: 13px; color: #4A5B6E">Email app didn't open? Send the details under "What gets sent with your label" to rodriguez@vigilantsoftware.io.</p>
+</div>
 <details class="lm-sent"><summary>What gets sent with your label</summary><dl id="lm-sent"></dl></details>
 </div>
 </div>
@@ -327,7 +325,6 @@ function render() {
   document.querySelectorAll('#lm-icons .lm-icon').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.ch === S.icon)));
   const rows = summary();
   $('lm-sent').innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v || '—')}</dd>`).join('');
-  $('lm-payload').value = JSON.stringify(Object.fromEntries(rows));
   document.querySelectorAll('#lm-form [data-group]').forEach((g) => g.querySelectorAll('.lm-pill').forEach((b) =>
     b.setAttribute('aria-pressed', String(String(S[g.dataset.group]) === b.dataset.v))));
   fitText();
@@ -369,6 +366,15 @@ $('lm-form').addEventListener('click', (e) => {
 $('lm-tgrid').addEventListener('click', (e) => {
   const c = e.target.closest('.lm-tcard');
   if (c) { S.tpl = +c.dataset.t; render(); }
+});
+// While the label maker is being tested, labels are emailed instead of sent through a form.
+const MAIL_TO = 'rodriguez@vigilantsoftware.io';
+$('lm-mail').addEventListener('click', () => {
+  const lines = summary().map(([k, v]) => `${k}: ${v || '-'}`);
+  const wish = $('lm-wish').value.trim();
+  const body = `My label from the Vigilant label maker:\n\n${lines.join('\n')}\n\nAnything I'd like added:\n${wish || '-'}\n`;
+  const subject = `Label maker: ${S.n1 || 'my label'}`;
+  location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 new ResizeObserver(fit).observe(document.body);
 setInterval(render, 30000);
