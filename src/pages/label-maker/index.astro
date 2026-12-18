@@ -34,10 +34,10 @@ import DemoCta from '../../components/DemoCta.astro';
     <div class="lm-chips" id="lm-samples"></div></div>
 
   <div class="lm-f"><div class="lm-row"><label for="lm-n1">First line <span class="lm-note">(generic name or item)</span></label><span class="lm-cnt" id="lm-c-n1"></span></div>
-    <input type="text" id="lm-n1" maxlength="18"></div>
+    <input type="text" id="lm-n1"></div>
 
   <div class="lm-f"><div class="lm-row"><label for="lm-n2">Second line <span class="lm-note">(brand name, optional)</span></label><span class="lm-cnt" id="lm-c-n2"></span></div>
-    <input type="text" id="lm-n2" maxlength="18"></div>
+    <input type="text" id="lm-n2"></div>
 
   <div class="lm-f"><span class="lm-lbl">Change time</span>
     <div class="lm-pills" data-group="hours">
@@ -46,11 +46,13 @@ import DemoCta from '../../components/DemoCta.astro';
       <button type="button" class="lm-pill" data-v="48">48 hr</button>
       <button type="button" class="lm-pill" data-v="72">72 hr</button>
       <button type="button" class="lm-pill" data-v="96">96 hr</button>
+      <button type="button" class="lm-pill" data-v="168">1 week</button>
     </div>
     <div class="lm-pills" data-group="word">
       <button type="button" class="lm-pill" data-v="CHANGE">Says CHANGE</button>
       <button type="button" class="lm-pill" data-v="EXPIRES">Says EXPIRES</button>
     </div>
+    <p class="lm-note" id="lm-hrs-note" style="margin: 0" hidden>Layout 3 prints the current date and time only, so change time doesn't apply.</p>
     <div class="lm-calc" aria-live="polite"><span>Printed</span><b id="lm-start"></b><span>Due</span><b id="lm-due"></b><span>Roll</span><b id="lm-roll"></b></div>
   </div>
 
@@ -180,6 +182,16 @@ import DemoCta from '../../components/DemoCta.astro';
 .lm-tr i{font:normal 1.05em/1 'LabelIcons';color:#141414;flex:none}
 .lm-tr.d{flex-direction:column;align-items:flex-start;justify-content:center;gap:.12em;font:700 1em Roboto,Arial,sans-serif;padding:0 1em}
 .lm-tr.d i{font:700 1em Roboto,Arial,sans-serif;background:#141414;color:#fff;padding:.05em .45em}
+.lm-fit{display:inline-block;white-space:nowrap;transform-origin:0 50%}
+.lm-fb{flex:1 1 auto;min-width:0;display:block}
+.lm-tr.c .lm-fb{text-align:center}
+.lm-tr.d .lm-fb{align-self:stretch;flex:none}
+.lm-st{display:flex;flex-direction:column;align-items:flex-start;gap:.08em}
+.lm-tr.e{gap:.6em;font:700 1.4em/1.15 Roboto,Arial,sans-serif}
+.lm-tr.e i{font-size:1.5em}
+.lm-n.mid{font-size:1.3em;line-height:1.1}
+.lm-pill:disabled{opacity:.4;cursor:not-allowed}
+.lm-chk:has(input:disabled){opacity:.45;cursor:not-allowed}
 .lm-chip.ghost{border:1px dashed #9AA8B7;background:transparent;color:#4A5B6E}
 </style>
 
@@ -222,8 +234,8 @@ const SAMPLES = [
 ];
 const TPL = [
   [1, 'Drug label', 'Generic and brand names. The bar shows the day and time, and the note sits beside the icon.'],
-  [2, 'Line or tubing label', 'One large name, like PICC Line or Art Line.'],
-  [3, 'Dated small labels', 'The four small labels repeat the date and the change day, like Dressing and Breast Milk.'],
+  [2, 'Dated small labels', 'The four small labels repeat the date and the change day, like Dressing and Breast Milk.'],
+  [3, 'Current Date/Time Only', 'Current Date & Time only, No expiration messages or color bar.'],
 ];
 const S = { n1: '', n2: '', hours: 96, word: 'CHANGE', warn: '', icon: '', show: { date: true, init: true, block: true, band: true }, tpl: 1 };
 
@@ -235,34 +247,41 @@ const stamp = (d) => `${md(d)}/${String(d.getFullYear()).slice(2)} ${hm(d)}`;
 const due = (s) => new Date(s.getTime() + S.hours * 3600e3);
 const glyph = (ch) => (ch ? `<span aria-hidden="true">${esc(ch)}</span>` : '');
 
+// Long names are squeezed sideways to fit their box (see fitText).
+const fitSpan = (html) => `<span class="lm-fit">${html}</span>`;
+
 function band(d, t) {
   const day = DAYS[d.getDay()];
+  const on = S.show.band && t !== 3;
   const second = t === 1 || S.hours < 24 ? hm(d) : day;
   const text = `<span>${day}</span><span>${second}</span>`;
-  if (rollFor(S.hours) === '3') {
+  if (t !== 3 && rollFor(S.hours) === '3') {
     const z = zone3(d);
     return '<div class="lm-band r3" style="grid-template-rows:repeat(3,1fr)">' + ZONES3.map(([faded, full], i) =>
-      i === z && S.show.band ? `<div style="background:${full}">${text}</div>` : `<div style="background:${faded}"></div>`).join('') + '</div>';
+      i === z && on ? `<div style="background:${full}">${text}</div>` : `<div style="background:${faded}"></div>`).join('') + '</div>';
   }
   return '<div class="lm-band" style="grid-template-rows:repeat(7,1fr)">' + ORDER7.map((k) =>
-    k === day && S.show.band ? `<div style="background:${BAND7[k][1]}">${text}</div>` : `<div style="background:${BAND7[k][0]}"></div>`).join('') + '</div>';
+    k === day && on ? `<div style="background:${BAND7[k][1]}">${text}</div>` : `<div style="background:${BAND7[k][0]}"></div>`).join('') + '</div>';
 }
 function mainLabel(t, s) {
   const d = due(s), w = S.warn.trim();
   const a = esc(S.n1 || 'Label name'), b = esc(S.n2);
-  let L = t === 1 ? `<div class="lm-n">${a}</div>${b ? `<div class="lm-n">${b}</div>` : ''}`
-    : `<div class="lm-n big">${a}</div>${b ? `<div class="lm-n small">${b}</div>` : ''}`;
+  let L = t === 1 ? `<div class="lm-n">${fitSpan(a)}</div>${b ? `<div class="lm-n">${fitSpan(b)}</div>` : ''}`
+    : t === 3 ? `<div class="lm-n big">${fitSpan(a)}</div>${b ? `<div class="lm-n mid">${fitSpan(b)}</div>` : ''}`
+    : `<div class="lm-n big">${fitSpan(a)}</div>${b ? `<div class="lm-n small">${fitSpan(b)}</div>` : ''}`;
   if (S.show.date) L += `<div class="lm-dt">${stamp(s)}</div>`;
   if (S.show.init) L += '<div class="lm-init">INIT:________</div>';
-  if (S.show.block) L += `<div class="lm-blk"><b>${S.word}</b><i>${DAYS[d.getDay()]} ${md(d)}${S.hours <= 24 ? ' ' + hm(d) : ''}</i></div>`;
+  if (S.show.block && t !== 3) L += `<div class="lm-blk"><b>${S.word}</b><i>${DAYS[d.getDay()]} ${md(d)}${S.hours <= 24 ? ' ' + hm(d) : ''}</i></div>`;
   L += `<div class="lm-low"><div class="lm-zone">${glyph(S.icon)}</div>${w ? `<div class="lm-wn">${esc(w)}</div>` : ''}</div>`;
   return `<div class="lm-lab"><div class="lm-left">${L}</div>${band(d, t)}</div>`;
 }
 function smallLabels(t, s) {
   const d = due(s), a = esc(S.n1 || 'Label name'), b = esc(S.n2 || S.n1 || 'Label name');
+  const ic = S.icon ? `<i aria-hidden="true">${esc(S.icon)}</i>` : '';
   const cell = (n) => {
-    if (t === 3) return `<div class="lm-tr d"><span>${n} ${stamp(s)}</span><i>${S.word === 'CHANGE' ? 'Change' : 'Expires'} ${DAYS[d.getDay()]} ${md(d)}</i></div>`;
-    return S.icon ? `<div class="lm-tr"><i aria-hidden="true">${esc(S.icon)}</i><span>${n}</span></div>` : `<div class="lm-tr c"><span>${n}</span></div>`;
+    if (t === 2) return `<div class="lm-tr d"><span class="lm-fb">${fitSpan(n + ' ' + stamp(s))}</span><i>${S.word === 'CHANGE' ? 'Change' : 'Expires'} ${DAYS[d.getDay()]} ${md(d)}</i></div>`;
+    if (t === 3) return `<div class="lm-tr e">${ic}<span class="lm-fb lm-st">${fitSpan(n)}${fitSpan(stamp(s))}</span></div>`;
+    return ic ? `<div class="lm-tr">${ic}<span class="lm-fb">${fitSpan(n)}</span></div>` : `<div class="lm-tr c"><span class="lm-fb">${fitSpan(n)}</span></div>`;
   };
   return `<div class="lm-trs">${cell(a)}${cell(b)}${cell(a)}${cell(b)}</div>`;
 }
@@ -276,20 +295,30 @@ function fit() {
     z.style.zoom = String(Math.max(0.2, w / 720));
   });
 }
+function fitText() {
+  document.querySelectorAll('.lm-fit').forEach((el) => {
+    el.style.transform = '';
+    const w = el.offsetWidth, room = el.parentElement.clientWidth;
+    if (w > room && room > 0) el.style.transform = `scaleX(${(room / w).toFixed(4)})`;
+  });
+}
 function summary() {
-  const shown = Object.entries(S.show).filter((e) => e[1]).map((e) => ({ date: 'date', init: 'INIT', block: 'change block', band: 'color bar' })[e[0]]).join(', ');
-  return [['Roll', `${rollFor(S.hours)}-color`], ['Label', [S.n1, S.n2].filter(Boolean).join(' / ')], ['Layout', `${S.tpl}. ${TPL[S.tpl - 1][1]}`],
-    ['Change time', `${S.hours} hr, says ${S.word}`], ['Icon', iconName(S.icon)], ['Note', S.warn], ['Printed', shown]];
+  const now = S.tpl === 3;
+  const shown = Object.entries(S.show).filter((e) => e[1] && !(now && (e[0] === 'block' || e[0] === 'band')))
+    .map((e) => ({ date: 'date', init: 'INIT', block: 'change block', band: 'color bar' })[e[0]]).join(', ');
+  return [['Roll', `${now ? '7' : rollFor(S.hours)}-color`], ['Label', [S.n1, S.n2].filter(Boolean).join(' / ')], ['Layout', `${S.tpl}. ${TPL[S.tpl - 1][1]}`],
+    ['Change time', now ? 'None (current date & time only)' : `${S.hours === 168 ? '1 week (168 hr)' : S.hours + ' hr'}, says ${S.word}`],
+    ['Icon', iconName(S.icon)], ['Note', S.warn], ['Printed', shown]];
 }
 function render() {
-  const s = new Date(), d = due(s), roll = rollFor(S.hours);
+  const s = new Date(), d = due(s), now = S.tpl === 3, roll = now ? '7' : rollFor(S.hours);
   $('lm-start').textContent = `${stamp(s)} (now)`;
-  $('lm-due').textContent = `${DAYS[d.getDay()]} ${stamp(d)}, ${S.hours} hr later`;
-  $('lm-roll').textContent = roll === '3' ? '3-color (due within 2 days)' : '7-color (due in more than 2 days)';
-  for (const [k, max] of [['n1', 18], ['n2', 18], ['warn', 54]]) {
+  $('lm-due').textContent = now ? 'None on this layout' : `${DAYS[d.getDay()]} ${stamp(d)}, ${S.hours} hr later`;
+  $('lm-roll').textContent = now ? '7-color (no day color bar printed)' : roll === '3' ? '3-color (due within 2 days)' : '7-color (due in more than 2 days)';
+  for (const [k, max] of [['n1', 0], ['n2', 0], ['warn', 54]]) {
     const c = $('lm-c-' + k), n = $('lm-' + k).value.length;
-    c.textContent = `${n}/${max}`;
-    c.classList.toggle('max', n >= max);
+    c.textContent = max ? `${n}/${max}` : n > 18 ? `${n} characters, text narrows to fit` : `${n} characters`;
+    c.classList.toggle('max', !!max && n >= max);
   }
   $('lm-big').innerHTML = `<div class="lm-z">${labelSet(S.tpl, s)}</div>`;
   $('lm-cap').textContent = `${roll}-color roll · Layout ${S.tpl}: ${TPL[S.tpl - 1][1]}`;
@@ -301,6 +330,10 @@ function render() {
   $('lm-payload').value = JSON.stringify(Object.fromEntries(rows));
   document.querySelectorAll('#lm-form [data-group]').forEach((g) => g.querySelectorAll('.lm-pill').forEach((b) =>
     b.setAttribute('aria-pressed', String(String(S[g.dataset.group]) === b.dataset.v))));
+  fitText();
+  // Layout 3 has no change time, change block or color bar.
+  document.querySelectorAll('#lm-form [data-group] .lm-pill, #lm-form [data-show=block], #lm-form [data-show=band]').forEach((el) => { el.disabled = now; });
+  $('lm-hrs-note').hidden = !now;
   fit();
 }
 function load(x) {
