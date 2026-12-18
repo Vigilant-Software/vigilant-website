@@ -13,6 +13,10 @@
 /our-solutions/intensive-care-units-2 /our-solutions/intensive-care-units/ 301
 /our-solutions/intensive-care-units-2/ /our-solutions/intensive-care-units/ 301
 
+# The Trial Manager page was folded into the IV Rules Form
+/trial/manager /iv-rules-form/ 301
+/trial/manager/ /iv-rules-form/ 301
+
 # IV Rules Form had three addresses
 /trial/iv-rules /iv-rules-form/ 301
 /trial/iv-rules/ /iv-rules-form/ 301
@@ -44,3 +48,13 @@
 /template-gallery/ /clinician-resources/ 302
 /careers /about-us/ 302
 /careers/ /about-us/ 302
+
+# The OR service terms had two identical pages; one address remains
+/verify-or-service-terms-and-conditions /verify-or-service-terms/ 301
+/verify-or-service-terms-and-conditions/ /verify-or-service-terms/ 301
+
+# Files still hosted on the old WordPress server. After launch, vigilantsoftware.io points at
+# this site, so these paths are sent to old.vigilantsoftware.io (a DNS record for the
+# WordPress server). Temporary (302) until the files move to their new home.
+/wp-content/* https://old.vigilantsoftware.io/wp-content/:splat 302
+/training/* https://old.vigilantsoftware.io/training/:splat 302

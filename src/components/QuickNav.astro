@@ -1,0 +1,86 @@
+---
+// A "jump to" bar that slides up from the bottom once a visitor scrolls past the
+// top of the page: on the home page it goes to each solution, on solution pages
+// to the sibling units or to sections of the page.
+import { units, unitHref } from '../data/site.js';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const IV = '/our-solutions/intensive-care-units/';
+const OR = '/our-solutions/anesthesia-syringe-labels/';
+const ED = '/our-solutions/ed-pacu-and-med-surg/';
+let title = '';
+let links: { label: string; href: string; current?: boolean; alt?: boolean }[] = [];
+if (path === '/') {
+  title = 'Go to';
+  links = [
+    { label: 'IV Verify', href: IV },
+    { label: 'OR Verify', href: OR },
+    { label: 'ED, PACU and Med-Surg', href: ED },
+  ];
+} else if (path.startsWith(IV)) {
+  title = 'IV Verify units';
+  links = [
+    { label: 'IV Verify overview', href: IV, current: path === IV },
+    ...units.map((u) => ({ label: u.name, href: unitHref(u.slug), current: path === unitHref(u.slug) })),
+  ];
+} else if (path === OR) {
+  title = 'On this page';
+  links = [
+    { label: 'Print a case', href: '#print-a-case' },
+    { label: 'How it works', href: '#how' },
+    { label: 'Case sets', href: '#cases' },
+    { label: 'Resources', href: '#resources' },
+    { label: 'FAQ', href: '#faq' },
+    { label: 'Go to IV Verify', href: IV, alt: true },
+    { label: 'Go to ED, PACU and Med-Surg', href: ED, alt: true },
+  ];
+} else if (path === ED) {
+  title = 'On this page';
+  links = [
+    { label: 'How it works', href: '#how' },
+    { label: 'Resources', href: '#resources' },
+    { label: 'FAQ', href: '#faq' },
+    { label: 'Go to IV Verify', href: IV, alt: true },
+    { label: 'Go to OR Verify', href: OR, alt: true },
+  ];
+}
+---
+{links.length > 0 && (
+<nav class="qnav" aria-label="Jump to">
+  <div class="qnav__in">
+    <span class="qnav__t">{title}</span>
+    <div class="qnav__links">
+      {links.map((l) => <a class:list={['qnav__a', { 'qnav__a--alt': l.alt }]} href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+    </div>
+    <button type="button" class="qnav__top" aria-label="Back to top">&uarr;</button>
+  </div>
+</nav>
+)}
+<style is:global>
+.qnav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#E9EDF1;border-top:1px solid #D3DAE2;transform:translateY(110%);transition:transform .25s ease;box-shadow:0 -8px 24px -14px rgba(11,37,64,.35)}
+.qnav.is-on{transform:none}
+.qnav__in{max-width:1160px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px}
+.qnav__t{color:#44505C;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.qnav__links{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.qnav__links::-webkit-scrollbar{display:none}
+.qnav__a{flex:none;background:#72A93D;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:transform .15s,background .15s}
+.qnav__a:hover{transform:scale(1.04);background:#5E9130}
+.qnav__a[aria-current=page]{background:#013F6B;color:#fff}
+.qnav__a--alt{background:#fff;color:#4E7F22;box-shadow:inset 0 0 0 1.5px #72A93D}
+.qnav__a--alt:hover{background:#F1F7EA}
+.qnav__top{flex:none;border:none;background:#fff;cursor:pointer;font-family:inherit;color:#013F6B;text-decoration:none;font-weight:700;font-size:18px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #C5CCD6}
+body.has-qnav .site-footer{padding-bottom:72px}
+@media (max-width:640px){.qnav__t{display:none}.qnav__in{padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){.qnav,.qnav__a{transition:none}}
+</style>
+<script>
+const q = document.querySelector('.qnav');
+if (q) {
+  document.body.classList.add('has-qnav');
+  const onScroll = () => q.classList.toggle('is-on', window.scrollY > 500);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const cur = q.querySelector('[aria-current=page]');
+  if (cur && cur.offsetLeft + cur.offsetWidth > cur.parentElement.clientWidth) { const box = cur.parentElement; box.scrollLeft = cur.offsetLeft - box.clientWidth / 2 + cur.clientWidth / 2; }
+  q.querySelector('.qnav__top').addEventListener('click', () => scrollTo({ top: 0 }));
+}
+</script>

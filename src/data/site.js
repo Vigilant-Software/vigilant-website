@@ -9,14 +9,18 @@ export const site = {
   // and robots.txt blocks crawling. Set to true only when the site replaces the
   // WordPress site. The build refuses to run with launched: true while any
   // [PLACEHOLDER] is still visible on a page.
-  launched: false,
+  launched: true,
+
+  // Google Analytics 4 measurement ID (starts with "G-"). Leave empty to turn
+  // analytics off. It only loads on the live domain, never on preview addresses.
+  googleAnalyticsId: 'G-HZNW12FWGJ',
 
   address: '6301 Gaston Ave, Dallas, TX 75214',
-  phone: '[ONE PHONE NUMBER]',
-  trademarkOwner: '[VIGILANT LEGAL ENTITY NAME]',
+  phone: '214-843-0805',
+  trademarkOwner: 'Vigilant Labels, Inc.',
   salesEmail: 'sales@vigilantsoftware.io',
   supportEmail: 'support@vigilantsoftware.io',
-  video: 'https://www.youtube.com/watch?v=VhBl3dHT5SY',
+  video: '/videos/scan-and-print.mp4',
   social: [
     'https://www.linkedin.com/company/vigilantsoftware/',
     'https://www.facebook.com/VigilantVerify214/',
@@ -40,7 +44,6 @@ export const routes = {
   labelMaker: '/label-maker/',
   trial: '/trial/',
   trialNurse: '/trial/nurse/',
-  trialManager: '/trial/manager/',
   ivRules: '/iv-rules-form/',
   blog: '/blogs/',
   privacy: '/privacy-policy/',
@@ -49,14 +52,52 @@ export const routes = {
   orTerms: '/verify-or-service-terms/',
 };
 
-export const nav = [
-  { label: 'IV Verify', href: routes.ivVerify },
-  { label: 'OR Verify', href: routes.orVerify },
-  { label: 'ED / PACU / Med-Surg', href: routes.ed },
-  { label: 'By unit', href: '/#units' },
-  { label: 'Resources', href: routes.resources },
-  { label: 'Support', href: routes.support },
-];
+// The main menu. Solutions opens a wide panel with one column per product.
+// Resources and Support open short dropdowns.
+export const menu = {
+  solutions: [
+    {
+      title: 'IV Verify',
+      links: [{ label: 'Overview', href: routes.ivVerify, note: 'IV line labels for ICU drips, with tubing change dates' }],
+      sections: [
+        { label: 'By unit', units: true, links: [] },
+      ],
+    },
+    {
+      title: 'OR Verify',
+      links: [{ label: 'Overview', href: routes.orVerify, note: 'Syringe labels for anesthesia, with a barcode for the EHR' }],
+      sections: [
+        { label: 'By facility type', links: [
+          { label: 'Ambulatory surgery center (ASC)', href: routes.orVerify },
+          { label: 'Critical access hospital', href: routes.orVerify },
+          { label: 'Academic medical center', href: routes.orVerify },
+          { label: 'Acute care hospital', href: routes.orVerify },
+        ] },
+      ],
+    },
+    {
+      title: 'ED and PACU',
+      links: [
+        { label: 'Emergency department', href: routes.ed },
+        { label: 'PACU', href: routes.ed },
+      ],
+    },
+  ],
+  getStarted: [
+    { label: 'Start a free 30-day trial', href: routes.trial },
+    { label: 'Schedule a demo', href: routes.demo },
+  ],
+  resources: [
+    { label: 'Product information', href: routes.resources, note: 'Brochures, specs and videos' },
+    { label: 'Clinician resources', href: routes.clinicianResources, note: 'Training decks, quick guides, cleaning steps' },
+    { label: 'Blog', href: routes.blog },
+  ],
+  support: [
+    { label: 'Technical support', href: routes.support },
+    { label: 'IV Rules form', href: routes.ivRules, note: "Send your unit's IV rules for setup" },
+    { label: 'Contact sales', href: routes.contact },
+  ],
+};
 
 export const footerLinks = [
   { label: 'About', href: routes.about },

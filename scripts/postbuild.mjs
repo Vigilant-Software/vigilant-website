@@ -13,6 +13,13 @@ import { site } from '../src/data/site.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
+
+// Forms that src/scripts/forms.js sends to Zoho: the support form, plus every key in LEAD_FORMS.
+const formsJs = readFileSync(join(root, 'src/scripts/forms.js'), 'utf8');
+const leadKeys = (formsJs.match(/const LEAD_FORMS = \{([^}]*)\}/)?.[1] ?? '').match(/['"]?([a-z0-9-]+)['"]?\s*:/g) ?? [];
+const connectedForms = new Set(leadKeys.map((k) => k.replace(/['":\s]/g, '')));
+if (/^\s*support:\s*\{/m.test(formsJs)) connectedForms.add('support');
+if (/ZOHO\.leads\.url/.test(readFileSync(join(root, 'src/scripts/email-me.js'), 'utf8'))) connectedForms.add('email-me');
 const listOnly = process.argv.includes('--flags');
 
 if (!existsSync(dist)) {
@@ -82,7 +89,10 @@ for (const [f, page] of pages) {
   body.querySelectorAll('script, style').forEach((n) => n.remove());
   const marks = [...new Set(body.text.match(/\[[A-Z]{2}[^\]]*\]/g) || [])];
   for (const m of marks) todo.push({ url, kind: 'placeholder', text: m.replace(/\s+/g, ' ') });
-  for (const form of dom.querySelectorAll('form[data-form]')) todo.push({ url, kind: 'form', text: `"${form.getAttribute('data-form')}" form is not connected` });
+  for (const form of dom.querySelectorAll('form[data-form]')) {
+    const name = form.getAttribute('data-form');
+    if (!connectedForms.has(name)) todo.push({ url, kind: 'form', text: `"${name}" form is not connected` });
+  }
   const missing = dom.querySelectorAll('a[data-missing]').length;
   if (missing) todo.push({ url, kind: 'file', text: `${missing} resource card(s) with no file linked` });
 }
