@@ -5,6 +5,7 @@
 import { track } from './analytics.js';
 import { ZOHO, firstTouch, leadSource, trackingLines } from './forms.js';
 import { saveContact, prefillForm } from './contact-memory.js';
+import { guardForm, looksLikeSpam } from './spam-guard.js';
 
 // Zoho webform field names for the requested item and its link, used by the
 // "Email me this" email template. Both also go in Web Form Details.
@@ -82,12 +83,19 @@ function payload(req) {
 }
 
 if (dlg) {
+  guardForm(form);
   dlg.querySelector('[data-em-close]').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const st = dlg.querySelector('.em-status');
     if (!form.reportValidity()) return;
+    if (looksLikeSpam(form)) {
+      form.reset();
+      st.dataset.ok = 'true';
+      st.textContent = 'Sent. Check your inbox in a few minutes.';
+      return;
+    }
     const send = form.querySelector('.em-send');
     send.disabled = true;
     try {

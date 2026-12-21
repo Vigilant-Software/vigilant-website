@@ -1,5 +1,6 @@
 import { track } from './analytics.js';
 import { saveContact, prefillForm } from './contact-memory.js';
+import { guardForm, looksLikeSpam } from './spam-guard.js';
 // Sends the site's forms to Zoho CRM webforms.
 // A form that has no Zoho webform set up yet shows a plain message instead.
 
@@ -158,6 +159,7 @@ function note(form, text, ok) {
 
 document.querySelectorAll('form[data-form]:not([data-form="email-me"])').forEach((form) => {
   prefillForm(form);
+  guardForm(form);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const type = form.dataset.form;
@@ -168,6 +170,11 @@ document.querySelectorAll('form[data-form]:not([data-form="email-me"])').forEach
       return;
     }
     if (!form.reportValidity()) return;
+    if (looksLikeSpam(form)) {
+      form.reset();
+      note(form, THANKS[type] || THANKS.lead, true);
+      return;
+    }
     const btn = form.querySelector('[type=submit]');
     if (btn) btn.disabled = true;
     try {
