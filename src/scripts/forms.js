@@ -67,18 +67,24 @@ export function leadSource(t) {
 export function trackingLines(t) {
   const lines = [];
   const camp = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter((k) => t[k]).map((k) => `${k.replace('utm_', '')}=${t[k]}`);
-  lines.push('Campaign: ' + (camp.length ? camp.join(', ') : 'none (no campaign tags)'));
+  lines.push('Campaign: ' + (camp.length ? camp.join(', ') : 'none'));
   if (t.referrer) lines.push('Came from: ' + t.referrer);
   if (t.landing) lines.push('First page: ' + t.landing);
   return lines.join('\n');
 }
 
+// "How they found us" block, the same on every form.
+export function foundUs(t) {
+  return 'HOW THEY FOUND US\n' + `Sent from: ${location.pathname}\nLead source: ${leadSource(t)}\n` + trackingLines(t);
+}
+
 // Everything the person filled in, as readable lines, for the record's notes field.
-function details(form, skip = []) {
+function fieldLines(form, names, skip = []) {
   const fd = new FormData(form);
   const lines = [];
   for (const [k, v] of fd.entries()) {
-    if (k === 'agree_privacy_terms') { lines.push('Agreed to Privacy Policy and Terms of Service: yes'); continue; }
+    if (k === 'agree_privacy_terms' || k === 'company_website') continue;
+    if (names && !names.includes(k)) continue;
     if (skip.includes(k) || typeof v !== 'string' || !v.trim()) continue;
     const el = form.querySelector(`[name="${CSS.escape(k)}"]`);
     let label = k.replace(/_/g, ' ');
@@ -86,9 +92,53 @@ function details(form, skip = []) {
     if (lab) label = (lab.childNodes[0]?.textContent || label).trim();
     const fs = el && el.closest('fieldset');
     if (fs && fs.querySelector('legend')) label = fs.querySelector('legend').textContent.trim();
+    if (SHORT[k]) label = SHORT[k];
+    else if (/^if_other_please_specify/.test(k)) label = label + ' (other)';
     lines.push(`${label}: ${v.trim()}`);
   }
+  return lines;
+}
+
+// Shorter labels for long questions, so the alert stays readable.
+const SHORT = {
+  generic: 'Generic name only',
+  favs: 'Favorites list document',
+  cont: 'Continuous infusions',
+  hospital_unit_name: 'Units',
+  unit: 'Unit type',
+};
+
+function details(form, skip = []) {
+  const lines = fieldLines(form, null, skip);
+  if (new FormData(form).get('agree_privacy_terms')) lines.push('Agreed to Privacy Policy and Terms of Service: yes');
   return lines.join('\n');
+}
+
+// Groups each form's answers under headings, so the team alert reads in sections.
+// Name, email, phone, hospital and title are left out here: they have their own Zoho fields.
+const SECTIONS = {
+  'iv-rules': [
+    ['UNITS AND PRINTERS', ['hospital_unit_name', 'number_of_printers', 'unit']],
+    ['IV CHANGE RULES', ['cont', 'if_other_please_specify', 'inter', 'if_other_please_specify_2', 'art', 'if_other_please_specify_3', 'tpn', 'if_other_please_specify_4', 'lip', 'if_other_please_specify_5', 'ins', 'if_other_please_specify_6', 'feed', 'if_other_please_specify_7', 'ett', 'if_other_please_specify_8', 'other_notes_or_exceptions']],
+    ['LABEL PREFERENCES', ['generic', 'favs']],
+    ['SHIPPING', ['ship_to_the_attention_of', 'shipping_address']],
+  ],
+  'trial-nurse': [['NURSE WHO SENT IT', ['your_name', 'your_email_address', 'a_personal_note_from_you']]],
+};
+
+function sectionedDetails(form, type) {
+  const m = LEAD_MAP[type] || {};
+  const contactFields = [m.name, m.company, m.email, m.phone, m.title].filter(Boolean);
+  const used = [...contactFields];
+  const blocks = [];
+  (SECTIONS[type] || []).forEach(([title, names]) => {
+    used.push(...names);
+    const lines = fieldLines(form, names);
+    if (lines.length) blocks.push(title + '\n' + lines.join('\n'));
+  });
+  const rest = fieldLines(form, null, used);
+  if (rest.length) blocks.push('WHAT THEY SENT\n' + rest.join('\n'));
+  return blocks;
 }
 
 function supportPayload(form) {
@@ -139,9 +189,8 @@ function leadPayload(form, type) {
   out.append('LEADCF14', m.phone ? val(fd, m.phone) : '');
   out.append('LEADCF29', LEAD_FORMS[type]);
   const t = firstTouch();
-  // Lead Source and Referrer go into their own Zoho fields once those fields are added to the Zoho webform.
-  // Until then the source shows in Web Form Details.
-  out.append('LEADCF30', `Sent from: ${location.pathname}\nLead source: ${leadSource(t)}\n` + trackingLines(t) + '\n' + details(form));
+  const agreed = new FormData(form).get('agree_privacy_terms') ? '\nAgreed to Privacy Policy and Terms of Service: yes' : '';
+  out.append('LEADCF30', [...sectionedDetails(form, type), foundUs(t) + agreed].join('\n\n'));
   return out;
 }
 

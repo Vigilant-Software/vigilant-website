@@ -3,7 +3,7 @@
 // role and hospital optional) that creates a Zoho lead. Zoho then emails the
 // visitor the link (a workflow on Web Form = "Email me this").
 import { track } from './analytics.js';
-import { ZOHO, firstTouch, leadSource, trackingLines } from './forms.js';
+import { ZOHO, firstTouch, leadSource, foundUs } from './forms.js';
 import { saveContact, prefillForm } from './contact-memory.js';
 import { guardForm, looksLikeSpam } from './spam-guard.js';
 
@@ -71,14 +71,9 @@ function payload(req) {
   if (ZOHO_ITEM_FIELD) out.append(ZOHO_ITEM_FIELD, req.item);
   if (ZOHO_LINK_FIELD) out.append(ZOHO_LINK_FIELD, req.link);
   out.append('LEADCF30', [
-    `Requested: ${req.item} (${req.kind})`,
-    `Link: ${req.link}`,
-    v('role') && `Role: ${v('role')}`,
-    v('hospital') && `Hospital: ${v('hospital')}`,
-    `Sent from: ${location.pathname}`,
-    `Lead source: ${leadSource(t)}`,
-    trackingLines(t),
-  ].filter(Boolean).join('\n'));
+    `WHAT THEY ASKED FOR\nItem: ${req.item} (${req.kind})\nLink: ${req.link}`,
+    foundUs(t),
+  ].join('\n\n'));
   return out;
 }
 
