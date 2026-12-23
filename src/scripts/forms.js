@@ -274,7 +274,7 @@ document.querySelectorAll('form[data-form]:not([data-form="email-me"])').forEach
       else track('generate_lead', { form: type, lead_source: leadSource(firstTouch()) });
       note(form, type === 'support' && useSupportRequests() ? THANKS.supportConfirm : THANKS[type] || THANKS.lead, true);
     } catch (err) {
-      note(form, 'Sorry, the form could not be sent. Please call 214-843-0805 or email ' + fallback + '.', false);
+      note(form, 'Sorry, the form could not be sent. Please call ' + (type === 'support' ? '(720) 250-8449' : '214-843-0805') + ' or email ' + fallback + '.', false);
     } finally {
       if (btn) btn.disabled = false;
     }
