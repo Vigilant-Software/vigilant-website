@@ -51,7 +51,7 @@ const STEPS = [
     say: ['Schedule a demo, IV Rules, Contact us, Nurse trial and Email me this each create a lead in Zoho CRM. The Web Form field on the lead says which form it was.',
       'Every new website lead starts with Jessica as Lead Owner until someone claims it.',
       'Only Email me this emails the visitor automatically (the link, from Jessica\'s email). The other forms show a thank-you message on the page.',
-      'The support form creates a case in Zoho Cases instead of a lead.'] },
+      'The support form sends the customer a confirmation email with support@ on the same thread, so the tech team replies there. It is saved in Zoho Support Requests, not as a lead or a case: the tech team creates the case.'] },
   { path: null, el: null, title: 'The team alert email',
     say: ['Within a minute, inside sales, outside sales, Jeff, Fox and Edielyn get "New website lead: [form] from [hospital] - please review".',
       'It has an "Open this lead in Zoho CRM" button and shows the form, what was requested, name, title, hospital, email, phone and the details they sent, including the page they were on and how they found us.'] },
