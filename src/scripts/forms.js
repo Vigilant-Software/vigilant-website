@@ -14,6 +14,17 @@ export const ZOHO = {
       actionType: 'Q2FzZXM=',
     },
   },
+  // Zoho webform "Website - Support request" (Support Requests module). Sends one
+  // confirmation email to the customer with support@ on the same thread; it does not
+  // create a Case. Until its keys are filled in, the site keeps using the Cases form above.
+  supportRequests: {
+    url: 'https://crm.zoho.com/crm/WebForm',
+    keys: {
+      xnQsjsdp: '',
+      xmIwtLD: '',
+      actionType: '',
+    },
+  },
   // Zoho webform "Website - Demo, contact, trial and IV Rules" (Leads)
   leads: {
     url: 'https://crm.zoho.com/crm/WebToLeadForm',
@@ -29,6 +40,7 @@ const LEAD_FORMS = { demo: 'Schedule a demo', contact: 'Contact us', 'iv-rules':
 
 const THANKS = {
   support: 'Thank you. Your request was sent and our support team will contact you.',
+  supportConfirm: 'Thank you. Your request was sent. A confirmation is on its way to your email, and our support team will reply on that email.',
   'trial-nurse': 'Thank you. Our team will reach out to your unit leader within one business day.',
   lead: 'Thank you. We received your request, and our team will contact you within one business day. A confirmation is on its way to your email.',
 };
@@ -141,7 +153,32 @@ function sectionedDetails(form, type) {
   return blocks;
 }
 
+const useSupportRequests = () => Object.values(ZOHO.supportRequests.keys).every(Boolean);
+
+function supportRequestPayload(form) {
+  const fd = new FormData(form);
+  const sn = val(fd, 'printer_serial_number');
+  const issue = val(fd, 'issue');
+  const name = val(fd, 'name');
+  const out = new FormData();
+  Object.entries(ZOHO.supportRequests.keys).forEach(([k, v]) => out.append(k, v));
+  out.append('zc_gad', '');
+  out.append('returnURL', 'null');
+  out.append('aG9uZXlwb3Q', '');
+  out.append('NAME', `${issue || 'Support'} - S/N ${sn} - ${name}`);
+  out.append('Email', val(fd, 'email'));
+  out.append('COBJ3CF7', name);
+  out.append('COBJ3CF1', val(fd, 'hospital'));
+  out.append('COBJ3CF3', val(fd, 'units'));
+  out.append('COBJ3CF2', issue || 'Not given');
+  out.append('COBJ3CF5', sn);
+  out.append('COBJ3CF4', val(fd, 'phone'));
+  out.append('COBJ3CF6', val(fd, 'describe_the_issue') || 'Not given');
+  return out;
+}
+
 function supportPayload(form) {
+  if (useSupportRequests()) return supportRequestPayload(form);
   const fd = new FormData(form);
   const sn = val(fd, 'printer_serial_number');
   const issue = val(fd, 'issue');
@@ -212,7 +249,7 @@ document.querySelectorAll('form[data-form]:not([data-form="email-me"])').forEach
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const type = form.dataset.form;
-    const target = type === 'support' ? ZOHO.support : LEAD_FORMS[type] ? ZOHO.leads : null;
+    const target = type === 'support' ? (useSupportRequests() ? ZOHO.supportRequests : ZOHO.support) : LEAD_FORMS[type] ? ZOHO.leads : null;
     const fallback = type === 'support' ? 'support@vigilantsoftware.io' : 'sales@vigilantsoftware.io';
     if (!target) {
       note(form, 'This form is not connected yet. Please email ' + fallback + '.', false);
@@ -235,7 +272,7 @@ document.querySelectorAll('form[data-form]:not([data-form="email-me"])').forEach
       form.reset();
       if (type === 'support') track('support_request', { form: 'support' });
       else track('generate_lead', { form: type, lead_source: leadSource(firstTouch()) });
-      note(form, THANKS[type] || THANKS.lead, true);
+      note(form, type === 'support' && useSupportRequests() ? THANKS.supportConfirm : THANKS[type] || THANKS.lead, true);
     } catch (err) {
       note(form, 'Sorry, the form could not be sent. Please call 214-843-0805 or email ' + fallback + '.', false);
     } finally {
