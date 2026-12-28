@@ -287,6 +287,8 @@ function mount(root) {
     if (b.dataset.j != null) {
       const c = CATS[state.cat], now = new Date(); now.setSeconds(0, 0);
       const m = c.misc ? MISC[+b.dataset.j] : null;
+      // A key for the label just printed, so "Email me this" can link back to it.
+      root.dataset.lastPrint = m ? `${m.set ? 'set' : 'misc'}:${m.name}` : `med:${c.id}:${c.items[+b.dataset.j].line1}`;
       print(m ? (m.set ? renderSet(m.name, now) : renderMisc(m, now)) : renderMed(c.items[+b.dataset.j], c, now));
     }
   });
@@ -302,6 +304,23 @@ function mount(root) {
   } else {
     show(first);
     titleEl.textContent = `Example: ${first.name}`;
+  }
+  // Links from "Email me this" emails carry ?print=<key>: print that same label,
+  // with today's date and time, and bring the printer into view.
+  const want = new URLSearchParams(location.search).get('print');
+  if (want && !document.documentElement.dataset.printedFromLink) {
+    const [kind, a, ...rest] = want.split(':');
+    const b = rest.join(':');
+    let r = null;
+    if (kind === 'set' && LABEL_SETS[a]) r = renderSet(a, now);
+    if (kind === 'misc') { const m = MISC_ORDERED.find((x) => x.name === a); if (m) r = renderMisc(m, now); }
+    if (kind === 'med') { const c = MED_CATEGORIES.find((x) => x.id === a); const it = c && c.items.find((x) => x.line1 === b); if (it) r = renderMed(it, c, now); }
+    if (r) {
+      document.documentElement.dataset.printedFromLink = '1';
+      root.dataset.lastPrint = want;
+      root.closest('section')?.scrollIntoView({ block: 'start' });
+      setTimeout(() => print(r), 600);
+    }
   }
 }
 document.querySelectorAll('.pd-printer').forEach(mount);

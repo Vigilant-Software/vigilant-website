@@ -122,7 +122,12 @@ if (dlg) {
       last = clean(it.textContent) + (it.classList.contains('ps__item--set') ? ' label set' : ' label');
       b.querySelector('span').textContent = `Email me the ${last}`;
     }, true);
-    ctas.appendChild(wire(b, () => ({ item: last || 'IV Verify label examples', kind: last && / set$/.test(last) ? 'label set' : 'label', link: pageLink(sec.id) })));
+    // The link prints the same label again when the visitor opens the email.
+    const printLink = () => {
+      const key = sec.querySelector('.pd-printer')?.dataset.lastPrint;
+      return key ? location.origin + location.pathname + '?print=' + encodeURIComponent(key) + (sec.id ? '#' + sec.id : '') : pageLink(sec.id);
+    };
+    ctas.appendChild(wire(b, () => ({ item: last || 'IV Verify label examples', kind: last && / set$/.test(last) ? 'label set' : 'label', link: printLink() })));
   });
 
   // OR printer: the case set printed last.
