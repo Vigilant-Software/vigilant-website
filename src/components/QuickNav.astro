@@ -2,13 +2,16 @@
 // A "jump to" bar that slides up from the bottom once a visitor scrolls past the
 // top of the page: on the home page it goes to each solution, on solution pages
 // to the sibling units or to sections of the page.
-import { units, unitHref } from '../data/site.js';
+import { units, unitHref, routes } from '../data/site.js';
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const IV = '/our-solutions/intensive-care-units/';
 const OR = '/our-solutions/anesthesia-syringe-labels/';
 const ED = '/our-solutions/ed-pacu-and-med-surg/';
 let title = '';
-let links: { label: string; href: string; current?: boolean; alt?: boolean }[] = [];
+let links: { label: string; href: string; current?: boolean; alt?: boolean; demo?: boolean }[] = [];
+const DEMO = routes.demo + '#form';
+const backToDemo = { label: 'Book a demo', href: DEMO, demo: true };
+let always = false;
 if (path === '/') {
   title = 'Go to';
   links = [
@@ -16,11 +19,20 @@ if (path === '/') {
     { label: 'OR Verify', href: OR },
     { label: 'ED, PACU and Med-Surg', href: ED },
   ];
+} else if (path === routes.demo) {
+  title = 'Explore';
+  always = true;
+  links = [
+    { label: 'ICU: IV Verify', href: IV },
+    { label: 'OR: OR Verify', href: OR },
+    { label: 'ED, PACU and Med-Surg', href: ED },
+  ];
 } else if (path.startsWith(IV)) {
   title = 'IV Verify units';
   links = [
     { label: 'IV Verify overview', href: IV, current: path === IV },
     ...units.map((u) => ({ label: u.name, href: unitHref(u.slug), current: path === unitHref(u.slug) })),
+    backToDemo,
   ];
 } else if (path === OR) {
   title = 'On this page';
@@ -32,6 +44,7 @@ if (path === '/') {
     { label: 'FAQ', href: '#faq' },
     { label: 'Go to IV Verify', href: IV, alt: true },
     { label: 'Go to ED, PACU and Med-Surg', href: ED, alt: true },
+    backToDemo,
   ];
 } else if (path === ED) {
   title = 'On this page';
@@ -41,15 +54,16 @@ if (path === '/') {
     { label: 'FAQ', href: '#faq' },
     { label: 'Go to IV Verify', href: IV, alt: true },
     { label: 'Go to OR Verify', href: OR, alt: true },
+    backToDemo,
   ];
 }
 ---
 {links.length > 0 && (
-<nav class="qnav" aria-label="Jump to">
+<nav class="qnav" aria-label="Jump to" data-always={always ? '' : undefined}>
   <div class="qnav__in">
     <span class="qnav__t">{title}</span>
     <div class="qnav__links">
-      {links.map((l) => <a class:list={['qnav__a', { 'qnav__a--alt': l.alt }]} href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+      {links.map((l) => <a class:list={['qnav__a', { 'qnav__a--alt': l.alt, 'qnav__a--demo': l.demo }]} href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
     </div>
     <button type="button" class="qnav__top" aria-label="Back to top">&uarr;</button>
   </div>
@@ -67,6 +81,8 @@ if (path === '/') {
 .qnav__a[aria-current=page]{background:#013F6B;color:#fff}
 .qnav__a--alt{background:#fff;color:#4E7F22;box-shadow:inset 0 0 0 1.5px #72A93D}
 .qnav__a--alt:hover{background:#F1F7EA}
+.qnav__a--demo{background:#026CB5;position:sticky;right:0;box-shadow:-10px 0 12px -6px #E9EDF1}
+.qnav__a--demo:hover{background:#015A97}
 .qnav__top{flex:none;border:none;background:#fff;cursor:pointer;font-family:inherit;color:#013F6B;text-decoration:none;font-weight:700;font-size:18px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #C5CCD6}
 body.has-qnav .site-footer{padding-bottom:72px}
 @media (max-width:640px){.qnav__t{display:none}.qnav__in{padding:8px 12px}}
@@ -76,7 +92,8 @@ body.has-qnav .site-footer{padding-bottom:72px}
 const q = document.querySelector('.qnav');
 if (q) {
   document.body.classList.add('has-qnav');
-  const onScroll = () => q.classList.toggle('is-on', window.scrollY > 500);
+  const always = q.hasAttribute('data-always');
+  const onScroll = () => q.classList.toggle('is-on', always || window.scrollY > 500);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   const cur = q.querySelector('[aria-current=page]');
