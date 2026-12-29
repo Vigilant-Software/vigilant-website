@@ -1,5 +1,5 @@
 ---
-// Label Customization Lab (formerly "label maker"): a visitor builds a sample IV Verify label and sees it update live.
+// Label maker: a visitor builds a sample IV Verify label and sees it update live.
 // Everything runs in the browser. Nothing is printed and nothing is saved.
 // "Send my label" sends the visitor's details and the exact label they made to Zoho
 // as a lead (see src/scripts/forms.js, form "label-maker").
@@ -11,12 +11,12 @@ import '@fontsource/dejavu-sans/latin-700.css';
 import Base from '../../layouts/Base.astro';
 import DemoCta from '../../components/DemoCta.astro';
 ---
-<Base title={"Label Customization Lab: Customize a Sample IV Verify Label | Vigilant Software"} description={"Customize a sample IV Verify label. Pick a layout, what you're labeling, the change time, an icon and a note, and see the label update as you go."} active={"Customization"}>
+<Base title={"Label Maker: Build a Sample IV Verify Label | Vigilant Software"} description={"Build a sample IV Verify label. Pick what you're labeling, the change time, an icon and a note, and see the label update as you go."} active={"Label maker"}>
 <section style="background: #ffffff; border-bottom: 1px solid #DDE4EC">
 <div style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 40px; display: flex; flex-direction: column; gap: 16px">
-<p class="lm-sim">This is a simulation. For a label or request this lab can't show, contact <a href="mailto:support@vigilantsoftware.io">support@vigilantsoftware.io</a>.</p>
-<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">Label Customization Lab</div>
-<h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">Customize a sample IV Verify label</h1>
+<p class="lm-sim">This is a simulation. For a label or request the label maker can't do, contact <a href="mailto:support@vigilantsoftware.io">support@vigilantsoftware.io</a>.</p>
+<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">Label maker</div>
+<h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">Build a sample IV Verify label</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Pick a layout, start from a sample or type your own, and watch the label change as you go.</p>
 </div>
 </section>
@@ -95,7 +95,7 @@ import DemoCta from '../../components/DemoCta.astro';
 <label class="fld">Hospital<input type="text" name="hospital" autocomplete="organization"></label>
 <label class="fld"><span>Role <span style="font-weight: 400; color: #4A5B6E">(optional)</span></span><select name="role"><option value="">Choose one</option><option>Nurse</option><option>Nurse manager or director</option><option>Nurse educator</option><option>Pharmacy</option><option>Anesthesia</option><option>Nursing executive</option><option>Supply chain or value analysis</option><option>Other</option></select></label>
 </div>
-<label class="fld">Anything you'd like on your labels that you don't see here?<textarea id="lm-wish" name="anything_else" placeholder="For example: an icon you don't see, another change time, your unit's own wording, a layout you use, a different roll"></textarea></label>
+<label class="fld">Anything you'd like added that the label maker doesn't have?<textarea id="lm-wish" name="anything_else" placeholder="For example: an icon you don't see, another change time, your unit's own wording, a layout you use, a different roll"></textarea></label>
 <textarea name="label_details" id="lm-details" hidden aria-hidden="true" tabindex="-1"></textarea>
 <p style="margin: 0; font-size: 13px; color: #4A5B6E">We'll send your label to our team, and a Vigilant specialist will follow up. Please check that nothing on your label names a patient. <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></p>
 <button type="submit" style="align-self: flex-start; background: #026CB5; color: #ffffff; border: none; font: 700 16px 'Open Sans', sans-serif; padding: 15px 28px; border-radius: 8px; cursor: pointer; min-height: 48px">Send my label</button>
