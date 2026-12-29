@@ -2,13 +2,13 @@
 // "Check my health system" button for page tops: one field (work email) in a small
 // dialog. Sends a Zoho lead with Web Form = "Health system check" (see forms.js); the
 // team replies by email. No hospital names are shown on the site.
-const { label = 'Check my health system' } = Astro.props;
+const { label = 'Is my hospital using Vigilant?' } = Astro.props;
 ---
 <button type="button" class="hc-open" data-hc-open>{label}</button>
 <dialog class="hc" aria-labelledby="hc-title">
 <form data-form="health-system" method="post" novalidate class="hc__form">
 <button type="button" class="hc__x" data-hc-close aria-label="Close">&times;</button>
-<h2 id="hc-title" class="hc__h">Is Vigilant already in your health system?</h2>
+<h2 id="hc-title" class="hc__h">Is your hospital or health system already using Vigilant?</h2>
 <p class="hc__p">Enter your work email. We'll check and email you back within one business day.</p>
 <label class="fld">Work email<input type="email" name="work_email" required autocomplete="email" placeholder="name@hospital.org"></label>
 <button type="submit" class="hc__go">Check</button>
