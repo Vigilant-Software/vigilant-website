@@ -40,7 +40,7 @@ const section = ['IV Verify', 'OR Verify', 'ED / PACU / Med-Surg', 'By unit'].in
         </div>
       </div>
       <a href={routes.about} aria-current={section === 'About' ? 'page' : undefined}>About</a>
-      <div class="nav-dd">
+      <div class="nav-dd" data-nav="Customization">
         <button type="button" class="nav-dd__btn" aria-expanded="false">Customization<span class="nav-car" aria-hidden="true"></span></button>
         <div class="nav-panel">
           {menu.customization.map((l) => <a href={l.href}>{l.label}{l.note && <small>{l.note}</small>}</a>)}

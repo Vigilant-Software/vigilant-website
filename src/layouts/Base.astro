@@ -52,6 +52,8 @@ const robots = !site.launched || noindex ? 'noindex, nofollow' : 'index, follow'
         // Training mode (?training) is not counted as a visit.
         var training = /[?&]training\b/.test(location.search);
         try { training = training || sessionStorage.getItem('vg_training') === '1'; } catch (e) {}
+        // Team devices (opened once with ?team) are never counted.
+        try { if (/[?&]team\b/.test(location.search)) localStorage.setItem('vg_team', '1'); training = training || localStorage.getItem('vg_team') === '1'; } catch (e) {}
         if (!training && (location.hostname === gaHost || location.hostname === 'www.' + gaHost)) {
           window.dataLayer = window.dataLayer || [];
           window.gtag = function () { window.dataLayer.push(arguments); };

@@ -36,13 +36,14 @@ export const ZOHO = {
   },
 };
 
-const LEAD_FORMS = { demo: 'Schedule a demo', contact: 'Contact us', 'iv-rules': 'IV Rules form (trial)', 'trial-nurse': 'Nurse free trial', 'label-maker': 'Label maker' };
+const LEAD_FORMS = { demo: 'Schedule a demo', contact: 'Contact us', 'iv-rules': 'IV Rules form (trial)', 'trial-nurse': 'Nurse free trial', 'label-maker': 'Label maker', 'health-system': 'Health system check' };
 
 const THANKS = {
   support: 'Thank you. Your request was sent and our support team will contact you.',
   supportConfirm: 'Thank you. Your request was sent. A confirmation is on its way to your email, and our support team will reply on that email.',
   'trial-nurse': 'Thank you. Our team will reach out to your unit leader within one business day.',
   'label-maker': 'Thank you. We received your label, and a Vigilant specialist will contact you within one business day.',
+  'health-system': 'Thank you. We will check and email you back within one business day.',
   lead: 'Thank you. We received your request, and our team will contact you within one business day. A confirmation is on its way to your email.',
 };
 
@@ -210,6 +211,7 @@ const LEAD_MAP = {
   // The nurse nominates their unit leader: the leader becomes the lead, the nurse's details go in the notes.
   'trial-nurse': { name: 'unit_leader_s_name', email: 'unit_leader_s_email_address' },
   'label-maker': { name: 'name', company: 'hospital', email: 'email', title: 'role' },
+  'health-system': { email: 'work_email' },
 };
 
 function leadPayload(form, type) {
