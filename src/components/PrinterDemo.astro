@@ -21,6 +21,7 @@ const labelNote = LABELS[unit] || 'Labels vary too. Your team chooses the drips,
 <div class="pd-printer pd-printer--photo" data-unit={unit}>
 <img src="/images/product/printer-front.jpg" alt="IV Verify printer with its touchscreen" class="pd-photo" width="700" height="810" loading="lazy" decoding="async">
 <div class="pd-screen" role="group" aria-label="Printer touchscreen"></div><div class="pd-slot"></div>
+<span class="pd-tryme" aria-hidden="true"><span class="pd-tryme__star">Try me!</span></span>
 </div>
 <p class="pd-hint">Tap the screen: pick a category, then a medication or item.</p>
 <div class="pd-fine"><p>{RULES}</p><p>{labelNote}</p></div>
@@ -277,6 +278,7 @@ function mount(root) {
     step(0);
   }
 
+  scr.addEventListener('click', () => scr.closest('.pd-printer')?.classList.add('is-tried'), { once: true });
   scr.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b || b.disabled) return;
