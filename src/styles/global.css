@@ -33,7 +33,6 @@ main { display: block; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-weight: 600; font-size: 14px; }
 .site-nav a { color: var(--ink); text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--blue); }
-.site-nav a.site-nav__plain[aria-current='page'] { color: var(--ink); }
 .site-nav a.site-nav__cta { background: var(--blue); color: #fff; padding: 12px 20px; border-radius: 8px; }
 .site-nav a.site-nav__cta:hover { background: var(--blue-dark); color: #fff; }
 .site-nav a.site-nav__trial { color: var(--blue); }

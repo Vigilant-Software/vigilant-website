@@ -97,6 +97,9 @@ export const menu = {
     { label: 'IV Rules form', href: routes.ivRules, note: "Send your unit's IV rules for setup" },
     { label: 'Contact sales', href: routes.contact },
   ],
+  customization: [
+    { label: 'Customize IV labels', href: routes.labelMaker, note: 'Build a sample IV Verify label' },
+  ],
 };
 
 export const footerLinks = [
