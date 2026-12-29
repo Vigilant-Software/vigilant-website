@@ -93,5 +93,5 @@
 @keyframes pd-ring{0%{box-shadow:0 0 0 0 rgba(2,108,181,.55)}70%{box-shadow:0 0 0 12px rgba(2,108,181,0)}100%{box-shadow:0 0 0 0 rgba(2,108,181,0)}}
 @media (max-width:480px){.pd-tryme__pill{font-size:12px;padding:7px 11px}}
 @media (prefers-reduced-motion:reduce){.pd-printer .pd-screen,.pd-tryme{animation:none!important}}
-.pd-scan{display:flex;gap:10px;align-items:flex-start;background:#EAF3FA;border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:15px;line-height:1.5;color:#0B2540}
+.pd-scan{display:flex;gap:10px;align-items:flex-start;background:#EAF3FA;border-radius:10px;padding:12px 14px;margin:12px 0 4px;font-size:15px;line-height:1.5;color:#0B2540}
 .pd-scan svg{flex:none;width:22px;height:22px;margin-top:1px}
