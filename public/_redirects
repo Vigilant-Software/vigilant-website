@@ -148,8 +148,3 @@
 /tag/* /blogs/ 301
 /author/* /about-us/ 301
 
-# Files still hosted on the old WordPress server. After launch, vigilantsoftware.io points at
-# this site, so these paths are sent to old.vigilantsoftware.io (a DNS record for the
-# WordPress server). Temporary (302) until the files move to their new home.
-/wp-content/* https://old.vigilantsoftware.io/wp-content/:splat 302
-/training/* https://old.vigilantsoftware.io/training/:splat 302

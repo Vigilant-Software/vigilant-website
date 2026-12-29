@@ -3,8 +3,9 @@
 // role and hospital optional) that creates a Zoho lead. Zoho then emails the
 // visitor the link (a workflow on Web Form = "Email me this").
 import { track } from './analytics.js';
-import { ZOHO, firstTouch, leadSource, trackingLines } from './forms.js';
+import { ZOHO, firstTouch, leadSource, foundUs } from './forms.js';
 import { saveContact, prefillForm } from './contact-memory.js';
+import { guardForm, looksLikeSpam } from './spam-guard.js';
 
 // Zoho webform field names for the requested item and its link, used by the
 // "Email me this" email template. Both also go in Web Form Details.
@@ -70,24 +71,26 @@ function payload(req) {
   if (ZOHO_ITEM_FIELD) out.append(ZOHO_ITEM_FIELD, req.item);
   if (ZOHO_LINK_FIELD) out.append(ZOHO_LINK_FIELD, req.link);
   out.append('LEADCF30', [
-    `Requested: ${req.item} (${req.kind})`,
-    `Link: ${req.link}`,
-    v('role') && `Role: ${v('role')}`,
-    v('hospital') && `Hospital: ${v('hospital')}`,
-    `Sent from: ${location.pathname}`,
-    `Lead source: ${leadSource(t)}`,
-    trackingLines(t),
-  ].filter(Boolean).join('\n'));
+    `WHAT THEY ASKED FOR\nItem: ${req.item} (${req.kind})\nLink: ${req.link}`,
+    foundUs(t),
+  ].join('\n\n'));
   return out;
 }
 
 if (dlg) {
+  guardForm(form);
   dlg.querySelector('[data-em-close]').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const st = dlg.querySelector('.em-status');
     if (!form.reportValidity()) return;
+    if (looksLikeSpam(form)) {
+      form.reset();
+      st.dataset.ok = 'true';
+      st.textContent = 'Sent. Check your inbox in a few minutes.';
+      return;
+    }
     const send = form.querySelector('.em-send');
     send.disabled = true;
     try {
@@ -119,7 +122,12 @@ if (dlg) {
       last = clean(it.textContent) + (it.classList.contains('ps__item--set') ? ' label set' : ' label');
       b.querySelector('span').textContent = `Email me the ${last}`;
     }, true);
-    ctas.appendChild(wire(b, () => ({ item: last || 'IV Verify label examples', kind: last && / set$/.test(last) ? 'label set' : 'label', link: pageLink(sec.id) })));
+    // The link prints the same label again when the visitor opens the email.
+    const printLink = () => {
+      const key = sec.querySelector('.pd-printer')?.dataset.lastPrint;
+      return key ? location.origin + location.pathname + '?print=' + encodeURIComponent(key) + (sec.id ? '#' + sec.id : '') : pageLink(sec.id);
+    };
+    ctas.appendChild(wire(b, () => ({ item: last || 'IV Verify label examples', kind: last && / set$/.test(last) ? 'label set' : 'label', link: printLink() })));
   });
 
   // OR printer: the case set printed last.

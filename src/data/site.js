@@ -41,6 +41,7 @@ export const routes = {
   support: '/support/',
   contact: '/contact-us/',
   demo: '/schedule-a-demo/',
+  labelMaker: '/label-maker/',
   trial: '/trial/',
   trialNurse: '/trial/nurse/',
   ivRules: '/iv-rules-form/',
@@ -95,6 +96,9 @@ export const menu = {
     { label: 'Technical support', href: routes.support },
     { label: 'IV Rules form', href: routes.ivRules, note: "Send your unit's IV rules for setup" },
     { label: 'Contact sales', href: routes.contact },
+  ],
+  customization: [
+    { label: 'Customize IV labels', href: routes.labelMaker, note: 'Build a sample IV Verify label' },
   ],
 };
 

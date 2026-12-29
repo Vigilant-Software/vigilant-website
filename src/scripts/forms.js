@@ -1,5 +1,6 @@
 import { track } from './analytics.js';
 import { saveContact, prefillForm } from './contact-memory.js';
+import { guardForm, looksLikeSpam } from './spam-guard.js';
 // Sends the site's forms to Zoho CRM webforms.
 // A form that has no Zoho webform set up yet shows a plain message instead.
 
@@ -13,6 +14,17 @@ export const ZOHO = {
       actionType: 'Q2FzZXM=',
     },
   },
+  // Zoho webform "Website - Support request" (Support Requests module). Sends one
+  // confirmation email to the customer with support@ on the same thread; it does not
+  // create a Case. Until its keys are filled in, the site keeps using the Cases form above.
+  supportRequests: {
+    url: 'https://crm.zoho.com/crm/WebForm',
+    keys: {
+      xnQsjsdp: '352900370354da8951483e598c73dba047021cb16a55b9be14b50e0fcfc595fb',
+      xmIwtLD: '502457874a29e5b6df830f96b471377505e52e732febf81358cfe414b2d98544c5a17931a6e48b4f1ee8a72d92102a6b',
+      actionType: 'Q3VzdG9tTW9kdWxlMw==',
+    },
+  },
   // Zoho webform "Website - Demo, contact, trial and IV Rules" (Leads)
   leads: {
     url: 'https://crm.zoho.com/crm/WebToLeadForm',
@@ -24,11 +36,13 @@ export const ZOHO = {
   },
 };
 
-const LEAD_FORMS = { demo: 'Schedule a demo', contact: 'Contact us', 'iv-rules': 'IV Rules form (trial)', 'trial-nurse': 'Nurse free trial' };
+const LEAD_FORMS = { demo: 'Schedule a demo', contact: 'Contact us', 'iv-rules': 'IV Rules form (trial)', 'trial-nurse': 'Nurse free trial', 'label-maker': 'Label maker' };
 
 const THANKS = {
   support: 'Thank you. Your request was sent and our support team will contact you.',
+  supportConfirm: 'Thank you. Your request was sent. A confirmation is on its way to your email, and our support team will reply on that email.',
   'trial-nurse': 'Thank you. Our team will reach out to your unit leader within one business day.',
+  'label-maker': 'Thank you. We received your label, and a Vigilant specialist will contact you within one business day.',
   lead: 'Thank you. We received your request, and our team will contact you within one business day. A confirmation is on its way to your email.',
 };
 
@@ -66,18 +80,24 @@ export function leadSource(t) {
 export function trackingLines(t) {
   const lines = [];
   const camp = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter((k) => t[k]).map((k) => `${k.replace('utm_', '')}=${t[k]}`);
-  lines.push('Campaign: ' + (camp.length ? camp.join(', ') : 'none (no campaign tags)'));
+  lines.push('Campaign: ' + (camp.length ? camp.join(', ') : 'none'));
   if (t.referrer) lines.push('Came from: ' + t.referrer);
   if (t.landing) lines.push('First page: ' + t.landing);
   return lines.join('\n');
 }
 
+// "How they found us" block, the same on every form.
+export function foundUs(t) {
+  return 'HOW THEY FOUND US\n' + `Sent from: ${location.pathname}\nLead source: ${leadSource(t)}\n` + trackingLines(t);
+}
+
 // Everything the person filled in, as readable lines, for the record's notes field.
-function details(form, skip = []) {
+function fieldLines(form, names, skip = []) {
   const fd = new FormData(form);
   const lines = [];
   for (const [k, v] of fd.entries()) {
-    if (k === 'agree_privacy_terms') { lines.push('Agreed to Privacy Policy and Terms of Service: yes'); continue; }
+    if (k === 'agree_privacy_terms' || k === 'company_website') continue;
+    if (names && !names.includes(k)) continue;
     if (skip.includes(k) || typeof v !== 'string' || !v.trim()) continue;
     const el = form.querySelector(`[name="${CSS.escape(k)}"]`);
     let label = k.replace(/_/g, ' ');
@@ -85,12 +105,84 @@ function details(form, skip = []) {
     if (lab) label = (lab.childNodes[0]?.textContent || label).trim();
     const fs = el && el.closest('fieldset');
     if (fs && fs.querySelector('legend')) label = fs.querySelector('legend').textContent.trim();
+    if (SHORT[k]) label = SHORT[k];
+    else if (/^if_other_please_specify/.test(k)) label = label + ' (other)';
     lines.push(`${label}: ${v.trim()}`);
   }
+  return lines;
+}
+
+// Shorter labels for long questions, so the alert stays readable.
+const SHORT = {
+  generic: 'Generic name only',
+  favs: 'Favorites list document',
+  cont: 'Continuous infusions',
+  hospital_unit_name: 'Units',
+  unit: 'Unit type',
+  label_details: 'Label',
+  anything_else: 'Wants added',
+};
+
+function details(form, skip = []) {
+  const lines = fieldLines(form, null, skip);
+  if (new FormData(form).get('agree_privacy_terms')) lines.push('Agreed to Privacy Policy and Terms of Service: yes');
   return lines.join('\n');
 }
 
+// Groups each form's answers under headings, so the team alert reads in sections.
+// Name, email, phone, hospital and title are left out here: they have their own Zoho fields.
+const SECTIONS = {
+  'iv-rules': [
+    ['UNITS AND PRINTERS', ['hospital_unit_name', 'number_of_printers', 'unit']],
+    ['IV CHANGE RULES', ['cont', 'if_other_please_specify', 'inter', 'if_other_please_specify_2', 'art', 'if_other_please_specify_3', 'tpn', 'if_other_please_specify_4', 'lip', 'if_other_please_specify_5', 'ins', 'if_other_please_specify_6', 'feed', 'if_other_please_specify_7', 'ett', 'if_other_please_specify_8', 'other_notes_or_exceptions']],
+    ['LABEL PREFERENCES', ['generic', 'favs']],
+    ['SHIPPING', ['ship_to_the_attention_of', 'shipping_address']],
+  ],
+  'trial-nurse': [['NURSE WHO SENT IT', ['your_name', 'your_email_address', 'a_personal_note_from_you']]],
+  'label-maker': [['THE LABEL THEY MADE', ['label_details']], ['WHAT THEY WANT ADDED', ['anything_else']]],
+};
+
+function sectionedDetails(form, type) {
+  const m = LEAD_MAP[type] || {};
+  const contactFields = [m.name, m.company, m.email, m.phone, m.title].filter(Boolean);
+  const used = [...contactFields];
+  const blocks = [];
+  (SECTIONS[type] || []).forEach(([title, names]) => {
+    used.push(...names);
+    const lines = fieldLines(form, names);
+    if (lines.length) blocks.push(title + '\n' + lines.join('\n'));
+  });
+  const rest = fieldLines(form, null, used);
+  if (rest.length) blocks.push('WHAT THEY SENT\n' + rest.join('\n'));
+  return blocks;
+}
+
+const useSupportRequests = () => Object.values(ZOHO.supportRequests.keys).every(Boolean);
+
+function supportRequestPayload(form) {
+  const fd = new FormData(form);
+  const sn = val(fd, 'printer_serial_number');
+  const issue = val(fd, 'issue');
+  const name = val(fd, 'name');
+  const out = new FormData();
+  Object.entries(ZOHO.supportRequests.keys).forEach(([k, v]) => out.append(k, v));
+  out.append('zc_gad', '');
+  out.append('returnURL', 'null');
+  out.append('aG9uZXlwb3Q', '');
+  out.append('NAME', `${issue || 'Support'} - S/N ${sn} - ${name}`);
+  out.append('Email', val(fd, 'email'));
+  out.append('COBJ3CF7', name);
+  out.append('COBJ3CF1', val(fd, 'hospital'));
+  out.append('COBJ3CF3', val(fd, 'units'));
+  out.append('COBJ3CF2', issue || 'Not given');
+  out.append('COBJ3CF5', sn);
+  out.append('COBJ3CF4', val(fd, 'phone'));
+  out.append('COBJ3CF6', val(fd, 'describe_the_issue') || 'Not given');
+  return out;
+}
+
 function supportPayload(form) {
+  if (useSupportRequests()) return supportRequestPayload(form);
   const fd = new FormData(form);
   const sn = val(fd, 'printer_serial_number');
   const issue = val(fd, 'issue');
@@ -117,6 +209,7 @@ const LEAD_MAP = {
   'iv-rules': { name: 'name', company: 'hospital', email: 'email_address', phone: 'phone' },
   // The nurse nominates their unit leader: the leader becomes the lead, the nurse's details go in the notes.
   'trial-nurse': { name: 'unit_leader_s_name', email: 'unit_leader_s_email_address' },
+  'label-maker': { name: 'name', company: 'hospital', email: 'email', title: 'role' },
 };
 
 function leadPayload(form, type) {
@@ -138,9 +231,8 @@ function leadPayload(form, type) {
   out.append('LEADCF14', m.phone ? val(fd, m.phone) : '');
   out.append('LEADCF29', LEAD_FORMS[type]);
   const t = firstTouch();
-  // Lead Source and Referrer go into their own Zoho fields once those fields are added to the Zoho webform.
-  // Until then the source shows in Web Form Details.
-  out.append('LEADCF30', `Sent from: ${location.pathname}\nLead source: ${leadSource(t)}\n` + trackingLines(t) + '\n' + details(form));
+  const agreed = new FormData(form).get('agree_privacy_terms') ? '\nAgreed to Privacy Policy and Terms of Service: yes' : '';
+  out.append('LEADCF30', [...sectionedDetails(form, type), foundUs(t) + agreed].join('\n\n'));
   return out;
 }
 
@@ -158,16 +250,22 @@ function note(form, text, ok) {
 
 document.querySelectorAll('form[data-form]:not([data-form="email-me"])').forEach((form) => {
   prefillForm(form);
+  guardForm(form);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const type = form.dataset.form;
-    const target = type === 'support' ? ZOHO.support : LEAD_FORMS[type] ? ZOHO.leads : null;
+    const target = type === 'support' ? (useSupportRequests() ? ZOHO.supportRequests : ZOHO.support) : LEAD_FORMS[type] ? ZOHO.leads : null;
     const fallback = type === 'support' ? 'support@vigilantsoftware.io' : 'sales@vigilantsoftware.io';
     if (!target) {
       note(form, 'This form is not connected yet. Please email ' + fallback + '.', false);
       return;
     }
     if (!form.reportValidity()) return;
+    if (looksLikeSpam(form)) {
+      form.reset();
+      note(form, THANKS[type] || THANKS.lead, true);
+      return;
+    }
     const btn = form.querySelector('[type=submit]');
     if (btn) btn.disabled = true;
     try {
@@ -179,9 +277,9 @@ document.querySelectorAll('form[data-form]:not([data-form="email-me"])').forEach
       form.reset();
       if (type === 'support') track('support_request', { form: 'support' });
       else track('generate_lead', { form: type, lead_source: leadSource(firstTouch()) });
-      note(form, THANKS[type] || THANKS.lead, true);
+      note(form, type === 'support' && useSupportRequests() ? THANKS.supportConfirm : THANKS[type] || THANKS.lead, true);
     } catch (err) {
-      note(form, 'Sorry, the form could not be sent. Please call 214-843-0805 or email ' + fallback + '.', false);
+      note(form, 'Sorry, the form could not be sent. Please call ' + (type === 'support' ? '(720) 250-8449' : '214-843-0805') + ' or email ' + fallback + '.', false);
     } finally {
       if (btn) btn.disabled = false;
     }

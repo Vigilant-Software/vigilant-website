@@ -49,7 +49,10 @@ const robots = !site.launched || noindex ? 'noindex, nofollow' : 'index, follow'
     {site.googleAnalyticsId && (
       <script is:inline define:vars={{ gaId: site.googleAnalyticsId, gaHost: new URL(site.url).hostname }}>
         // Google Analytics 4. Runs only on the live site, so previews don't count as visits.
-        if (location.hostname === gaHost || location.hostname === 'www.' + gaHost) {
+        // Training mode (?training) is not counted as a visit.
+        var training = /[?&]training\b/.test(location.search);
+        try { training = training || sessionStorage.getItem('vg_training') === '1'; } catch (e) {}
+        if (!training && (location.hostname === gaHost || location.hostname === 'www.' + gaHost)) {
           window.dataLayer = window.dataLayer || [];
           window.gtag = function () { window.dataLayer.push(arguments); };
           window.gtag('js', new Date());
@@ -75,6 +78,7 @@ const robots = !site.launched || noindex ? 'noindex, nofollow' : 'index, follow'
       import '../scripts/analytics.js';
       import '../scripts/forms.js';
       import '../scripts/email-me.js';
+      import '../scripts/training.js';
     </script>
   </body>
 </html>
