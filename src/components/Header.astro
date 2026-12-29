@@ -2,7 +2,7 @@
 import { menu, routes, units, unitHref } from '../data/site.js';
 const { active = '' } = Astro.props;
 // Pages pass the name of their section; product and unit pages all sit under Solutions.
-const section = ['IV Verify', 'OR Verify', 'ED / PACU / Med-Surg', 'By unit'].includes(active) ? 'Solutions' : active;
+const section = ['IV Verify', 'OR Verify', 'ED / PACU / Med-Surg', 'By unit'].includes(active) ? 'Solutions' : active === 'Label maker' ? 'Customization' : active;
 ---
 <header class="site-header">
   <div class="site-header__in">
@@ -40,6 +40,12 @@ const section = ['IV Verify', 'OR Verify', 'ED / PACU / Med-Surg', 'By unit'].in
         </div>
       </div>
       <a href={routes.about} aria-current={section === 'About' ? 'page' : undefined}>About</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd__btn" aria-expanded="false">Customization<span class="nav-car" aria-hidden="true"></span></button>
+        <div class="nav-panel">
+          {menu.customization.map((l) => <a href={l.href}>{l.label}{l.note && <small>{l.note}</small>}</a>)}
+        </div>
+      </div>
       <a class="site-nav__trial" href={routes.trial}>Free trial</a>
       <a class="site-nav__cta" href={routes.demo}>Schedule a demo</a>
     </nav>
