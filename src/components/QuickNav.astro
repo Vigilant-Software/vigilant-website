@@ -13,14 +13,14 @@ const DEMO = routes.demo + '#form';
 const backToDemo = { label: 'Book a demo', href: DEMO, demo: true };
 let always = false;
 if (path === '/') {
-  title = 'Go to';
+  title = 'Jump to';
   links = [
     { label: 'IV Verify', href: IV },
     { label: 'OR Verify', href: OR },
     { label: 'ED, PACU and Med-Surg', href: ED },
   ];
 } else if (path === routes.demo) {
-  title = 'Explore';
+  title = 'Jump to';
   always = true;
   links = [
     { label: 'ICU: IV Verify', href: IV },
@@ -28,14 +28,14 @@ if (path === '/') {
     { label: 'ED, PACU and Med-Surg', href: ED },
   ];
 } else if (path.startsWith(IV)) {
-  title = 'IV Verify units';
+  title = 'Jump to';
   links = [
     { label: 'IV Verify overview', href: IV, current: path === IV },
     ...units.map((u) => ({ label: u.name, href: unitHref(u.slug), current: path === unitHref(u.slug) })),
     backToDemo,
   ];
 } else if (path === OR) {
-  title = 'On this page';
+  title = 'Jump to';
   links = [
     { label: 'Print a case', href: '#print-a-case' },
     { label: 'How it works', href: '#how' },
@@ -47,7 +47,7 @@ if (path === '/') {
     backToDemo,
   ];
 } else if (path === ED) {
-  title = 'On this page';
+  title = 'Jump to';
   links = [
     { label: 'How it works', href: '#how' },
     { label: 'Resources', href: '#resources' },
@@ -76,13 +76,13 @@ if (path === '/') {
 .qnav__t{color:#44505C;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .qnav__links{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px 6px}
 .qnav__links::-webkit-scrollbar{display:none}
-.qnav__a{flex:none;background:#72A93D;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:transform .15s,background .15s}
-.qnav__a:hover,.qnav__a:focus-visible{transform:scale(1.08);color:#fff}
-.qnav__a[aria-current=page],.qnav__a[aria-current=page]:hover{background:#013F6B;color:#fff}
+.qnav__a{flex:none;background:#fff;color:#4E7F22;box-shadow:inset 0 0 0 1.5px #72A93D;text-decoration:none;font-weight:700;font-size:13px;padding:8px 13px;border-radius:999px;white-space:nowrap;transition:transform .15s,background .15s,color .15s}
+.qnav__a:hover,.qnav__a:focus-visible{transform:scale(1.08);background:#4E7F22;color:#fff;box-shadow:none}
+.qnav__a[aria-current=page],.qnav__a[aria-current=page]:hover{background:#4E7F22;color:#fff;box-shadow:none}
 .qnav__a--alt{background:#fff;color:#4E7F22;box-shadow:inset 0 0 0 1.5px #72A93D}
-.qnav__a--alt:hover,.qnav__a--alt:focus-visible{color:#4E7F22}
-.qnav__a--demo{background:#026CB5;position:sticky;right:0;box-shadow:-10px 0 12px -6px #E9EDF1}
-.qnav__a--demo:hover,.qnav__a--demo:focus-visible{color:#fff}
+.qnav__a--alt:hover,.qnav__a--alt:focus-visible{background:#4E7F22;color:#fff}
+.qnav__a--demo{background:#026CB5;color:#fff;box-shadow:none;position:sticky;right:0;box-shadow:-10px 0 12px -6px #E9EDF1}
+.qnav__a--demo:hover,.qnav__a--demo:focus-visible{background:#025A97;color:#fff}
 .qnav__top{flex:none;border:none;background:#fff;cursor:pointer;font-family:inherit;color:#013F6B;text-decoration:none;font-weight:700;font-size:18px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #C5CCD6}
 body.has-qnav .site-footer{padding-bottom:72px}
 @media (max-width:640px){.qnav__t{display:none}.qnav__in{padding:8px 12px}}

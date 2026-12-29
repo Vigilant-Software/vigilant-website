@@ -1,4 +1,5 @@
 ---
+import HealthCheck from '../../../components/HealthCheck.astro';
 import ResourceAccordion from '../../../components/ResourceAccordion.astro';
 import LogoMarquee from '../../../components/LogoMarquee.astro';
 import OrPrinterDemo from '../../../components/OrPrinterDemo.astro';
@@ -24,7 +25,7 @@ const productLd = {
 <div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">OR Verify</div>
 <h1 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.1; text-wrap: balance">Every syringe for the case, labeled from one badge scan.</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5B6E; max-width: 540px">OR Verify is Vigilant's syringe labeling system for anesthesia. It prints the full label set for a case in one step, customized to your department, and each label carries a 2D barcode for documenting the dose in the EHR.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><a href="/schedule-a-demo/" style="background: #026CB5; color: #ffffff; padding: 15px 26px; text-decoration: none; font-weight: 700; border-radius: 8px">Schedule a demo</a><a href="#how" style="font-weight: 700; padding: 15px 6px">See how it works</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><HealthCheck /><a href="#how" style="font-weight: 700; padding: 15px 6px">See how it works</a></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; align-items: center"><img src="/images/product/or-syringe-label.jpg" alt="Gloved hands drawing up a syringe that carries a printed orange OR Verify label with the drug, concentration, preparer, date and time, and two 2D barcodes" width="736" height="300" style="width: 100%; height: auto; display: block; border-radius: 16px" decoding="async" fetchpriority="high"><div style="font-size: 13px; color: #4A5B6E">One badge scan prints the labels for the case. <a href="https://vigilantsoftware.io/wp-content/uploads/2025/05/medium-w-badge.mp4" style="font-weight: 700">Watch the video</a></div></div>
 </div>

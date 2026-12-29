@@ -1,0 +1,38 @@
+---
+// "Check my health system" button for page tops: one field (work email) in a small
+// dialog. Sends a Zoho lead with Web Form = "Health system check" (see forms.js); the
+// team replies by email. No hospital names are shown on the site.
+const { label = 'Check my health system' } = Astro.props;
+---
+<button type="button" class="hc-open" data-hc-open>{label}</button>
+<dialog class="hc" aria-labelledby="hc-title">
+<form data-form="health-system" method="post" novalidate class="hc__form">
+<button type="button" class="hc__x" data-hc-close aria-label="Close">&times;</button>
+<h2 id="hc-title" class="hc__h">Is Vigilant already in your health system?</h2>
+<p class="hc__p">Enter your work email. We'll check and email you back within one business day.</p>
+<label class="fld">Work email<input type="email" name="work_email" required autocomplete="email" placeholder="name@hospital.org"></label>
+<button type="submit" class="hc__go">Check</button>
+<p class="hc__fine">We only use your email to reply. <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></p>
+</form>
+</dialog>
+<style>
+.hc-open{background:#026CB5;color:#fff;border:0;font:700 16px 'Open Sans',sans-serif;padding:15px 26px;border-radius:8px;cursor:pointer}
+.hc-open:hover,.hc-open:focus-visible{background:#025A97}
+.hc{border:0;border-radius:16px;padding:0;max-width:440px;width:calc(100% - 32px);box-shadow:0 24px 60px rgba(11,37,64,.3)}
+.hc::backdrop{background:rgba(11,37,64,.45)}
+.hc__form{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px}
+.hc__x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:26px;line-height:1;color:#4A5B6E;cursor:pointer;padding:6px}
+.hc__h{margin:0;padding-right:24px;font:700 22px/1.25 'Poppins',sans-serif;color:#0B2540}
+.hc__p{margin:0;color:#4A5B6E;line-height:1.5}
+.hc__go{align-self:flex-start;background:#026CB5;color:#fff;border:0;font:700 16px 'Open Sans',sans-serif;padding:13px 26px;border-radius:8px;cursor:pointer}
+.hc__fine{margin:0;font-size:13px;color:#4A5B6E}
+</style>
+<script>
+  document.querySelectorAll('[data-hc-open]').forEach((b) => {
+    const dlg = b.nextElementSibling as HTMLDialogElement | null;
+    if (!dlg) return;
+    b.addEventListener('click', () => { dlg.showModal(); dlg.querySelector('input')?.focus(); });
+    dlg.querySelector('[data-hc-close]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  });
+</script>
