@@ -21,8 +21,20 @@ export function trainingOn() {
 
 // Each step: the page it's on, what to point at, and what to show the person.
 const STEPS = [
+  { path: null, el: null, title: "What's new since the last meeting (Dec 29)",
+    say: ['Top of every product and unit page: "Is my hospital using Vigilant?" replaces the big Schedule a demo button (Schedule a demo is still in the menu).',
+      'Interactive printer: a yellow "Tap the screen" cue bounces above it until the first tap.',
+      'Under the printer: "On your unit, just scan the drug" (scanning prints the label; the touchscreen is for anything without a barcode).',
+      'Page order on IV Verify, OR Verify and ED: results, then the printer, then the blue demo section.',
+      'OR Verify: new "Customized to your anesthesia department" section.',
+      'Jump bar: "Jump to", white buttons; green only for the page you are on.',
+      'Menu: new "Customization" with the label maker (Piedad).',
+      'Form alerts now come from Vigilant Website Forms (info@vigilantsoftware.io).',
+      'Yellow sticky notes on each page mark the features to show. Turn them off with "Notes" in this box.'] },
   { path: '/', el: '.site-header', title: 'The header stays with you',
     say: 'Scroll down: the menu, Schedule a demo and the free trial stay at the top of every page.' },
+  { path: '/', el: '.hc-open', title: 'Is my hospital using Vigilant?',
+    say: 'One field: work email. It creates a Zoho lead marked "Health system check". The team checks Zoho and emails back within one business day whether their hospital or health system already uses Vigilant.' },
   { path: '/', el: '.explore-btn', title: 'Three solutions',
     say: 'IV Verify for ICU lines, OR Verify for anesthesia syringes, and ED, PACU and Med-Surg. Each Explore button opens its page.' },
   { path: '/', el: '.ltry', title: 'Try a label',
@@ -30,7 +42,9 @@ const STEPS = [
   { path: '/', el: '.qnav', scrollFirst: 900, title: 'The jump bar',
     say: 'After a short scroll, a gray bar appears at the bottom. Its green buttons jump between solutions; the arrow goes back to the top.' },
   { path: '/our-solutions/intensive-care-units/', el: '#label', title: 'The interactive IV printer',
-    say: 'Tap the printer screen, pick a category, then a medication. The label prints with the date hung and the change date. Point out the note: change rules and labels are set up for each hospital.' },
+    say: 'Show the yellow "Tap the screen" cue. Tap the screen, pick a category, then a medication: the label prints with the date hung and the change date. Point out "On your unit, just scan the drug", then the note that change rules and labels are set up for each hospital.' },
+  { path: '/our-solutions/intensive-care-units/cardiovascular-icu/', el: '.pd-card', title: 'The Open Heart set (CVICU)',
+    say: 'On the printer tap Misc/Other, then Open Heart: 9 labels print in one go. Use the left and right arrows (or the label names) to flip through them, then show "Email me this" under the label.' },
   { path: '/our-solutions/intensive-care-units/', el: '.pd-ctas', title: 'After the print',
     say: 'Right under the printed label: the free 30-day trial, book a demo, and "Email me" for the label they just printed.' },
   { path: '/our-solutions/intensive-care-units/', el: '#units', title: 'Unit pages',
@@ -75,6 +89,11 @@ const STEPS = [
       'Nurses get a version that helps them share it with their unit manager.',
       'If no one changes the Lead Owner, the reminders go to Jessica, who follows up and introduces the territory\'s outside sales rep once she learns the hospital.',
       'Skip a reminder if you are already talking with the lead.'] },
+  { path: null, el: null, title: 'Action items and ideas we can\'t do (and why)',
+    say: ['In progress: "Is my hospital using Vigilant?" team alert and two reply templates; label maker emails (customer copy plus team alert, like Email me this); tracking which section people reach before they leave or send a form.',
+      'Fox: see labels people make in the label maker but don\'t send. We can count how many times it happens, but not who made them: the website only learns who someone is when they send the form.',
+      'Fox: see which hospital visited. Google Analytics doesn\'t show company names; only paid lookup tools can guess it.',
+      'Camera scan of a drug barcode on the website: dropped, because a phone can\'t scan its own screen.'] },
 ];
 
 function css() {
@@ -162,7 +181,7 @@ function panel() {
   const render = (point) => {
     const s = STEPS[i];
     const here = s.path === null || samePage(s.path);
-    box.innerHTML = `<div class="vgt__in"><div class="vgt__k"><span>Website training · Step ${i + 1} of ${STEPS.length}</span><span><button type="button" data-a="min">Hide</button> · <button type="button" data-a="exit">Exit training</button></span></div>
+    box.innerHTML = `<div class="vgt__in"><div class="vgt__k"><span>Website training · Step ${i + 1} of ${STEPS.length}</span><span><button type="button" data-a="notes">Notes ${notesOn() ? 'on' : 'off'}</button> · <button type="button" data-a="min">Hide</button> · <button type="button" data-a="exit">Exit training</button></span></div>
 <div class="vgt__body"><h2></h2><p></p><div class="vgt__bar"><i style="width:${Math.round(((i + 1) / STEPS.length) * 100)}%"></i></div>
 <div class="vgt__row">${i > 0 ? '<button type="button" data-a="back">Back</button>' : ''}${here ? (s.el ? '<button type="button" data-a="show">Show me</button>' : '') : '<button type="button" class="go" data-a="open">Open this page</button>'}${i < STEPS.length - 1 ? '<button type="button" class="go" data-a="next">Next</button>' : '<button type="button" class="go" data-a="restart">Start over</button>'}</div></div></div>`;
     box.querySelector('h2').textContent = s.title;
@@ -188,16 +207,82 @@ function panel() {
     else if (a === 'restart') step(0);
     else if (a === 'show') highlight(STEPS[i].el, STEPS[i].scrollFirst);
     else if (a === 'open') location.href = STEPS[i].path;
+    else if (a === 'notes') { store(NKEY, notesOn() ? '0' : '1'); e.target.textContent = 'Notes ' + (notesOn() ? 'on' : 'off'); drawNotes(); }
     else if (a === 'min') { box.classList.toggle('is-min'); e.target.textContent = box.classList.contains('is-min') ? 'Show' : 'Hide'; }
-    else if (a === 'exit') { store(KEY, null); store(STEP, null); box.remove(); flag.remove(); document.querySelectorAll('.vgt-hl').forEach((x) => x.classList.remove('vgt-hl')); toast('Training mode is off. Forms send for real again.'); }
+    else if (a === 'exit') { store(KEY, null); store(STEP, null); box.remove(); flag.remove(); document.querySelectorAll('.vgn').forEach((n) => n.remove()); document.querySelectorAll('.vgt-hl').forEach((x) => x.classList.remove('vgt-hl')); toast('Training mode is off. Forms send for real again.'); }
   });
 
   render(true);
 }
 
+// Sticky notes: yellow notes pinned next to the features to demo on each page.
+const NOTES = [
+  { path: /^\/$/, el: '.hc-open', t: 'Is my hospital using Vigilant?', b: 'Work email only. Team checks Zoho and replies in 1 business day.' },
+  { path: /^\/$/, el: '.ltry', t: 'Try a label', b: 'Pick an item, then show "Email me this label".' },
+  { path: /^\/our-solutions\/(intensive-care-units|anesthesia-syringe-labels|ed-pacu-and-med-surg)\//, el: '.hc-open', t: 'Is my hospital using Vigilant?', b: 'Replaces the big demo button. Creates a lead; team replies in 1 day.' },
+  { path: /^\/our-solutions\/intensive-care-units\//, el: '.pd-tryme', t: 'Interactive printer', b: 'Yellow cue bounces until first tap. Tap, pick a category, then an item.' },
+  { path: /^\/our-solutions\/intensive-care-units\//, el: '.pd-scan', t: 'Scan the drug', b: 'On the unit they scan; the screen is the backup.' },
+  { path: /^\/our-solutions\/intensive-care-units\/cardiovascular-icu\//, el: '.pd-card', t: 'Open Heart set', b: 'Misc/Other > Open Heart: 9 labels. Flip with the arrows. Then Email me this.' },
+  { path: /^\/our-solutions\/intensive-care-units\/$/, el: '.pd-card', t: 'Email me this label', b: 'Under the printed label. Customer gets it; team gets an alert.' },
+  { path: /^\/our-solutions\/intensive-care-units\/$/, el: '#resources', t: 'Resources', b: 'Every file has "Email me".' },
+  { path: /^\/our-solutions\/anesthesia-syringe-labels\//, el: '#print-a-case', t: 'OR Verify printer', b: 'Scan badge, pick a case, whole set prints.' },
+  { path: /^\/our-solutions\/anesthesia-syringe-labels\//, el: '#customize', t: 'New: customized', b: 'Drugs, case sets, colors, sheet sizes.' },
+  { path: /./, el: '.nav-dd--custom, [data-nav="Customization"]', t: 'New menu', b: 'Customization > label maker.' },
+];
+const NKEY = 'vg_training_notes';
+function notesOn() { return read(NKEY) !== '0'; }
+function drawNotes() {
+  document.querySelectorAll('.vgn').forEach((n) => n.remove());
+  if (!notesOn()) return;
+  const p = location.pathname;
+  let k = 0;
+  NOTES.forEach((n) => {
+    if (!n.path.test(p)) return;
+    const el = document.querySelector(n.el);
+    if (!el || !el.getClientRects().length) return;
+    const r = el.getBoundingClientRect();
+    const d = document.createElement('div');
+    d.className = 'vgn' + (k % 2 ? ' vgn--b' : '');
+    d.setAttribute('role', 'note');
+    k += 1;
+    const t = document.createElement('b'); t.textContent = k + '. ' + n.t;
+    const b = document.createElement('span'); b.textContent = n.b;
+    d.append(t, b);
+    document.body.appendChild(d);
+    const w = d.offsetWidth, h = d.offsetHeight;
+    let left = r.left + window.scrollX + Math.min(24, r.width / 2);
+    left = Math.max(8, Math.min(left, document.documentElement.clientWidth - w - 8));
+    let top = r.top + window.scrollY - h - 14;
+    if (top < 60) { top = r.bottom + window.scrollY + 14; d.classList.add('vgn--below'); }
+    d.style.left = left + 'px';
+    d.style.top = top + 'px';
+  });
+  [...document.querySelectorAll('.vgn')].sort((a, b) => parseFloat(a.style.top) - parseFloat(b.style.top))
+    .forEach((n, j) => { const t = n.querySelector('b'); t.textContent = (j + 1) + '. ' + t.textContent.replace(/^\d+\. /, ''); });
+}
+function notesCss() {
+  const s = document.createElement('style');
+  s.textContent = `.vgn{position:absolute;z-index:55;width:210px;background:#FFE680;color:#3B2F00;padding:10px 12px 12px;border-radius:2px;box-shadow:2px 6px 14px rgba(0,0,0,.22);font:13px/1.4 'Open Sans',Arial,sans-serif;transform:rotate(-1.5deg);pointer-events:none}
+.vgn--b{transform:rotate(1.5deg)}
+.vgn b{display:block;font-size:14px;margin-bottom:3px}
+.vgn::after{content:"";position:absolute;left:22px;bottom:-12px;border:12px solid transparent;border-top-color:#FFE680;border-bottom:0}
+.vgn--below::after{bottom:auto;top:-12px;border-top-color:transparent;border-bottom:12px solid #FFE680}
+@media print{.vgn{display:none}}`;
+  document.head.appendChild(s);
+}
+function startNotes() {
+  notesCss();
+  const redraw = () => requestAnimationFrame(drawNotes);
+  window.addEventListener('load', redraw);
+  window.addEventListener('resize', redraw);
+  setTimeout(redraw, 400);
+  setTimeout(redraw, 1500);
+}
+
 if (trainingOn()) {
   css();
   practiceForms();
+  startNotes();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', panel);
   else panel();
 }
