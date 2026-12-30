@@ -148,6 +148,15 @@ function css() {
 .vgt-hl{outline:4px solid #72A93D!important;outline-offset:6px;border-radius:6px;animation:vgtp 1.6s ease-out 2}
 @keyframes vgtp{0%{box-shadow:0 0 0 0 rgba(114,169,61,.6)}100%{box-shadow:0 0 0 18px rgba(114,169,61,0)}}
 .vgt-flag{position:fixed;top:0;left:0;right:0;z-index:61;background:#72A93D;color:#fff;text-align:center;font:700 13px/1 'Open Sans',Arial,sans-serif;padding:6px}
+.vgt-em{border:0;padding:0;border-radius:14px;width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 40px);box-shadow:0 24px 60px rgba(11,37,64,.35);font:14px/1.5 'Open Sans',Arial,sans-serif;color:#0B2540}
+.vgt-em::backdrop{background:rgba(11,37,64,.55)}
+.vgt-em__top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 18px;background:#EEF6E6;border-bottom:1px solid #D7E6C8}
+.vgt-em__top button{all:unset;cursor:pointer;font-size:18px;color:#44505C;padding:0 4px}
+.vgt-em__tabs{display:flex;gap:6px;padding:10px 18px 0;border-bottom:1px solid #E9EDF1}
+.vgt-em__tabs button{all:unset;cursor:pointer;font-weight:700;color:#5B6B7D;padding:6px 10px 9px;border-bottom:3px solid transparent}
+.vgt-em__tabs button[aria-selected=true]{color:#013F6B;border-bottom-color:#72A93D}
+.vgt-em__img{overflow:auto;max-height:calc(100vh - 170px);background:#E9EDF1}
+.vgt-em__img img{display:block;width:100%;height:auto}
 .vgt-toast{position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:62;background:#013F6B;color:#fff;padding:12px 16px;border-radius:10px;max-width:min(460px,calc(100vw - 32px));font:14px/1.45 'Open Sans',Arial,sans-serif;box-shadow:0 10px 30px rgba(11,37,64,.3)}
 @media(max-width:600px){.vgt{left:8px;right:8px;width:auto;bottom:76px}}
 @media(prefers-reduced-motion:reduce){.vgt-hl{animation:none}}`;
@@ -175,11 +184,35 @@ function practiceForms() {
     if (type === 'email-me') {
       const dlg = form.closest('dialog');
       if (dlg && dlg.open) dlg.close();
-      toast('Practice only: nothing was sent. On the real site the visitor gets the link by email from Jessica, and the team gets a new-lead alert.');
+      showEmails();
     } else {
       toast('Practice only: nothing was sent. On the real site this creates a Zoho lead and the team gets an alert.');
     }
   }, true);
+}
+
+// After a practice "Email me this": show both real emails, with notes on what to point out.
+function showEmails() {
+  const d = document.createElement('dialog');
+  d.className = 'vgt-em';
+  d.setAttribute('aria-label', 'What happens after Email me this');
+  d.innerHTML = `<div class="vgt-em__top"><div><b>Practice only: nothing was sent.</b> On the real site, two emails go out within a minute:</div><button type="button" data-x aria-label="Close">&#10005;</button></div>
+<div class="vgt-em__tabs" role="tablist"><button type="button" role="tab" data-v="customer" aria-selected="true">What the customer gets</button><button type="button" role="tab" data-v="team" aria-selected="false">What our team gets</button></div>
+<div class="vgt-em__img"><img alt="" width="1500" height="1089"></div>`;
+  const img = d.querySelector('img');
+  const show = (v) => {
+    img.src = '/images/training/email-me-' + v + '.webp';
+    img.alt = v === 'customer' ? 'The email the visitor receives, with notes' : 'The alert email our sales team receives, with notes';
+    d.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+  };
+  d.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (e.target === d || (b && b.hasAttribute('data-x'))) { d.close(); d.remove(); return; }
+    if (b && b.dataset.v) show(b.dataset.v);
+  });
+  document.body.appendChild(d);
+  show('customer');
+  d.showModal();
 }
 
 function highlight(sel, scrollFirst) {
