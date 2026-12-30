@@ -22,7 +22,7 @@ import '../styles/printer-demo.css';
 <div class="or-roll" role="group" aria-label="Label roll size"><span>Label roll:</span><button type="button" data-roll="small">Small</button><button type="button" data-roll="medium" aria-pressed="true">Medium</button><button type="button" data-roll="large">Large</button></div>
 <div class="pd-title" aria-live="polite"></div>
 <div class="pd-out"><div class="pd-out__fit or-fit"><div class="pd-out__label"></div></div></div>
-<div class="or-fine"><p><strong>Customizable down to the label roll.</strong> Switch between small, medium and large rolls above: a small roll suits short cases and surgery centers, a larger one long cases with many drugs. Case sets, drugs, colors and wording are all set up for your department. These are example case sets.</p></div>
+<div class="or-fine"><p><strong>Customizable down to the label roll.</strong> Switch rolls above: a small sheet holds 12 labels for short cases and surgery centers, a medium sheet 26 and a large sheet 40 for long cases with many drugs. Case sets, drugs, colors and wording are all set up for your department. These are example case sets.</p></div>
 </div>
 <div class="pd-ctas"><a class="cta" href="/schedule-a-demo/">Book a demo</a></div>
 </div>
@@ -105,7 +105,7 @@ function mount(root) {
 
   const scale = () => {
     const w0 = outLabel.firstElementChild ? outLabel.firstElementChild.offsetWidth : 520;
-    const s = Math.min(1, out.clientWidth / w0);
+    const s = Math.min(0.7, (out.clientWidth / w0) * 0.7);
     outFit.style.transform = `scale(${s})`;
     outFit.style.setProperty('--inv', String(Math.min(1.4, 1 / s)));
     out.style.height = `${Math.ceil(outFit.offsetHeight * s)}px`;
@@ -132,7 +132,8 @@ function mount(root) {
     const html = sheet(m.rows, { when: now, roll });
     outLabel.innerHTML = html + (roll !== 'medium' ? '' : DOTS.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 400 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join(''));
     const rl = SIZES[roll].label.toLowerCase();
-    titleEl.textContent = animate ? `You printed: ${m.label} case set on a ${rl} label roll` : `Example: ${m.label} case set on a ${rl} label roll`;
+    const nl = SIZES[roll].labels;
+    titleEl.textContent = animate ? `You printed: ${m.label} case set on a ${rl} label roll (${nl} labels)` : `Example: ${m.label} case set on a ${rl} label roll (${nl} labels)`;
     if (animate) {
       out.classList.remove('is-shown'); void out.offsetWidth; out.classList.add('is-shown');
       slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in" style="width:${SHEET.w}px;padding:0;background:none">${html}</div></div>`;

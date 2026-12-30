@@ -31,12 +31,21 @@ function code(seed, size, bg = '#fff') {
 
 const fitName = (t) => Math.max(10.5, Math.min(15, Math.floor(178 / (Math.max(t.length, 1) * 0.58))));
 
-// Label roll sizes shown in the demo (illustrations of small, medium and large stock).
+// Label roll sizes, from the 2026 label roll catalog: the labels are the same size,
+// a small sheet holds 12 labels, a medium sheet 26 and a large sheet 40.
 export const SIZES = {
-  small: { label: 'Small', cellW: 178, cellH: 38, name: 'Small A' },
-  medium: { label: 'Medium', cellW: SHEET.cellW, cellH: SHEET.cellH, name: 'Medium A' },
-  large: { label: 'Large', cellW: 272, cellH: 58, name: 'Large A' },
+  small: { label: 'Small', rows: 6, labels: 12, name: 'Small A' },
+  medium: { label: 'Medium', rows: 13, labels: 26, name: 'Medium A' },
+  large: { label: 'Large', rows: 20, labels: 40, name: 'Large A' },
 };
+
+// Fit a case's rows to a roll: cut to fit a smaller sheet, pad a larger one with blank labels.
+export function fitRows(rows, roll) {
+  const n = (SIZES[roll] || SIZES.medium).rows;
+  const out = rows.slice(0, n);
+  while (out.length < n) out.push([['', '#FFFFFF'], ['', '#FFFFFF']]);
+  return out;
+}
 
 export function cell(name, bg, initials, when, dims = SHEET) {
   const { cellW: W, cellH: H } = dims;
@@ -55,8 +64,8 @@ export function cell(name, bg, initials, when, dims = SHEET) {
 
 // The whole sheet. rows: [[name, color], [name, color]][]
 export function sheet(rows, { initials = 'JD', when = new Date(), size = 'Medium A', roll } = {}) {
-  const dims = (roll && SIZES[roll]) || SHEET;
-  if (roll && SIZES[roll]) size = SIZES[roll].name;
+  const dims = SHEET;
+  if (roll && SIZES[roll]) { size = SIZES[roll].name; rows = fitRows(rows, roll); }
   const { pad, gap, liner } = SHEET;
   const w = pad * 2 + dims.cellW * 2 + gap + liner;
   const h = pad * 2 + rows.length * dims.cellH + (rows.length - 1) * gap;

@@ -20,8 +20,8 @@ import PrinterDemo from '../components/PrinterDemo.astro';
   <LogoMarquee />
   <slot name="benefits" />
   <PrinterDemo unit={u.slug} />
-  <slot name="how" />
   <TrialBand title={`Try it in your ${u.label} free for 30 days`} text={u.trialText} />
+  <slot name="how" />
   <slot name="more-labels" />
   <slot name="quote" />
   <slot name="faq" />
