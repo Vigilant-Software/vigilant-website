@@ -135,12 +135,9 @@ if (dlg) {
     const sec = ctas.closest('section');
     let last = null;
     const b = button('Email me this case set');
-    sec.addEventListener('click', (e) => {
-      const it = e.target.closest && e.target.closest('.or-item');
-      if (!it) return;
-      last = clean(it.textContent);
-      b.querySelector('span').textContent = `Email me the ${last} case set`;
-    }, true);
+    const set = (name) => { last = name; b.querySelector('span').textContent = `Email me the ${last} case set`; };
+    if (sec.dataset.orCase) set(sec.dataset.orCase);
+    sec.addEventListener('or:case', (e) => set(e.detail));
     ctas.appendChild(wire(b, () => ({ item: last ? `${last} case set` : 'OR Verify case set examples', kind: 'case set', link: pageLink(sec.id) })));
   });
 

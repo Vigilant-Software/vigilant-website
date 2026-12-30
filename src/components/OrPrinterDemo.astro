@@ -12,12 +12,6 @@ import '../styles/printer-demo.css';
 <span class="pd-tryme" aria-hidden="true"><span class="pd-tryme__pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.4 15.5a1.5 1.5 0 0 1 2.5-1.6L9 16"/></svg>Tap the screen to print a case</span></span>
 </div>
 <p class="pd-hint or-hint">Tap the screen: scan your ID badge, then pick a case.</p>
-<div class="or-syr" aria-live="polite">
-<p class="or-syr__k">See it on a syringe</p>
-<p class="or-syr__name">On the syringe</p>
-<div class="or-syr__art"><svg viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"><rect x="6" y="40" width="70" height="16" rx="3" fill="#C9D2DC"/><rect x="0" y="30" width="12" height="36" rx="3" fill="#AEB9C6"/><rect x="76" y="14" width="430" height="68" rx="10" fill="#EEF3F8" stroke="#AEB9C6" stroke-width="2"/><rect x="82" y="20" width="18" height="56" rx="4" fill="#3D4A58"/><path d="M506 34h34l10 10v8l-10 10h-34z" fill="#DCE4EC" stroke="#AEB9C6" stroke-width="2"/><rect x="550" y="45" width="48" height="6" rx="3" fill="#AEB9C6"/></svg><div class="or-syr__label"></div></div>
-<p class="or-syr__hint">Point at (or tap) any label on the printed sheet to see it on a syringe.</p>
-</div>
 
 <div class="pd-fine"><p><strong>Every case set is customizable.</strong> Your anesthesia and pharmacy teams choose the case types, the drugs and concentrations in each one, their order, the label colors, the reminder line and the label roll size. The cases here are examples. Change a case, add a drug or build a new set whenever your practice changes.</p></div>
 </div>
@@ -29,7 +23,27 @@ import '../styles/printer-demo.css';
 <div class="or-roll" role="group" aria-label="Label roll size"><span>Label roll:</span><button type="button" data-roll="small">Small</button><button type="button" data-roll="medium" aria-pressed="true">Medium</button></div>
 <div class="pd-title" aria-live="polite"></div>
 <div class="pd-out"><div class="pd-out__fit or-fit"><div class="pd-out__label"></div></div></div>
-<div class="or-fine"><p><strong>Customizable down to the label roll.</strong> Switch rolls above: a small sheet holds 12 labels, for surgery centers, critical access and short cases; a medium sheet holds 26 for hospital ORs. Large sheets hold 40. Case sets, drugs, colors and wording are all set up for your department. These are example case sets.</p></div>
+<div class="or-syr" aria-live="polite">
+<p class="or-syr__k">See it on a syringe</p>
+<p class="or-syr__name">On the syringe</p>
+<div class="or-syr__art"><svg viewBox="0 0 600 130" aria-hidden="true">
+<defs><linearGradient id="orb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".18" stop-color="#E8EEF4" stop-opacity=".9"/><stop offset=".55" stop-color="#F7FAFC" stop-opacity=".7"/><stop offset=".85" stop-color="#D5DEE7" stop-opacity=".9"/><stop offset="1" stop-color="#B8C4D0"/></linearGradient>
+<linearGradient id="orr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EDF1"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C3CCD6"/></linearGradient>
+<linearGradient id="ors" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4F57"/><stop offset=".45" stop-color="#2B2F35"/><stop offset="1" stop-color="#15181C"/></linearGradient></defs>
+<rect x="4" y="38" width="16" height="54" rx="5" fill="url(#orr)" stroke="#AAB6C2"/>
+<rect x="20" y="58" width="104" height="14" rx="2" fill="url(#orr)" stroke="#AAB6C2"/>
+<rect x="104" y="20" width="12" height="90" rx="4" fill="url(#orr)" stroke="#AAB6C2"/>
+<rect x="116" y="30" width="370" height="70" rx="8" fill="url(#orb)" stroke="#9FAEBD" stroke-width="1.5"/>
+<rect x="122" y="33" width="16" height="64" rx="3" fill="url(#ors)"/>
+<g stroke="#7E8C9A" stroke-width="1"><line x1="150" y1="31" x2="150" y2="41"/><line x1="160" y1="31" x2="160" y2="37"/><line x1="170" y1="31" x2="170" y2="37"/><line x1="180" y1="31" x2="180" y2="37"/><line x1="190" y1="31" x2="190" y2="37"/><line x1="200" y1="31" x2="200" y2="41"/><line x1="210" y1="31" x2="210" y2="37"/><line x1="220" y1="31" x2="220" y2="37"/><line x1="230" y1="31" x2="230" y2="37"/><line x1="240" y1="31" x2="240" y2="37"/><line x1="250" y1="31" x2="250" y2="41"/><line x1="260" y1="31" x2="260" y2="37"/><line x1="270" y1="31" x2="270" y2="37"/><line x1="280" y1="31" x2="280" y2="37"/><line x1="290" y1="31" x2="290" y2="37"/><line x1="300" y1="31" x2="300" y2="41"/><line x1="310" y1="31" x2="310" y2="37"/><line x1="320" y1="31" x2="320" y2="37"/><line x1="330" y1="31" x2="330" y2="37"/><line x1="340" y1="31" x2="340" y2="37"/><line x1="350" y1="31" x2="350" y2="41"/><line x1="360" y1="31" x2="360" y2="37"/><line x1="370" y1="31" x2="370" y2="37"/><line x1="380" y1="31" x2="380" y2="37"/><line x1="390" y1="31" x2="390" y2="37"/><line x1="400" y1="31" x2="400" y2="41"/><line x1="410" y1="31" x2="410" y2="37"/><line x1="420" y1="31" x2="420" y2="37"/><line x1="430" y1="31" x2="430" y2="37"/><line x1="440" y1="31" x2="440" y2="37"/><line x1="450" y1="31" x2="450" y2="41"/><line x1="460" y1="31" x2="460" y2="37"/><line x1="470" y1="31" x2="470" y2="37"/></g>
+<rect x="120" y="36" width="362" height="5" rx="2" fill="#FFFFFF" opacity=".7"/>
+<path d="M486 46h22l12 10v18l-12 10h-22z" fill="url(#orb)" stroke="#9FAEBD" stroke-width="1.5"/>
+<rect x="520" y="58" width="22" height="14" rx="2" fill="url(#orr)" stroke="#9FAEBD"/>
+<path d="M542 61h52a3 3 0 0 1 0 8h-52z" fill="url(#orr)" stroke="#9FAEBD"/>
+</svg><div class="or-syr__label"></div><div class="or-syr__dots"></div></div>
+<ol class="or-syr__legend"><li><b>1</b> 2D barcodes: scan to document the dose in the EHR</li><li><b>2</b> Drug and concentration</li><li><b>3</b> Date and time it was drawn up</li><li><b>4</b> Initials: filled in from the badge scan, or written in after "No ID badge"</li><li><b>5</b> Reminder line, worded by your department</li></ol>
+<p class="or-syr__hint">Point at (or tap) any label on the printed sheet to see it on the syringe.</p>
+</div>
 </div>
 <div class="pd-ctas"><a class="cta" href="/schedule-a-demo/">Book a demo</a></div>
 </div>
@@ -46,7 +60,7 @@ import '../styles/printer-demo.css';
 .or-hd svg{width:calc(13 * var(--sh, 1px));height:calc(13 * var(--sh, 1px));flex:none}
 .or-list{flex:1;display:flex;flex-direction:column;gap:calc(3 * var(--sh, 1px));padding-right:calc(22 * var(--sw, 1px))}
 .or-ps .or-item{flex:1;background:#E9ECEF;color:#1F5FB0;font-weight:700;font-size:calc(8.5 * var(--sh, 1px));border-radius:calc(2 * var(--sh, 1px));transition:background .12s,color .12s,transform .12s}
-.or-ps .or-item:first-child,.or-item:hover{background:#1F5FB0;color:#fff}
+.or-ps .or-item:hover{background:#1F5FB0;color:#fff}
 .or-item:hover{transform:scale(1.04)}
 .or-ft{display:flex;justify-content:space-between;align-items:center;font-size:calc(6.5 * var(--sh, 1px));color:#1F5FB0;margin-top:calc(3 * var(--sh, 1px))}
 .or-ft b{letter-spacing:.22em;font-size:calc(8 * var(--sh, 1px));color:#1F5FB0}
@@ -84,12 +98,17 @@ import '../styles/printer-demo.css';
 .or-fit{width:auto}
 .pd-out__label [data-cell]{cursor:pointer;border-radius:3px;transition:box-shadow .12s}
 .pd-out__label [data-cell]:hover,.pd-out__label [data-cell].is-pick{box-shadow:0 0 0 3px #026CB5}
-.or-syr{margin-top:14px;background:#F4F7FA;border:1px solid #DCE5EE;border-radius:12px;padding:12px 14px}
+.or-syr{margin-top:14px;background:#fff;border:1px solid #DCE5EE;border-radius:12px;padding:12px 14px}
 .or-syr__k{font:700 12px/1.3 inherit;letter-spacing:.08em;text-transform:uppercase;color:#026CB5;margin:0 0 4px}
 .or-syr__name{font-size:14px;color:#0B2540;margin:0 0 8px;font-weight:600}
-.or-syr__art{position:relative;height:96px}
-.or-syr__art > svg{position:absolute;inset:0;width:100%;height:100%}
-.or-syr__label{position:absolute;left:22%;top:22px;width:230px;height:46px;transform-origin:left top;transform:scale(var(--ls,1));border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.or-syr__art{position:relative;aspect-ratio:600/130;margin:26px 0 30px}
+.or-syr__art > svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(11,37,64,.18))}
+.or-syr__label{position:absolute;left:0;top:0;width:230px;height:46px;transform-origin:left top;transform:scale(var(--ls,1));border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.25);opacity:.97}
+.or-syr__dots{position:absolute;inset:0;pointer-events:none}
+.or-syr__dots i{position:absolute;width:1.5px;margin-left:-.75px;background:#026CB5}
+.or-syr__dots span{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#026CB5;color:#fff;font:700 11px/20px Arial,Helvetica,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+.or-syr__legend{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:13px;color:#0B2540}
+.or-syr__legend b{display:inline-block;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#026CB5;color:#fff;font-size:11px;line-height:18px;text-align:center}
 .or-syr__hint{font-size:12.5px;color:#4A5B6E;margin:6px 0 0}
 </style>
 
@@ -150,9 +169,22 @@ function mount(root) {
     if (!c || !syr) return;
     const [n] = cur.rows[Math.floor(i / 2)][i % 2];
     syr.innerHTML = c.innerHTML;
-    const art = syr.parentElement, ls = Math.min(1.25, (art.clientWidth * 0.5) / SHEET.cellW);
+    const art = syr.parentElement, u = art.clientWidth / 600;
+    const ls = Math.min((370 * u * 0.8) / SHEET.cellW, (70 * u * 0.9) / SHEET.cellH);
+    const lx = (146 * u), ly = (65 * u) - (SHEET.cellH * ls) / 2;
     syr.style.setProperty('--ls', String(ls));
-    syr.style.top = `${Math.round((art.clientHeight - SHEET.cellH * ls) / 2)}px`;
+    syr.style.left = `${lx}px`; syr.style.top = `${ly}px`;
+    const dots = art.querySelector('.or-syr__dots');
+    const lab = syr.firstElementChild;
+    dots.innerHTML = ['bar', 'name', 'date', 'init', 'warn'].map((p, n) => {
+      const el = lab && lab.querySelector(`[data-p="${p}"]`);
+      if (!el) return '';
+      let x = 0, y = 0;
+      for (let e = el; e && e !== lab; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+      const cx = lx + (x + (p === 'date' ? Math.min(el.offsetWidth, 36) / 2 : p === 'name' ? Math.max(70, el.offsetWidth * 0.6) : el.offsetWidth / 2)) * ls, below = p === 'warn' || p === 'init';
+      const ey = ly + (below ? (y + el.offsetHeight) : y) * ls, dy = below ? ly + SHEET.cellH * ls + 30 * u + 12 : ly - 30 * u - 12;
+      return `<i style="left:${cx}px;top:${Math.min(ey, dy)}px;height:${Math.abs(dy - ey)}px"></i><span style="left:${cx}px;top:${dy}px">${n + 1}</span>`;
+    }).join('');
     syrName.textContent = n ? `On the syringe: ${n}` : 'On the syringe: a blank label for a drug you add by hand';
     outLabel.querySelectorAll('[data-cell]').forEach((x) => x.classList.toggle('is-pick', x === c));
   }
@@ -160,6 +192,8 @@ function mount(root) {
   function show(c, animate) {
     const now = new Date(); now.setSeconds(0, 0);
     cur = c;
+    const sec = root.closest('section');
+    if (sec) { sec.dataset.orCase = c.label; sec.dispatchEvent(new CustomEvent('or:case', { detail: c.label })); }
     const html = sheet(c.rows, { when: now, roll, size: c.type, reminder: c.reminder });
     outLabel.innerHTML = html;
     const rl = SIZES[roll].label.toLowerCase(), nl = SIZES[roll].labels;

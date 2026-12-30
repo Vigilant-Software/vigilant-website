@@ -54,16 +54,16 @@ export function cell(name, bg, initials, when, dims = SHEET, reminder = 'Start u
   if (!name) return `<div style="${base}"></div>`;
   const barInk = bg.toUpperCase() === '#FFFFFF' ? '#FFFFFF' : bg;
   return `<div style="${base};display:flex;gap:6px;padding:4px 6px 4px 5px;color:#000;font-family:Arial,Helvetica,sans-serif">`
-    + `<div style="display:flex;flex-direction:column;justify-content:space-between;flex:none">${code(name + 'a', Math.round(17 * k), bg)}${code(name + 'b', Math.round(17 * k), bg)}</div>`
+    + `<div data-p="bar" style="display:flex;flex-direction:column;justify-content:space-between;flex:none">${code(name + 'a', Math.round(17 * k), bg)}${code(name + 'b', Math.round(17 * k), bg)}</div>`
     + `<div style="min-width:0;display:flex;flex-direction:column;justify-content:space-between">`
-    + `<div style="font-size:${Math.round(fitName(name) * Math.min(k, W / SHEET.cellW) * 10) / 10}px;font-weight:700;line-height:1.05;white-space:nowrap">${esc(name)}</div>`
-    + `<div style="font-size:${Math.round(11 * k * 10) / 10}px;font-weight:700;line-height:1.05;white-space:nowrap">${esc(initials)}&nbsp; ${esc(stamp(when))}</div>`
-    + `<div style="background:#000;color:${barInk};font-size:${Math.round(8 * k * 10) / 10}px;font-weight:700;line-height:1.3;padding:0 4px;white-space:nowrap;width:fit-content">${esc(reminder)}</div>`
+    + `<div data-p="name" style="font-size:${Math.round(fitName(name) * Math.min(k, W / SHEET.cellW) * 10) / 10}px;font-weight:700;line-height:1.05;white-space:nowrap">${esc(name)}</div>`
+    + `<div style="font-size:${Math.round(11 * k * 10) / 10}px;font-weight:700;line-height:1.05;white-space:nowrap"><span data-p="date">${esc(stamp(when))}</span>&nbsp; <span data-p="init">${initials ? esc(initials) : 'INIT: ______'}</span></div>`
+    + `<div data-p="warn" style="background:#000;color:${barInk};font-size:${Math.round(8 * k * 10) / 10}px;font-weight:700;line-height:1.3;padding:0 4px;white-space:nowrap;width:fit-content">${esc(reminder)}</div>`
     + `</div></div>`;
 }
 
 // The whole sheet. rows: [[name, color], [name, color]][]
-export function sheet(rows, { initials = 'JD', when = new Date(), size = 'Medium A', roll, reminder } = {}) {
+export function sheet(rows, { initials = '', when = new Date(), size = 'Medium A', roll, reminder } = {}) {
   const dims = SHEET;
   if (roll && SIZES[roll]) rows = fitRows(rows, roll);
   const { pad, gap, liner } = SHEET;

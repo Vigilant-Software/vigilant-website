@@ -5,6 +5,142 @@
 export const orCases = {
  "small": [
   {
+   "k": "sgeneral",
+   "label": "General",
+   "type": "Small U",
+   "reminder": "EXP: Start use w/in 4 hr",
+   "rows": [
+    [
+     [
+      "fentaNYL 50 mcg/mL",
+      "#6AC4EB"
+     ],
+     [
+      "succinylcholine 20 mg/mL",
+      "#FF0000"
+     ]
+    ],
+    [
+     [
+      "Dilaudid 100 mcg/mL",
+      "#6AC4EB"
+     ],
+     [
+      "rocuronium 10 mg/mL",
+      "#FF0000"
+     ]
+    ],
+    [
+     [
+      "midazolam 1 mg/mL",
+      "#FD8213"
+     ],
+     [
+      "sugammadex 100 mg/mL",
+      "#FFFFFF"
+     ]
+    ],
+    [
+     [
+      "propofol 10 mg/mL",
+      "#FEE35A"
+     ],
+     [
+      "ketamine 10 mg/mL",
+      "#FEE35A"
+     ]
+    ],
+    [
+     [
+      "glycopyrrolate 0.2 mg/mL",
+      "#A2D65C"
+     ],
+     [
+      "lidocaine 1% (10 mg/mL)",
+      "#BDBDBD"
+     ]
+    ],
+    [
+     [
+      "phenylephrine 100 mcg/mL",
+      "#DABDDE"
+     ],
+     [
+      "ePHEDrine 5 mg/mL",
+      "#DABDDE"
+     ]
+    ]
+   ]
+  },
+  {
+   "k": "lma",
+   "label": "General with LMA",
+   "type": "Small D",
+   "reminder": "EXP: Start use w/in 4 hr",
+   "rows": [
+    [
+     [
+      "fentaNYL 50 mcg/mL",
+      "#6AC4EB"
+     ],
+     [
+      "succinylcholine 20 mg/mL",
+      "#EB0628"
+     ]
+    ],
+    [
+     [
+      "",
+      "#6AC4EB"
+     ],
+     [
+      "rocuronium 10 mg/mL",
+      "#EB0628"
+     ]
+    ],
+    [
+     [
+      "midazolam 1 mg/mL",
+      "#FD8213"
+     ],
+     [
+      "lidocaine 2% (20 mg/mL)",
+      "#B1A89E"
+     ]
+    ],
+    [
+     [
+      "propofol 10 mg/mL",
+      "#FEE35A"
+     ],
+     [
+      "zofran 2 mg/mL",
+      "#FFFFFF"
+     ]
+    ],
+    [
+     [
+      "glycopyrrolate 0.2 mg/mL",
+      "#A2D65C"
+     ],
+     [
+      "ancef 1 gm/10 mL",
+      "#FFFFFF"
+     ]
+    ],
+    [
+     [
+      "phenylephrine 100 mcg/mL",
+      "#DABDDE"
+     ],
+     [
+      "decadron 4 mg/mL",
+      "#FFFFFF"
+     ]
+    ]
+   ]
+  },
+  {
    "k": "gi",
    "label": "GI",
    "type": "Small C",
@@ -408,142 +544,6 @@ export const orCases = {
      [
       "ancef 1 gm/10 mL",
       "#FFFFFF"
-     ]
-    ]
-   ]
-  },
-  {
-   "k": "lma",
-   "label": "General with LMA",
-   "type": "Small D",
-   "reminder": "EXP: Start use w/in 4 hr",
-   "rows": [
-    [
-     [
-      "fentaNYL 50 mcg/mL",
-      "#6AC4EB"
-     ],
-     [
-      "succinylcholine 20 mg/mL",
-      "#EB0628"
-     ]
-    ],
-    [
-     [
-      "",
-      "#6AC4EB"
-     ],
-     [
-      "rocuronium 10 mg/mL",
-      "#EB0628"
-     ]
-    ],
-    [
-     [
-      "midazolam 1 mg/mL",
-      "#FD8213"
-     ],
-     [
-      "lidocaine 2% (20 mg/mL)",
-      "#B1A89E"
-     ]
-    ],
-    [
-     [
-      "propofol 10 mg/mL",
-      "#FEE35A"
-     ],
-     [
-      "zofran 2 mg/mL",
-      "#FFFFFF"
-     ]
-    ],
-    [
-     [
-      "glycopyrrolate 0.2 mg/mL",
-      "#A2D65C"
-     ],
-     [
-      "ancef 1 gm/10 mL",
-      "#FFFFFF"
-     ]
-    ],
-    [
-     [
-      "phenylephrine 100 mcg/mL",
-      "#DABDDE"
-     ],
-     [
-      "decadron 4 mg/mL",
-      "#FFFFFF"
-     ]
-    ]
-   ]
-  },
-  {
-   "k": "sgeneral",
-   "label": "General",
-   "type": "Small U",
-   "reminder": "EXP: Start use w/in 4 hr",
-   "rows": [
-    [
-     [
-      "fentaNYL 50 mcg/mL",
-      "#6AC4EB"
-     ],
-     [
-      "succinylcholine 20 mg/mL",
-      "#FF0000"
-     ]
-    ],
-    [
-     [
-      "Dilaudid 100 mcg/mL",
-      "#6AC4EB"
-     ],
-     [
-      "rocuronium 10 mg/mL",
-      "#FF0000"
-     ]
-    ],
-    [
-     [
-      "midazolam 1 mg/mL",
-      "#FD8213"
-     ],
-     [
-      "sugammadex 100 mg/mL",
-      "#FFFFFF"
-     ]
-    ],
-    [
-     [
-      "propofol 10 mg/mL",
-      "#FEE35A"
-     ],
-     [
-      "ketamine 10 mg/mL",
-      "#FEE35A"
-     ]
-    ],
-    [
-     [
-      "glycopyrrolate 0.2 mg/mL",
-      "#A2D65C"
-     ],
-     [
-      "lidocaine 1% (10 mg/mL)",
-      "#BDBDBD"
-     ]
-    ],
-    [
-     [
-      "phenylephrine 100 mcg/mL",
-      "#DABDDE"
-     ],
-     [
-      "ePHEDrine 5 mg/mL",
-      "#DABDDE"
      ]
     ]
    ]
