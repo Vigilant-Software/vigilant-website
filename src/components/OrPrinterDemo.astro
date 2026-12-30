@@ -154,11 +154,11 @@ function mount(root) {
     if (!c || !syr) return;
     const [n] = cur.rows[Math.floor(i / 2)][i % 2];
     syr.innerHTML = c.innerHTML;
-    const art = syr.parentElement, Z = 1.35, ox = 78, oy = 86, u = (art.clientWidth / 736) * Z;
+    const art = syr.parentElement, Z = 1.25, ox = 60, oy = 60, u = (art.clientWidth / 736) * Z;
     const ph = art.querySelector('img');
     if (ph) { ph.style.width = `${736 * u}px`; ph.style.height = `${300 * u}px`; ph.style.left = `${-ox * u}px`; ph.style.top = `${-oy * u}px`; }
     const A = -42 * Math.PI / 180, cos = Math.cos(A), sin = Math.sin(A);
-    const ls = (50 * u) / SHEET.cellH, ly = (56 * u) / SHEET.cellH, cx = (345 - ox) * u, cy = (209 - oy) * u;
+    const ls = (50 * u) / SHEET.cellH, ly = (56 * u) / SHEET.cellH, cx = (349 - ox) * u, cy = (206 - oy) * u;
     syr.style.left = `${cx - SHEET.cellW / 2}px`; syr.style.top = `${cy - SHEET.cellH / 2}px`;
     syr.style.transform = `rotate(-42deg) scale(${ls}, ${ly})`;
     const at = (x, y) => { const dx = (x - SHEET.cellW / 2) * ls, dy = (y - SHEET.cellH / 2) * ly; return [cx + dx * cos - dy * sin, cy + dx * sin + dy * cos]; };
