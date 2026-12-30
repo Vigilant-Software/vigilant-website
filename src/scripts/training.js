@@ -82,7 +82,7 @@ const STEPS = [
 ];
 
 // "What's new" list: each item opens its page and points at the feature.
-const NEW_DATE = 'Dec 29';
+const NEW_DATE = 'Dec 29 to 30';
 // What's new: walked through one at a time, like the steps.
 const WHATS_NEW = [
   { path: '/our-solutions/intensive-care-units/', el: '.hc-open', title: '"Is my hospital using Vigilant?" button',
@@ -103,6 +103,16 @@ const WHATS_NEW = [
     say: "Piedad's label maker is under Customization in the menu: build a sample IV Verify label and send it to us." },
   { path: '/trial/', el: '#how-the-trial-works', title: 'How the trial works',
     say: 'Now on the free trial page, right under the two choices (nurse or department leader).' },
+  { path: '/our-solutions/anesthesia-syringe-labels/', el: '#print-a-case .pd-tryme', title: 'OR Verify: fully customizable printer',
+    say: 'The OR printer now says it is fully customizable, has the yellow "Tap the screen" cue, and its 2D barcodes take the label color.' },
+  { path: '/our-solutions/anesthesia-syringe-labels/', el: '.or-roll', title: 'OR Verify: real case sets on Small and Medium rolls',
+    say: 'Each case prints its own drugs on its own label type (for example Small D or Medium A), with the colors of that label stock. Small has 9 cases over 3 pages, Medium has 10; use the arrows on the screen to see more.' },
+  { path: '/our-solutions/anesthesia-syringe-labels/', el: '.or-syr', title: 'OR Verify: see a label on a syringe',
+    say: 'Point at or tap any label on the printed sheet and it shows on the syringe below the printer.' },
+  { path: '/our-solutions/anesthesia-syringe-labels/', el: '#how', title: 'How it works: shorter, right after the demo section',
+    say: 'On IV Verify, OR Verify, ED and every unit page, How it works now sits right after the demo or trial section and is compact. OR Verify starts with getting started: we work with your anesthesia lead and ship the printers ready to use.' },
+  { path: null, el: null, title: 'Forms start empty',
+    say: 'Forms no longer fill in what a visitor typed before, and nothing is kept in their browser.' },
   { path: null, el: null, title: 'Still in progress',
     say: ['"Is my hospital using Vigilant?" team alert and two reply emails.',
       'Label maker emails: customer copy plus team alert, like Email me this.',

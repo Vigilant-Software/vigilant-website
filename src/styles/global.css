@@ -132,3 +132,29 @@ main a[style*="border-radius: 8px"][style*="padding"]:hover, main a[style*="bord
 .explore-btn { align-self: flex-start; margin-top: auto; background: #026CB5; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 8px; transition: transform .15s; }
 .explore-btn:hover { transform: scale(1.05); }
 @media (max-width: 860px) { .site-header { max-height: 100vh; overflow-y: auto; } }
+
+/* How it works: compact, so it doesn't fill a laptop screen. */
+section#how{padding-top:32px!important;padding-bottom:8px!important}
+section#how > div{padding-top:0!important;padding-bottom:0!important}
+section#how > div > div,section#how > div[style*="grid"]{padding:clamp(18px,2.4vw,28px)!important;gap:24px!important;grid-template-columns:minmax(0,1fr) minmax(160px,240px)!important}
+section#how div[style*="grid"]{gap:24px!important}
+section#how h2{font-size:24px!important}
+section#how h3{font-size:16px!important}
+section#how ol{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 18px!important}
+section#how li strong{font-size:15px!important}
+section#how li span:not(:first-child),section#how li div > span{font-size:14px!important;line-height:1.45!important}
+section#how li > span:first-child{width:28px!important;height:28px!important;font-size:14px}
+section#how img{max-width:220px!important}
+section#how figcaption{font-size:12px!important}
+section#how div[style*="flex-direction: column; gap: 22px"]{gap:12px!important}
+@media (max-width:760px){section#how > div > div,section#how > div[style*="grid"]{grid-template-columns:1fr!important}section#how img{max-width:180px!important}}
+@media (min-width:761px){section#how div[style*="grid"] > :has(h2){grid-column:1;grid-row:1}section#how div[style*="grid"] > :not(:has(h2)){grid-column:2;grid-row:1}}
+section#how h2{font-size:22px!important;margin-bottom:0!important}
+section#how li span:not(:first-child),section#how li div > span{font-size:13px!important;line-height:1.4!important}
+section#how ul{display:flex!important;flex-wrap:wrap!important;gap:4px 18px!important;padding-top:10px!important;margin-top:0!important}
+section#how ul li{font-size:13px!important;padding:0!important}
+section#how img{max-width:170px!important}
+section#how div[style*="flex-direction: column; gap: 22px"]{gap:10px!important}
+
+section#how > div{max-width:1100px;margin-left:auto!important;margin-right:auto!important}
+section#how figure{gap:6px!important}
