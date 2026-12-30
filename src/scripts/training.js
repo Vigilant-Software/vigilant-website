@@ -48,7 +48,7 @@ const STEPS = [
   { path: '/trial/', el: '#top', title: 'The free 30-day trial',
     say: 'Two paths: a nurse can ask her manager for a trial, and a manager can send the IV Rules form so we set the printer up with the unit\'s own rules.' },
   { path: '/schedule-a-demo/', el: 'form[data-form="demo"]', title: 'Practice the demo form',
-    say: 'Fill it in and press the button. In training nothing is sent. On the real site this creates a Zoho lead and the team gets an alert, and what they typed fills in their next form for 30 days, with "Not you? Clear".' },
+    say: 'Fill it in and press the button. In training nothing is sent. On the real site this creates a Zoho lead and the team gets an alert.' },
   { path: '/schedule-a-demo/', el: '.site-footer__co', title: 'Email me this website',
     say: 'In the footer of every page. Try it: in training it shows what would happen instead of sending.' },
   { path: null, el: null, title: 'Behind the scenes: where each form goes',

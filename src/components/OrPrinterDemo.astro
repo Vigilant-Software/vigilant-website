@@ -12,18 +12,19 @@ import '../styles/printer-demo.css';
 <span class="pd-tryme" aria-hidden="true"><span class="pd-tryme__pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.4 15.5a1.5 1.5 0 0 1 2.5-1.6L9 16"/></svg>Tap the screen to print a case</span></span>
 </div>
 <p class="pd-hint or-hint">Tap the screen: scan your ID badge, then pick a case.</p>
-<div class="pd-fine"><p><strong>Case sets vary by hospital and practice.</strong> Your anesthesia and pharmacy teams choose the case types, the drugs and concentrations in each one, their order, the label colors and the reminder line. The cases here are examples. Change a case, add a drug or build a new set whenever your practice changes.</p></div>
+<div class="pd-fine"><p><strong>Every case set is customizable.</strong> Your anesthesia and pharmacy teams choose the case types, the drugs and concentrations in each one, their order, the label colors, the reminder line and the label roll size. The cases here are examples. Change a case, add a drug or build a new set whenever your practice changes.</p></div>
 </div>
 <div class="pd-right">
-<div class="k">Try it</div>
-<h2>Tap the printer. Print a whole case.</h2>
-<p class="lead">One badge scan and one tap print every syringe label for the case: each drug and concentration, who prepared it and when, and a 2D barcode for documenting the dose in the EHR.</p>
+<div class="k">Try it · Fully customizable</div>
+<h2>Tap the printer. Print a whole case, your way.</h2>
+<p class="lead">One badge scan and one tap print every syringe label for the case: each drug and concentration, who prepared it and when, and a 2D barcode for documenting the dose in the EHR. Everything you see is customizable for your department.</p>
 <div class="pd-card">
+<div class="or-roll" role="group" aria-label="Label roll size"><span>Label roll:</span><button type="button" data-roll="small">Small</button><button type="button" data-roll="medium" aria-pressed="true">Medium</button><button type="button" data-roll="large">Large</button></div>
 <div class="pd-title" aria-live="polite"></div>
 <div class="pd-out"><div class="pd-out__fit or-fit"><div class="pd-out__label"></div></div></div>
-<div class="or-fine"><p><strong>Small, medium or large sheets.</strong> Pick the label sheet that fits the case: a small sheet for a short case with a few drugs, a large one for a long case with many. These are example case sets.</p></div>
+<div class="or-fine"><p><strong>Customizable down to the label roll.</strong> Switch between small, medium and large rolls above: a small roll suits short cases and surgery centers, a larger one long cases with many drugs. Case sets, drugs, colors and wording are all set up for your department. These are example case sets.</p></div>
 </div>
-<a class="cta" href="/schedule-a-demo/">See OR Verify print your case sets</a>
+<div class="pd-ctas"><a class="cta" href="/schedule-a-demo/">Book a demo</a></div>
 </div>
 </div>
 </section>
@@ -54,6 +55,9 @@ import '../styles/printer-demo.css';
 .or-ps .or-nobadge{background:#fff;color:#0B2540;border:1px solid #9AA8B7;font-size:calc(8 * var(--sh, 1px));padding:calc(7 * var(--sh, 1px)) calc(5 * var(--sw, 1px));border-radius:calc(2 * var(--sh, 1px));transition:transform .12s,background .12s}
 .or-bart:hover,.or-nobadge:hover{transform:scale(1.06)}
 .or-nobadge:hover{background:#E9ECEF}
+.or-roll{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;font:700 13px 'Open Sans',Arial,sans-serif;color:#44505C}
+.or-roll button{font:700 13px 'Open Sans',Arial,sans-serif;border:2px solid #026CB5;background:#fff;color:#026CB5;border-radius:999px;padding:5px 12px;cursor:pointer}
+.or-roll button[aria-pressed=true]{background:#026CB5;color:#fff}
 .or-bft{text-align:center;font-size:calc(7 * var(--sh, 1px));letter-spacing:.22em;color:#1F5FB0}
 .or-printing{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(3 * var(--sh, 1px));font-weight:700;font-size:calc(10 * var(--sh, 1px))}
 .or-printing svg{width:calc(34 * var(--sh, 1px));height:calc(30 * var(--sh, 1px))}
@@ -69,7 +73,7 @@ import '../styles/printer-demo.css';
 
 <script>
 import { orMacros, orMacroOrder } from '../data/orLabels.js';
-import { sheet, SHEET } from '../scripts/orSheet.js';
+import { sheet, SHEET, SIZES } from '../scripts/orSheet.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const p2 = (n) => String(n).padStart(2, '0');
@@ -97,10 +101,11 @@ function mount(root) {
   const outFit = out.querySelector('.pd-out__fit');
   const outLabel = out.querySelector('.pd-out__label');
   const titleEl = pd.querySelector('.pd-title');
-  let view = 'badge', timer;
+  let view = 'badge', timer, roll = 'medium', lastK = 'general';
 
   const scale = () => {
-    const s = Math.min(1, out.clientWidth / 520);
+    const w0 = outLabel.firstElementChild ? outLabel.firstElementChild.offsetWidth : 520;
+    const s = Math.min(1, out.clientWidth / w0);
     outFit.style.transform = `scale(${s})`;
     outFit.style.setProperty('--inv', String(Math.min(1.4, 1 / s)));
     out.style.height = `${Math.ceil(outFit.offsetHeight * s)}px`;
@@ -123,15 +128,18 @@ function mount(root) {
   function show(k, animate) {
     const m = orMacros[k];
     const now = new Date(); now.setSeconds(0, 0);
-    const html = sheet(m.rows, { when: now });
-    outLabel.innerHTML = html + DOTS.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 400 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join('');
-    titleEl.textContent = animate ? `You printed: ${m.label} case set in medium label roll` : `Example: ${m.label} case set in medium label roll`;
+    lastK = k;
+    const html = sheet(m.rows, { when: now, roll });
+    outLabel.innerHTML = html + (roll !== 'medium' ? '' : DOTS.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 400 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join(''));
+    const rl = SIZES[roll].label.toLowerCase();
+    titleEl.textContent = animate ? `You printed: ${m.label} case set on a ${rl} label roll` : `Example: ${m.label} case set on a ${rl} label roll`;
     if (animate) {
       out.classList.remove('is-shown'); void out.offsetWidth; out.classList.add('is-shown');
       slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in" style="width:${SHEET.w}px;padding:0;background:none">${html}</div></div>`;
       const paper = slot.querySelector('.pd-paper');
       const inner = paper.querySelector('.pd-paper__in');
-      const s = (slot.clientWidth * 0.98) / SHEET.w;
+      const s = (slot.clientWidth * 0.98) / outLabel.firstElementChild.offsetWidth;
+      inner.style.width = `${outLabel.firstElementChild.offsetWidth}px`;
       inner.style.transform = `scale(${s})`;
       const h = Math.ceil(inner.offsetHeight * s);
       paper.style.setProperty('--h', `${h}px`);
@@ -157,6 +165,11 @@ function mount(root) {
       timer = setTimeout(() => { view = 'macro'; draw(); }, 2600);
     }
   });
+  pd.querySelectorAll('.or-roll [data-roll]').forEach((b) => b.addEventListener('click', () => {
+    roll = b.dataset.roll;
+    pd.querySelectorAll('.or-roll [data-roll]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    show(lastK, false);
+  }));
   draw();
   show('general', false);
 }
