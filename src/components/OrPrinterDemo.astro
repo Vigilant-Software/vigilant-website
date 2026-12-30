@@ -26,7 +26,7 @@ import '../styles/printer-demo.css';
 <div class="or-syr" aria-live="polite">
 <p class="or-syr__k">See it on a syringe</p>
 <p class="or-syr__name">On the syringe</p>
-<div class="or-syr__art"><img src="/images/product/or-syringe-plain.webp" alt="" width="885" height="192" loading="lazy" decoding="async"><div class="or-syr__label"></div><svg class="or-syr__dots" aria-hidden="true"></svg></div>
+<div class="or-syr__art"><img src="/images/product/or-syringe-10ml.webp" alt="" width="940" height="193" loading="lazy" decoding="async"><div class="or-syr__label"></div><svg class="or-syr__dots" aria-hidden="true"></svg></div>
 <ol class="or-syr__legend"><li><b>1</b> 2D barcodes: scan to document the dose in the EHR</li><li><b>2</b> Drug and concentration</li><li><b>3</b> Date and time it was drawn up</li><li><b>4</b> Initials: filled in from the badge scan, or written in after "No ID badge"</li><li><b>5</b> Reminder, warning or note line, worded by your department</li></ol>
 <p class="or-syr__hint">Point at (or tap) any label on the printed sheet to see it on the syringe.</p>
 </div>
@@ -87,7 +87,7 @@ import '../styles/printer-demo.css';
 .or-syr{margin-top:14px;background:#fff;border:1px solid #DCE5EE;border-radius:12px;padding:12px 14px}
 .or-syr__k{font:700 12px/1.3 inherit;letter-spacing:.08em;text-transform:uppercase;color:#026CB5;margin:0 0 4px}
 .or-syr__name{font-size:14px;color:#0B2540;margin:0 0 8px;font-weight:600}
-.or-syr__art{position:relative;aspect-ratio:885/192;margin:40px 0 40px}
+.or-syr__art{position:relative;aspect-ratio:940/193;border-radius:8px;margin:40px 0 40px}
 .or-syr__art > img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .or-syr__label{position:absolute;left:0;top:0;width:230px;height:46px;transform-origin:0 0;border-radius:2px}
 .or-syr__dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -99,7 +99,7 @@ import '../styles/printer-demo.css';
 
 <script>
 import { orCases } from '../data/orCases.js';
-import { sheet, SHEET, SIZES } from '../scripts/orSheet.js';
+import { sheet, cell, SHEET, SIZES } from '../scripts/orSheet.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const p2 = (n) => String(n).padStart(2, '0');
@@ -153,13 +153,16 @@ function mount(root) {
     const c = outLabel.querySelector(`[data-cell="${i}"]`);
     if (!c || !syr) return;
     const [n] = cur.rows[Math.floor(i / 2)][i % 2];
-    syr.innerHTML = c.innerHTML;
-    const art = syr.parentElement, u = art.clientWidth / 885;
-    const sx = (458 * u) / SHEET.cellW, sy = (82 * u) / SHEET.cellH, lx = 210 * u, ly = 56 * u;
+    const [nm, bg] = cur.rows[Math.floor(i / 2)][i % 2];
+    const LW = 230, LH = 67;
+    syr.style.width = `${LW}px`; syr.style.height = `${LH}px`;
+    syr.innerHTML = cell(nm, bg, '', new Date(), { cellW: LW, cellH: LH }, cur.reminder);
+    const art = syr.parentElement, u = art.clientWidth / 940;
+    const sx = (256 * u) / LW, sy = sx, lx = 177 * u, ly = (63 - (LH * sx) / u / 2) * u;
     syr.style.left = `${lx}px`; syr.style.top = `${ly}px`;
-    syr.style.transform = `scale(${sx}, ${sy})`;
+    syr.style.transform = `scale(${sx})`;
     const dots = art.querySelector('.or-syr__dots');
-    const lab = syr.firstElementChild, R = 10, top = -22, bot = 192 * u + 22;
+    const lab = syr.firstElementChild, R = 10, top = -22, bot = 193 * u + 22;
     dots.innerHTML = ['bar', 'name', 'date', 'init', 'warn'].map((p, n) => {
       const el = lab && lab.querySelector(`[data-p="${p}"]`);
       if (!el) return '';
