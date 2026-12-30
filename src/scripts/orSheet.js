@@ -47,7 +47,7 @@ export function fitRows(rows, roll) {
   return out;
 }
 
-export function cell(name, bg, initials, when, dims = SHEET) {
+export function cell(name, bg, initials, when, dims = SHEET, reminder = 'Start use w/in 1 hr of vial transfer.') {
   const { cellW: W, cellH: H } = dims;
   const k = H / SHEET.cellH;
   const base = `position:relative;width:${W}px;height:${H}px;background:${bg};border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);overflow:hidden;box-sizing:border-box`;
@@ -58,18 +58,18 @@ export function cell(name, bg, initials, when, dims = SHEET) {
     + `<div style="min-width:0;display:flex;flex-direction:column;justify-content:space-between">`
     + `<div style="font-size:${Math.round(fitName(name) * Math.min(k, W / SHEET.cellW) * 10) / 10}px;font-weight:700;line-height:1.05;white-space:nowrap">${esc(name)}</div>`
     + `<div style="font-size:${Math.round(11 * k * 10) / 10}px;font-weight:700;line-height:1.05;white-space:nowrap">${esc(initials)}&nbsp; ${esc(stamp(when))}</div>`
-    + `<div style="background:#000;color:${barInk};font-size:${Math.round(8 * k * 10) / 10}px;font-weight:700;line-height:1.3;padding:0 4px;white-space:nowrap;width:fit-content">${esc(initials)}: Start use w/in 1 hr of vial transfer.</div>`
+    + `<div style="background:#000;color:${barInk};font-size:${Math.round(8 * k * 10) / 10}px;font-weight:700;line-height:1.3;padding:0 4px;white-space:nowrap;width:fit-content">${esc(reminder)}</div>`
     + `</div></div>`;
 }
 
 // The whole sheet. rows: [[name, color], [name, color]][]
-export function sheet(rows, { initials = 'JD', when = new Date(), size = 'Medium A', roll } = {}) {
+export function sheet(rows, { initials = 'JD', when = new Date(), size = 'Medium A', roll, reminder } = {}) {
   const dims = SHEET;
-  if (roll && SIZES[roll]) { size = SIZES[roll].name; rows = fitRows(rows, roll); }
+  if (roll && SIZES[roll]) rows = fitRows(rows, roll);
   const { pad, gap, liner } = SHEET;
   const w = pad * 2 + dims.cellW * 2 + gap + liner;
   const h = pad * 2 + rows.length * dims.cellH + (rows.length - 1) * gap;
-  const grid = rows.map((r) => r.map(([n, c]) => cell(n, c, initials, when, dims)).join('')).join('');
+  const grid = rows.map((r, ri) => r.map(([n, c], ci) => `<div data-cell="${ri * 2 + ci}" style="line-height:0">${cell(n, c, initials, when, dims, reminder)}</div>`).join('')).join('');
   return `<div style="position:relative;width:${w}px;height:${h}px;background:#F2F0EA;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.18);box-sizing:border-box;padding:${pad}px;display:flex;gap:${pad}px">`
     + `<div style="display:grid;grid-template-columns:repeat(2,${dims.cellW}px);gap:${gap}px">${grid}</div>`
     + `<div style="width:${liner - pad}px;border-left:1px dashed #C9C4B8;display:flex;align-items:center;justify-content:center"><span style="writing-mode:vertical-rl;transform:rotate(180deg);font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.12em;color:#8A8578">${esc(size)}</span></div>`
