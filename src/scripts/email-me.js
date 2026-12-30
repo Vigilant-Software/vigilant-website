@@ -112,7 +112,7 @@ if (dlg) {
   });
 
   // IV printer: the label or label set printed last.
-  document.querySelectorAll('.pd-ctas').forEach((ctas) => {
+  document.querySelectorAll('.pd-ctas:not(#print-a-case .pd-ctas)').forEach((ctas) => {
     const sec = ctas.closest('section');
     let last = null;
     const b = button('Email me this label');
@@ -131,18 +131,17 @@ if (dlg) {
   });
 
   // OR printer: the case set printed last.
-  document.querySelectorAll('#print-a-case .cta').forEach((cta) => {
-    const sec = cta.closest('section');
+  document.querySelectorAll('#print-a-case .pd-ctas').forEach((ctas) => {
+    const sec = ctas.closest('section');
     let last = null;
     const b = button('Email me this case set');
-    b.style.marginLeft = '10px';
     sec.addEventListener('click', (e) => {
       const it = e.target.closest && e.target.closest('.or-item');
       if (!it) return;
       last = clean(it.textContent);
       b.querySelector('span').textContent = `Email me the ${last} case set`;
     }, true);
-    cta.after(wire(b, () => ({ item: last ? `${last} case set` : 'OR Verify case set examples', kind: 'case set', link: pageLink(sec.id) })));
+    ctas.appendChild(wire(b, () => ({ item: last ? `${last} case set` : 'OR Verify case set examples', kind: 'case set', link: pageLink(sec.id) })));
   });
 
   // "Try a label" preview.

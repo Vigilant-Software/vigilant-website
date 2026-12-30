@@ -63,40 +63,6 @@ const productLd = {
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5B6E">When your practice changes, change a case, add a drug or build a new set. Need a label you don't see here? <a href="/schedule-a-demo/" style="font-weight: 700">Ask us in a demo</a>.</p>
 </div>
 </section>
-<section id="cases">
-<div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #026CB5">Case sets</div>
-<h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px; max-width: 820px; text-wrap: balance">One tap prints the labels for a whole case</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5B6E; max-width: 760px">Case sets are built with your anesthesia and pharmacy teams, so each one matches what your providers draw up.</p>
-</div>
-<div class="ortabs">
-<input type="radio" name="ortab" id="ortab-general" checked><label for="ortab-general">General</label>
-<input type="radio" name="ortab" id="ortab-ob"><label for="ortab-ob">OB</label>
-<input type="radio" name="ortab" id="ortab-vascular"><label for="ortab-vascular">Vascular</label>
-<input type="radio" name="ortab" id="ortab-neuro"><label for="ortab-neuro">Neurosurgical</label>
-<input type="radio" name="ortab" id="ortab-small"><label for="ortab-small">Short case (small sheet)</label>
-<div class="ortabs__panel" data-tab="general"><div class="ortabs__sheet" data-macro="general" role="img" aria-label="Example general case label set"></div><div class="ortabs__text"><p>Example general anesthesia case set: induction agents, local anesthetics, midazolam, opioids, paralytics and reversal agents, vasopressors and antiemetics.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
-<div class="ortabs__panel" data-tab="ob"><div class="ortabs__sheet" data-macro="ob" role="img" aria-label="Example ob case label set"></div><div class="ortabs__text"><p>Example OB case set, with the drugs an OB anesthesia team commonly draws up, such as oxytocin and TXA.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
-<div class="ortabs__panel" data-tab="vascular"><div class="ortabs__sheet" data-macro="vascular" role="img" aria-label="Example vascular case label set"></div><div class="ortabs__text"><p>Example vascular case set, including heparin and protamine.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
-<div class="ortabs__panel" data-tab="neuro"><div class="ortabs__sheet" data-macro="neuro" role="img" aria-label="Example neurosurgical case label set"></div><div class="ortabs__text"><p>Example neurosurgical case set, including remifentanil and neostigmine.</p><p><strong>Every set is built for your department.</strong> Your anesthesia and pharmacy teams choose the drugs, concentrations, order and colors, and add any case types you need.</p></div></div>
-
-<div class="ortabs__panel" data-tab="small"><div class="ortabs__sheet" data-macro="small" role="img" aria-label="Example short case label set on a small label sheet"></div><div class="ortabs__text"><p>Example short general case on a small label sheet: twelve labels instead of twenty-six, for a case that needs fewer drugs.</p><p><strong>Small, medium or large sheets.</strong> Pick the sheet that fits the case, so you print only the labels the case needs.</p></div></div>
-</div>
-</div>
-</section>
-<script>
-import { orMacros } from '../../../data/orLabels.js';
-import { sheet, SHEET } from '../../../scripts/orSheet.js';
-const now = new Date(); now.setSeconds(0, 0);
-document.querySelectorAll('.ortabs__sheet').forEach((el) => {
-  const m = orMacros[el.dataset.macro]; if (!m) return;
-  el.innerHTML = `<div class="ortabs__fit">${sheet(m.rows, { when: now, size: m.size })}</div>`;
-  const fit = el.firstElementChild;
-  const size = () => { const k = Math.min(1, el.clientWidth / SHEET.w); fit.style.transform = `scale(${k})`; el.style.height = `${Math.ceil(SHEET.h(m.rows.length) * k)}px`; };
-  new ResizeObserver(size).observe(el); size();
-});
-</script>
 <section id="charge">
 <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -159,10 +125,16 @@ document.querySelectorAll('.ortabs__sheet').forEach((el) => {
 <div style="background: #ffffff; border: 1px solid #DDE4EC; border-radius: 16px; padding: clamp(24px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 48px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 22px">
 <h2 style="margin: 0; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 32px; max-width: 820px; text-wrap: balance">How it works</h2>
+<h3 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 20px; color: #013F6B">Getting started is a small project</h3>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
-<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Scan your badge</strong><span style="line-height: 1.6; color: #4A5B6E">The provider scans an ID badge at the printer.</span></div></li>
-<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Pick the case</strong><span style="line-height: 1.6; color: #4A5B6E">One tap prints the label set for that case type, or single labels as needed.</span></div></li>
-<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Label, give, scan</strong><span style="line-height: 1.6; color: #4A5B6E">Apply the labels. When a drug is given, scan the label barcode to document it in the EHR.</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">We work with your anesthesia lead</strong><span style="line-height: 1.6; color: #4A5B6E">Together we choose your case sets, drugs and concentrations, label colors, reminder wording and label roll size. All of it is customizable.</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">We ship the printers ready to use</strong><span style="line-height: 1.6; color: #4A5B6E">The printers arrive set up with your case sets. They don't need to be on the hospital network to start printing.</span></div></li>
+</ol>
+<h3 style="margin: 0; font-family: 'Poppins', sans-serif; font-size: 20px; color: #013F6B">Then, every case</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">3</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Scan your badge</strong><span style="line-height: 1.6; color: #4A5B6E">The provider scans an ID badge at the printer.</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">4</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Pick the case</strong><span style="line-height: 1.6; color: #4A5B6E">One tap prints the label set for that case type, or single labels as needed.</span></div></li>
+<li style="display: flex; gap: 16px; align-items: flex-start"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #026CB5; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center">5</span><div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px">Label, give, scan</strong><span style="line-height: 1.6; color: #4A5B6E">Apply the labels. When a drug is given, scan the label barcode to document it in the EHR.</span></div></li>
 </ol>
 </div>
 <figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="/images/product/or-verify-on-dispensing-cabinet.webp" alt="Illustration of the OR Verify printer and its handheld barcode scanner on top of a medication dispensing cabinet" width="681" height="1239" loading="lazy" decoding="async" style="width: 100%; max-width: 320px; height: auto"><figcaption style="font-size: 14px; color: #4A5B6E; text-align: center">The printer and its scanner sit right on top of the dispensing cabinet.</figcaption></figure>
