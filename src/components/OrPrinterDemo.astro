@@ -19,10 +19,10 @@ import '../styles/printer-demo.css';
 <h2>Tap the printer. Print a whole case, your way.</h2>
 <p class="lead">One badge scan and one tap print every syringe label for the case: each drug and concentration, who prepared it and when, and a 2D barcode for documenting the dose in the EHR. Everything you see is customizable for your department.</p>
 <div class="pd-card">
-<div class="or-roll" role="group" aria-label="Label roll size"><span>Label roll:</span><button type="button" data-roll="small">Small</button><button type="button" data-roll="medium" aria-pressed="true">Medium</button><button type="button" data-roll="large">Large</button></div>
+<div class="or-roll" role="group" aria-label="Label roll size"><span>Label roll:</span><button type="button" data-roll="small">Small</button><button type="button" data-roll="medium" aria-pressed="true">Medium</button></div>
 <div class="pd-title" aria-live="polite"></div>
 <div class="pd-out"><div class="pd-out__fit or-fit"><div class="pd-out__label"></div></div></div>
-<div class="or-fine"><p><strong>Customizable down to the label roll.</strong> Switch rolls above: a small sheet holds 12 labels for short cases and surgery centers, a medium sheet 26 and a large sheet 40 for long cases with many drugs. Case sets, drugs, colors and wording are all set up for your department. These are example case sets.</p></div>
+<div class="or-fine"><p><strong>Customizable down to the label roll.</strong> Switch rolls above: a small sheet holds 12 labels, for surgery centers, critical access and short cases; a medium sheet holds 26 for hospital ORs. Large sheets hold 40. Case sets, drugs, colors and wording are all set up for your department. These are example case sets.</p></div>
 </div>
 <div class="pd-ctas"><a class="cta" href="/schedule-a-demo/">Book a demo</a></div>
 </div>
@@ -30,7 +30,10 @@ import '../styles/printer-demo.css';
 </section>
 
 <style is:global>
-.or-fit{width:520px}
+.or-fit{width:auto}
+.or-sheetimg{display:block;height:auto;width:auto;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.or-sheetimg--small{max-width:min(100%,380px)}
+.or-sheetimg--medium{max-width:min(100%,300px);max-height:600px}
 #print-a-case .pd-printer{transition:margin-bottom 1.4s steps(24,end)}
 #print-a-case .pd-paper{margin:0 1%}
 .or-screen{background:#fff}
@@ -75,6 +78,24 @@ import '../styles/printer-demo.css';
 import { orMacros, orMacroOrder } from '../data/orLabels.js';
 import { sheet, SHEET, SIZES } from '../scripts/orSheet.js';
 
+// Real example case sheets from Vigilant support, by label roll.
+const CASES = {
+  small: [
+    { k: 'small-day-surgery', label: 'Day Surgery' },
+    { k: 'small-cath', label: 'Cath' },
+    { k: 'small-gi', label: 'GI' },
+    { k: 'small-gi-tiva', label: 'GI TIVA' },
+    { k: 'small-ped', label: 'Pediatrics' },
+  ],
+  medium: [
+    { k: 'medium-general', label: 'General' },
+    { k: 'medium-general-rare', label: 'General Rare' },
+    { k: 'medium-endo', label: 'Endo' },
+    { k: 'medium-trauma', label: 'Trauma Emergency' },
+  ],
+};
+const ROLL_NAME = { small: 'Small', medium: 'Medium' };
+const caseImg = (k) => `/images/printer/or/cases/${k}.webp`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const p2 = (n) => String(n).padStart(2, '0');
 const clock = (t) => `${p2(t.getMonth() + 1)}/${p2(t.getDate())}/${p2(t.getFullYear() % 100)} ${p2(t.getHours())}:${p2(t.getMinutes())}`;
@@ -103,54 +124,44 @@ function mount(root) {
   const titleEl = pd.querySelector('.pd-title');
   let view = 'badge', timer, roll = 'medium', lastK = 'general';
 
-  const scale = () => {
-    const w0 = outLabel.firstElementChild ? outLabel.firstElementChild.offsetWidth : 520;
-    const s = Math.min(0.7, (out.clientWidth / w0) * 0.7);
-    outFit.style.transform = `scale(${s})`;
-    outFit.style.setProperty('--inv', String(Math.min(1.4, 1 / s)));
-    out.style.height = `${Math.ceil(outFit.offsetHeight * s)}px`;
-  };
-  new ResizeObserver(scale).observe(out);
+
   const sizeScreen = () => { scr.style.setProperty('--sw', `${scr.clientWidth / 100}px`); scr.style.setProperty('--sh', `${scr.clientHeight / 100}px`); };
   new ResizeObserver(sizeScreen).observe(scr); sizeScreen();
 
-  const footer = () => `<div class="or-ft"><span>Medium A</span><b>VIGILANT</b><span>${clock(new Date())}</span></div>`;
+  const footer = () => `<div class="or-ft"><span>${ROLL_NAME[roll]}</span><b>VIGILANT</b><span>${clock(new Date())}</span></div>`;
   function draw(name) {
     if (view === 'badge') {
       scr.innerHTML = `<div class="or-ps or-idscr"><img src="/images/printer/or/id-scan-screen.png" alt="" class="or-idbg" width="320" height="240"><button type="button" class="or-hot or-hot--badge" data-act="scan" aria-label="Scan your ID badge"><img src="/images/printer/or/id-scan-badge.png" alt=""></button><button type="button" class="or-hot or-hot--nobadge" data-act="scan" aria-label="No ID Badge"><img src="/images/printer/or/id-scan-nobadge.png" alt=""></button></div>`;
     } else if (view === 'macro') {
-      scr.innerHTML = `<div class="or-ps"><div class="or-hd"><button type="button" data-act="home" aria-label="Back to badge scan" style="background:none;padding:0;line-height:0">${HOME}</button><span>Choose a case: Common</span></div><div class="or-list">${orMacroOrder.map((k) => `<button type="button" class="or-item" data-k="${k}">${esc(orMacros[k].label)}</button>`).join('')}</div>${footer()}</div>`;
+      scr.innerHTML = `<div class="or-ps"><div class="or-hd"><button type="button" data-act="home" aria-label="Back to badge scan" style="background:none;padding:0;line-height:0">${HOME}</button><span>Choose a case: ${ROLL_NAME[roll]} roll</span></div><div class="or-list">${CASES[roll].map((c) => `<button type="button" class="or-item" data-k="${c.k}">${esc(c.label)}</button>`).join('')}</div>${footer()}</div>`;
     } else {
       scr.innerHTML = `<div class="or-ps"><div class="or-printing">${PRINTER}<span>Printing ${esc(name)}…</span></div></div>`;
     }
   }
 
   function show(k, animate) {
-    const m = orMacros[k];
-    const now = new Date(); now.setSeconds(0, 0);
-    lastK = k;
-    const html = sheet(m.rows, { when: now, roll });
-    outLabel.innerHTML = html + (roll !== 'medium' ? '' : DOTS.map(([x, y, t], i) => `<button type="button" class="pd-dot${x > 400 ? ' pd-dot--r' : ''}" style="left:${x}px;top:${y}px" aria-label="${i + 1}, ${esc(t)}">${i + 1}<span class="pd-tip">${esc(t)}</span></button>`).join(''));
-    const rl = SIZES[roll].label.toLowerCase();
-    const nl = SIZES[roll].labels;
-    titleEl.textContent = animate ? `You printed: ${m.label} case set on a ${rl} label roll (${nl} labels)` : `Example: ${m.label} case set on a ${rl} label roll (${nl} labels)`;
+    const c = CASES[roll].find((x) => x.k === k) || CASES[roll][0];
+    lastK = c.k;
+    const nl = SIZES[roll].labels, rl = SIZES[roll].label.toLowerCase();
+    const img = `<img src="${caseImg(c.k)}" alt="Example ${esc(c.label)} case set on a ${rl} label sheet" class="or-sheetimg or-sheetimg--${roll}" decoding="async">`;
+    outLabel.innerHTML = img;
+    titleEl.textContent = animate ? `You printed: ${c.label} case set on a ${rl} label roll (${nl} labels)` : `Example: ${c.label} case set on a ${rl} label roll (${nl} labels)`;
     if (animate) {
       out.classList.remove('is-shown'); void out.offsetWidth; out.classList.add('is-shown');
-      slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in" style="width:${SHEET.w}px;padding:0;background:none">${html}</div></div>`;
+      slot.innerHTML = `<div class="pd-paper"><div class="pd-paper__in" style="padding:0;background:none;width:100%"><img src="${caseImg(c.k)}" alt="" style="display:block;width:100%;height:auto"></div></div>`;
       const paper = slot.querySelector('.pd-paper');
-      const inner = paper.querySelector('.pd-paper__in');
-      const s = (slot.clientWidth * 0.98) / outLabel.firstElementChild.offsetWidth;
-      inner.style.width = `${outLabel.firstElementChild.offsetWidth}px`;
-      inner.style.transform = `scale(${s})`;
-      const h = Math.ceil(inner.offsetHeight * s);
-      paper.style.setProperty('--h', `${h}px`);
-      const printer = root;
-      const over = slot.offsetTop + h - printer.clientHeight;
-      printer.style.marginBottom = `${Math.max(0, over + 8)}px`;
-      requestAnimationFrame(() => requestAnimationFrame(() => paper.classList.add('is-out')));
+      const im = paper.querySelector('img');
+      const go = () => {
+        const h = Math.min(Math.ceil(paper.querySelector('.pd-paper__in').offsetHeight), Math.round(root.clientHeight * 0.42));
+        paper.style.setProperty('--h', `${h}px`);
+        const over = slot.offsetTop + h - root.clientHeight;
+        root.style.marginBottom = `${Math.max(0, over + 8)}px`;
+        requestAnimationFrame(() => requestAnimationFrame(() => paper.classList.add('is-out')));
+      };
+      if (im.complete) go(); else im.addEventListener('load', go, { once: true });
     }
-    scale();
   }
+
 
   scr.addEventListener('click', () => scr.closest('.pd-printer')?.classList.add('is-tried'), { once: true });
   scr.addEventListener('click', (e) => {
@@ -160,7 +171,7 @@ function mount(root) {
     if (b.dataset.act === 'home') { view = 'badge'; draw(); return; }
     if (b.dataset.k) {
       const k = b.dataset.k;
-      view = 'print'; draw(orMacros[k].label);
+      view = 'print'; draw((CASES[roll].find((x) => x.k === k) || {}).label || '');
       show(k, true);
       clearTimeout(timer);
       timer = setTimeout(() => { view = 'macro'; draw(); }, 2600);
@@ -169,10 +180,12 @@ function mount(root) {
   pd.querySelectorAll('.or-roll [data-roll]').forEach((b) => b.addEventListener('click', () => {
     roll = b.dataset.roll;
     pd.querySelectorAll('.or-roll [data-roll]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    show(lastK, false);
+    slot.innerHTML = ''; root.style.marginBottom = '0px';
+    show(CASES[roll][0].k, false);
+    if (view === 'macro') draw();
   }));
   draw();
-  show('general', false);
+  show(CASES[roll][0].k, false);
 }
 document.querySelectorAll('#print-a-case .pd-printer').forEach(mount);
 </script>
