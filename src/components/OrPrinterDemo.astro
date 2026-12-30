@@ -26,7 +26,7 @@ import '../styles/printer-demo.css';
 <div class="or-syr" aria-live="polite">
 <p class="or-syr__k">See it on a syringe</p>
 <p class="or-syr__name">On the syringe</p>
-<div class="or-syr__art"><img src="/images/product/or-syringe-label.jpg" alt="" width="736" height="300" loading="lazy" decoding="async"><div class="or-syr__label"></div><svg class="or-syr__dots" aria-hidden="true"></svg></div>
+<div class="or-syr__art"><img src="/images/product/or-syringe-plain.webp" alt="" width="885" height="192" loading="lazy" decoding="async"><div class="or-syr__label"></div><svg class="or-syr__dots" aria-hidden="true"></svg></div>
 <ol class="or-syr__legend"><li><b>1</b> 2D barcodes: scan to document the dose in the EHR</li><li><b>2</b> Drug and concentration</li><li><b>3</b> Date and time it was drawn up</li><li><b>4</b> Initials: filled in from the badge scan, or written in after "No ID badge"</li><li><b>5</b> Reminder, warning or note line, worded by your department</li></ol>
 <p class="or-syr__hint">Point at (or tap) any label on the printed sheet to see it on the syringe.</p>
 </div>
@@ -87,9 +87,9 @@ import '../styles/printer-demo.css';
 .or-syr{margin-top:14px;background:#fff;border:1px solid #DCE5EE;border-radius:12px;padding:12px 14px}
 .or-syr__k{font:700 12px/1.3 inherit;letter-spacing:.08em;text-transform:uppercase;color:#026CB5;margin:0 0 4px}
 .or-syr__name{font-size:14px;color:#0B2540;margin:0 0 8px;font-weight:600}
-.or-syr__art{position:relative;aspect-ratio:736/300;overflow:hidden;border-radius:10px;margin:4px 0 0}
-.or-syr__art > img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none}
-.or-syr__label{position:absolute;left:0;top:0;width:230px;height:46px;transform-origin:center;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.or-syr__art{position:relative;aspect-ratio:885/192;margin:40px 0 40px}
+.or-syr__art > img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.or-syr__label{position:absolute;left:0;top:0;width:230px;height:46px;transform-origin:0 0;border-radius:2px}
 .or-syr__dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 
 .or-syr__legend{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:13px;color:#0B2540}
@@ -154,28 +154,21 @@ function mount(root) {
     if (!c || !syr) return;
     const [n] = cur.rows[Math.floor(i / 2)][i % 2];
     syr.innerHTML = c.innerHTML;
-    const art = syr.parentElement, Z = 1.25, ox = 60, oy = 60, u = (art.clientWidth / 736) * Z;
-    const ph = art.querySelector('img');
-    if (ph) { ph.style.width = `${736 * u}px`; ph.style.height = `${300 * u}px`; ph.style.left = `${-ox * u}px`; ph.style.top = `${-oy * u}px`; }
-    const A = -42 * Math.PI / 180, cos = Math.cos(A), sin = Math.sin(A);
-    const ls = (50 * u) / SHEET.cellH, ly = (56 * u) / SHEET.cellH, cx = (349 - ox) * u, cy = (206 - oy) * u;
-    syr.style.left = `${cx - SHEET.cellW / 2}px`; syr.style.top = `${cy - SHEET.cellH / 2}px`;
-    syr.style.transform = `rotate(-42deg) scale(${ls}, ${ly})`;
-    const at = (x, y) => { const dx = (x - SHEET.cellW / 2) * ls, dy = (y - SHEET.cellH / 2) * ly; return [cx + dx * cos - dy * sin, cy + dx * sin + dy * cos]; };
+    const art = syr.parentElement, u = art.clientWidth / 885;
+    const sx = (458 * u) / SHEET.cellW, sy = (82 * u) / SHEET.cellH, lx = 210 * u, ly = 56 * u;
+    syr.style.left = `${lx}px`; syr.style.top = `${ly}px`;
+    syr.style.transform = `scale(${sx}, ${sy})`;
     const dots = art.querySelector('.or-syr__dots');
-    const lab = syr.firstElementChild, R = Math.max(9, 11 * u);
+    const lab = syr.firstElementChild, R = 10, top = -22, bot = 192 * u + 22;
     dots.innerHTML = ['bar', 'name', 'date', 'init', 'warn'].map((p, n) => {
       const el = lab && lab.querySelector(`[data-p="${p}"]`);
       if (!el) return '';
       let x = 0, y = 0;
       for (let e = el; e && e !== lab; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
-      const px = x + (p === 'date' ? Math.min(el.offsetWidth, 36) / 2 : p === 'name' ? Math.max(70, el.offsetWidth * 0.6) : el.offsetWidth / 2);
       const above = p === 'bar' || p === 'name' || p === 'date';
-      const [ex, ey] = at(px, above ? y : y + el.offsetHeight);
-      const off = (above ? -1 : 1) * (SHEET.cellH / 2 * ly + 30 * u);
-      const [mx, my] = at(px, SHEET.cellH / 2);
-      const nx = mx - sin * off, ny = my + cos * off;
-      return `<line x1="${ex}" y1="${ey}" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="3"/><line x1="${ex}" y1="${ey}" x2="${nx}" y2="${ny}" stroke="#026CB5" stroke-width="1.5"/><circle cx="${nx}" cy="${ny}" r="${R}" fill="#026CB5" stroke="#fff" stroke-width="2"/><text x="${nx}" y="${ny}" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="${R * 1.15}" text-anchor="middle" dominant-baseline="central">${n + 1}</text>`;
+      const px = lx + (x + (p === 'date' ? Math.min(el.offsetWidth, 36) / 2 : p === 'name' ? Math.max(70, el.offsetWidth * 0.6) : el.offsetWidth / 2)) * sx;
+      const ey = ly + (above ? y : y + el.offsetHeight) * sy, ny = above ? top : bot;
+      return `<line x1="${px}" y1="${ey}" x2="${px}" y2="${ny}" stroke="#026CB5" stroke-width="1.5"/><circle cx="${px}" cy="${ny}" r="${R}" fill="#026CB5" stroke="#fff" stroke-width="2"/><text x="${px}" y="${ny}" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="12" text-anchor="middle" dominant-baseline="central">${n + 1}</text>`;
     }).join('');
     syrName.textContent = n ? `On the syringe: ${n}` : 'On the syringe: a blank label for a drug you add by hand';
     outLabel.querySelectorAll('[data-cell]').forEach((x) => x.classList.toggle('is-pick', x === c));
